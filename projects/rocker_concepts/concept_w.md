@@ -48,108 +48,108 @@ Information, not requirements.
 
 ## Front axle
 
-| | Seed | Concept W |
-|---|---|---|
-| Rod type / mounted on | pushrod / LCA | pushrod / LCA |
-| Rod in | compression | compression |
-| MR droop / ride / bump (±25 mm) | 0.487 / 0.506 / 0.512 | 0.487 / 0.506 / 0.524 |
-| MR progression, droop to bump [%] | +4.9 | +7.3 |
-| Damper stroke used in ±25 mm [mm] (of 57, estimate) | 25.2 | 25.3 |
-| Spring [lb/in] / wheel rate at ride [N/mm] / ride frequency [Hz] | 550.0 / 24.7 / 3.2 | 550.0 / 24.7 / 3.2 |
-| Damper end stops, wheel travel [mm] | -58.7 .. +57.0 | -58.3 .. +54.7 |
-| Packaging range, wheel travel [mm] (end stops, or the concept's travel limit) | -36.0 .. +36.0 | -36.0 .. +36.0 |
-| Spring unseats at wheel travel [mm] (fitted spring, no preload) | -23.7 | -23.7 |
-| Rocker rotation over the packaging range [deg] | -23.7 .. +23.1 | -14.6 .. +14.2 |
-| Rocker arms rod / damper [mm] | 55 / 45 | 118 / 74 |
-| Transmission angle max, rod / damper [deg] | 20.3 / 23.8 | 13.2 / 19.5 |
-| Rod length [mm] | 369 | 489 |
-| Rod inclination from horizontal / plan sweep [deg] | 40 / 21 | 63 / 5 |
-| Rod force / wheel load | 1.64 | 1.23 |
-| Rod force at ride [N] | 959 | 719 |
-| Wheel load to buckle the rod [N] (16×1 steel) | 12037 | 9179 |
-| Rocker pivot reaction at ride [N] | 1902 | 1050 |
-| Bracket couple at ride, pivot / coil-over end [N·m] (upper bound: force × stand-off) | 60 / 51 | 49 / 55 |
-| Gap: rod vs frame [mm] | 26.7 | 132.5 |
-| Gap: rocker vs frame [mm] | 6.7 | 24.3 |
-| Gap: coil-over body vs frame [mm] | 9.2 | 8.5 |
-| Gap: coil-over eyes vs frame [mm] | 7.5 | 15.1 |
-| Gap: rod vs wishbones / tie rod / toe link, with steer [mm] | 9.9 | 13.2 |
-| Gap: rod vs rim, with steer [mm] (to the 13" bead-seat radius) | 34.8 | 63.6 |
-| Gap: left vs right, heave and roll [mm] | 313.2 | 14.7 |
-| Gap: linkage vs rack, inner tie-rod joint and boot [mm] | 73.9 | 143.6 |
-| Gap: linkage vs steering column [mm] (estimate) | 145.0 | 204.4 |
-| Gap: linkage vs solid bodies' bounding boxes [mm] | 3.7 | 9.9 |
-| Rocker pivot to nearest bodied tube [mm] | 31.4 | 47.0 |
-| Coil-over chassis end to nearest bodied tube [mm] | 43.8 | 47.8 |
-| Rocker pivot to the nearest frame node (3+ tubes) [mm] | 47.4 | **84.1** ✗ |
-| Coil-over chassis end to the nearest frame node (3+ tubes) [mm] | 55.6 | **148.1** ✗ |
-| Gap: rocker / coil-over vs wishbones, tie rod / toe link, with steer [mm] | 25.6 | 209.9 |
-| Gap: rod vs its own rocker (away from its pickup) and coil-over [mm] | 10.5 | 13.1 |
-| Gap: linkage and reservoir vs driver space (leg / cockpit templates) [mm] | **-17.2** ✗ | 78.5 |
-| Gap: damper reservoir, the best mounting [mm] | 10.1 | 45.3 |
-| Reservoir clock about the damper axis at the chassis end [deg] | 30 | 0 |
-| Chassis eye misalignment over the packaging range [deg] | 0.6 | 0.0 |
-| Gap: rocker hub vs frame and wishbones [mm] | **-0.3** ✗ | 14.4 |
-| Damper length change over the rack travel at fixed wheel-centre height [mm] (steering jacking + any mount coupling; information) | 2.70 | 2.86 |
-| Rocker / coil-over centreline height range z [mm] | 158 .. 398 | 540 .. 617 |
-| Coil-over + rocker mass height z [mm] | 271 | 599 |
+| | Seed | Concept W | Concept W2 |
+|---|---|---|---|
+| Rod type / mounted on | pushrod / LCA | pushrod / LCA | pushrod / UCA |
+| Rod in | compression | compression | compression |
+| MR droop / ride / bump (±25 mm) | 0.487 / 0.506 / 0.512 | 0.487 / 0.506 / 0.524 | 0.475 / 0.506 / 0.532 |
+| MR progression, droop to bump [%] | +4.9 | +7.3 | +11.3 |
+| Damper stroke used in ±25 mm [mm] (of 57, estimate) | 25.2 | 25.3 | 25.3 |
+| Spring [lb/in] / wheel rate at ride [N/mm] / ride frequency [Hz] | 550.0 / 24.7 / 3.2 | 550.0 / 24.7 / 3.2 | 550.0 / 24.7 / 3.2 |
+| Damper end stops, wheel travel [mm] | -58.7 .. +57.0 | -58.3 .. +54.7 | -60.0 .. +54.4 |
+| Packaging range, wheel travel [mm] (end stops, or the concept's travel limit) | -36.0 .. +36.0 | -36.0 .. +36.0 | -36.0 .. +36.0 |
+| Spring unseats at wheel travel [mm] (fitted spring, no preload) | -23.7 | -23.7 | -23.7 |
+| Rocker rotation over the packaging range [deg] | -23.7 .. +23.1 | -14.6 .. +14.2 | -18.7 .. +17.6 |
+| Rocker arms rod / damper [mm] | 55 / 45 | 118 / 74 | 85 / 58 |
+| Transmission angle max, rod / damper [deg] | 20.3 / 23.8 | 13.2 / 19.5 | 15.2 / 21.6 |
+| Rod length [mm] | 369 | 489 | 315 |
+| Rod inclination from horizontal / plan sweep [deg] | 40 / 21 | 63 / 5 | 42 / 4 |
+| Rod force / wheel load | 1.64 | 1.23 | 1.36 |
+| Rod force at ride [N] | 959 | 719 | 794 |
+| Wheel load to buckle the rod [N] (16×1 steel) | 12037 | 9179 | 20045 |
+| Rocker pivot reaction at ride [N] | 1902 | 1050 | 702 |
+| Bracket couple at ride, pivot / coil-over end [N·m] (upper bound: force × stand-off) | 60 / 51 | 49 / 55 | 34 / 58 |
+| Gap: rod vs frame [mm] | 26.7 | 132.5 | 86.1 |
+| Gap: rocker vs frame [mm] | 6.7 | 24.3 | 25.5 |
+| Gap: coil-over body vs frame [mm] | 9.2 | 8.5 | 7.9 |
+| Gap: coil-over eyes vs frame [mm] | 7.5 | 15.1 | 17.2 |
+| Gap: rod vs wishbones / tie rod / toe link, with steer [mm] | 9.9 | 13.2 | 29.1 |
+| Gap: rod vs rim, with steer [mm] (to the 13" bead-seat radius) | 34.8 | 63.6 | — |
+| Gap: left vs right, heave and roll [mm] | 313.2 | 14.7 | 15.1 |
+| Gap: linkage vs rack, inner tie-rod joint and boot [mm] | 73.9 | 143.6 | 245.2 |
+| Gap: linkage vs steering column [mm] (estimate) | 145.0 | 204.4 | 207.9 |
+| Gap: linkage vs solid bodies' bounding boxes [mm] | 3.7 | 9.9 | 9.1 |
+| Rocker pivot to nearest bodied tube [mm] | 31.4 | 47.0 | 48.4 |
+| Coil-over chassis end to nearest bodied tube [mm] | 43.8 | 47.8 | 49.9 |
+| Rocker pivot to the nearest frame node (3+ tubes) [mm] | 47.4 | **84.1** ✗ | **79.1** ✗ |
+| Coil-over chassis end to the nearest frame node (3+ tubes) [mm] | 55.6 | **148.1** ✗ | **151.1** ✗ |
+| Gap: rocker / coil-over vs wishbones, tie rod / toe link, with steer [mm] | 25.6 | 209.9 | 216.1 |
+| Gap: rod vs its own rocker (away from its pickup) and coil-over [mm] | 10.5 | 13.1 | 12.4 |
+| Gap: linkage and reservoir vs driver space (leg / cockpit templates) [mm] | **-17.2** ✗ | 78.5 | 81.3 |
+| Gap: damper reservoir, the best mounting [mm] | 10.1 | 45.3 | 45.5 |
+| Reservoir clock about the damper axis at the chassis end [deg] | 30 | 0 | 0 |
+| Chassis eye misalignment over the packaging range [deg] | 0.6 | 0.0 | 0.0 |
+| Gap: rocker hub vs frame and wishbones [mm] | **-0.3** ✗ | 14.4 | 14.8 |
+| Damper length change over the rack travel at fixed wheel-centre height [mm] (steering jacking + any mount coupling; information) | 2.70 | 2.86 | 2.90 |
+| Rocker / coil-over centreline height range z [mm] | 158 .. 398 | 540 .. 617 | 546 .. 624 |
+| Coil-over + rocker mass height z [mm] | 271 | 599 | 600 |
 
 ## Rear axle
 
-| | Seed | Concept W |
-|---|---|---|
-| Rod type / mounted on | pushrod / UCA | pushrod / LCA |
-| Rod in | compression | compression |
-| MR droop / ride / bump (±25 mm) | 0.496 / 0.506 / 0.512 | 0.504 / 0.506 / 0.505 |
-| MR progression, droop to bump [%] | +3.1 | +0.1 |
-| Damper stroke used in ±25 mm [mm] (of 57, estimate) | 25.3 | 25.3 |
-| Spring [lb/in] / wheel rate at ride [N/mm] / ride frequency [Hz] | 550.0 / 24.7 / 2.9 | 550.0 / 24.7 / 2.9 |
-| Damper end stops, wheel travel [mm] | -57.5 .. +56.0 | -56.4 .. +57.0 |
-| Packaging range, wheel travel [mm] (end stops, or the concept's travel limit) | -36.0 .. +36.0 | -36.0 .. +36.0 |
-| Spring unseats at wheel travel [mm] (fitted spring, no preload) | -30.0 | -30.0 |
-| Rocker rotation over the packaging range [deg] | -9.2 .. +9.0 | -15.6 .. +15.2 |
-| Rocker arms rod / damper [mm] | 94 / 115 | 72 / 69 |
-| Transmission angle max, rod / damper [deg] | 3.5 / 11.3 | 14.7 / 21.4 |
-| Rod length [mm] | 261 | 429 |
-| Rod inclination from horizontal / plan sweep [deg] | 14 / 11 | 36 / 44 |
-| Rod force / wheel load | 2.41 | 1.88 |
-| Rod force at ride [N] | 1780 | 1390 |
-| Wheel load to buckle the rod [N] (16×1 steel) | 16398 | 7772 |
-| Rocker pivot reaction at ride [N] | 2818 | 1870 |
-| Bracket couple at ride, pivot / coil-over end [N·m] (upper bound: force × stand-off) | 116 / 58 | 84 / 64 |
-| Gap: rod vs frame [mm] | 71.5 | 20.0 |
-| Gap: rocker vs frame [mm] | 16.2 | 7.6 |
-| Gap: coil-over body vs frame [mm] | 10.8 | 7.0 |
-| Gap: coil-over eyes vs frame [mm] | 6.9 | 11.0 |
-| Gap: rod vs wishbones / tie rod / toe link, with steer [mm] | 19.4 | 7.0 |
-| Gap: rod vs rim, with steer [mm] (to the 13" bead-seat radius) | — | 63.3 |
-| Gap: left vs right, heave and roll [mm] | 124.5 | 434.4 |
-| Gap: linkage vs drive shaft [mm] (estimate) | 20.5 | 30.8 |
-| Gap: linkage vs engine (MOTOR_FIXADO features, on its mounts) [mm] | 75.2 | 25.9 |
-| Gap: linkage vs solid bodies' bounding boxes [mm] | 542.6 | 222.6 |
-| Rocker pivot to nearest bodied tube [mm] | 41.1 | 45.1 |
-| Coil-over chassis end to nearest bodied tube [mm] | 39.6 | 43.7 |
-| Rocker pivot to the nearest frame node (3+ tubes) [mm] | 53.5 | **118.2** ✗ |
-| Coil-over chassis end to the nearest frame node (3+ tubes) [mm] | 52.1 | **149.9** ✗ |
-| Gap: rocker / coil-over vs wishbones, tie rod / toe link, with steer [mm] | 12.1 | 34.8 |
-| Gap: rod vs its own rocker (away from its pickup) and coil-over [mm] | 16.3 | 12.8 |
-| Gap: linkage and reservoir vs drivetrain keep-out [mm] (estimate) | **-95.7** ✗ | 111.5 |
-| Gap: damper reservoir, the best mounting [mm] | **-18.1** ✗ | 14.2 |
-| Reservoir clock about the damper axis at the chassis end [deg] | 0 | 0 |
-| Chassis eye misalignment over the packaging range [deg] | 0.0 | 0.0 |
-| Gap: rocker hub vs frame and wishbones [mm] | **0.4** ✗ | 4.2 |
-| Gap: linkage vs chain and sprockets [mm] (estimate) | 11.4 | 35.4 |
-| Rocker / coil-over centreline height range z [mm] | 158 .. 471 | 383 .. 427 |
-| Coil-over + rocker mass height z [mm] | 274 | 402 |
+| | Seed | Concept W | Concept W2 |
+|---|---|---|---|
+| Rod type / mounted on | pushrod / UCA | pushrod / LCA | pushrod / LCA |
+| Rod in | compression | compression | compression |
+| MR droop / ride / bump (±25 mm) | 0.496 / 0.506 / 0.512 | 0.504 / 0.506 / 0.505 | 0.504 / 0.506 / 0.505 |
+| MR progression, droop to bump [%] | +3.1 | +0.1 | +0.1 |
+| Damper stroke used in ±25 mm [mm] (of 57, estimate) | 25.3 | 25.3 | 25.3 |
+| Spring [lb/in] / wheel rate at ride [N/mm] / ride frequency [Hz] | 550.0 / 24.7 / 2.9 | 550.0 / 24.7 / 2.9 | 550.0 / 24.7 / 2.9 |
+| Damper end stops, wheel travel [mm] | -57.5 .. +56.0 | -56.4 .. +57.0 | -56.4 .. +57.0 |
+| Packaging range, wheel travel [mm] (end stops, or the concept's travel limit) | -36.0 .. +36.0 | -36.0 .. +36.0 | -36.0 .. +36.0 |
+| Spring unseats at wheel travel [mm] (fitted spring, no preload) | -30.0 | -30.0 | -30.0 |
+| Rocker rotation over the packaging range [deg] | -9.2 .. +9.0 | -15.6 .. +15.2 | -15.6 .. +15.2 |
+| Rocker arms rod / damper [mm] | 94 / 115 | 72 / 69 | 72 / 69 |
+| Transmission angle max, rod / damper [deg] | 3.5 / 11.3 | 14.7 / 21.4 | 14.7 / 21.4 |
+| Rod length [mm] | 261 | 429 | 429 |
+| Rod inclination from horizontal / plan sweep [deg] | 14 / 11 | 36 / 44 | 36 / 44 |
+| Rod force / wheel load | 2.41 | 1.88 | 1.88 |
+| Rod force at ride [N] | 1780 | 1390 | 1390 |
+| Wheel load to buckle the rod [N] (16×1 steel) | 16398 | 7772 | 7772 |
+| Rocker pivot reaction at ride [N] | 2818 | 1870 | 1870 |
+| Bracket couple at ride, pivot / coil-over end [N·m] (upper bound: force × stand-off) | 116 / 58 | 84 / 64 | 84 / 64 |
+| Gap: rod vs frame [mm] | 71.5 | 20.0 | 20.0 |
+| Gap: rocker vs frame [mm] | 16.2 | 7.6 | 7.6 |
+| Gap: coil-over body vs frame [mm] | 10.8 | 7.0 | 7.0 |
+| Gap: coil-over eyes vs frame [mm] | 6.9 | 11.0 | 11.0 |
+| Gap: rod vs wishbones / tie rod / toe link, with steer [mm] | 19.4 | 7.0 | 7.0 |
+| Gap: rod vs rim, with steer [mm] (to the 13" bead-seat radius) | — | 63.3 | 63.3 |
+| Gap: left vs right, heave and roll [mm] | 124.5 | 434.4 | 434.4 |
+| Gap: linkage vs drive shaft [mm] (estimate) | 20.5 | 30.8 | 30.8 |
+| Gap: linkage vs engine (MOTOR_FIXADO features, on its mounts) [mm] | 75.2 | 25.9 | 25.9 |
+| Gap: linkage vs solid bodies' bounding boxes [mm] | 542.6 | 222.6 | 222.6 |
+| Rocker pivot to nearest bodied tube [mm] | 41.1 | 45.1 | 45.1 |
+| Coil-over chassis end to nearest bodied tube [mm] | 39.6 | 43.7 | 43.7 |
+| Rocker pivot to the nearest frame node (3+ tubes) [mm] | 53.5 | **118.2** ✗ | **118.2** ✗ |
+| Coil-over chassis end to the nearest frame node (3+ tubes) [mm] | 52.1 | **149.9** ✗ | **149.9** ✗ |
+| Gap: rocker / coil-over vs wishbones, tie rod / toe link, with steer [mm] | 12.1 | 34.8 | 34.8 |
+| Gap: rod vs its own rocker (away from its pickup) and coil-over [mm] | 16.3 | 12.8 | 12.8 |
+| Gap: linkage and reservoir vs drivetrain keep-out [mm] (estimate) | **-95.7** ✗ | 111.5 | 111.5 |
+| Gap: damper reservoir, the best mounting [mm] | **-18.1** ✗ | 14.2 | 14.2 |
+| Reservoir clock about the damper axis at the chassis end [deg] | 0 | 0 | 0 |
+| Chassis eye misalignment over the packaging range [deg] | 0.0 | 0.0 | 0.0 |
+| Gap: rocker hub vs frame and wishbones [mm] | **0.4** ✗ | 4.2 | 4.2 |
+| Gap: linkage vs chain and sprockets [mm] (estimate) | 11.4 | 35.4 | 35.4 |
+| Rocker / coil-over centreline height range z [mm] | 158 .. 471 | 383 .. 427 | 383 .. 427 |
+| Coil-over + rocker mass height z [mm] | 274 | 402 | 402 |
 
 ## Car level
 
-| | Seed | W |
-|---|---|---|
-| Springs-only roll gradient [deg/g] (each column's springs) | 1.21 | 1.21 |
-| ARB needed for 1.0 deg/g at 50/50, F / R [N·m/deg] | 57 / 78 | 57 / 78 |
-| CG height change vs seed [mm] (estimate) | +0.0 | +4.6 |
-| Tilt-table tip angle [deg] (seed 62.13) | 62.13 | 61.79 |
+| | Seed | W | W2 |
+|---|---|---|---|
+| Springs-only roll gradient [deg/g] (each column's springs) | 1.21 | 1.21 | 1.21 |
+| ARB needed for 1.0 deg/g at 50/50, F / R [N·m/deg] | 57 / 78 | 57 / 78 | 57 / 78 |
+| CG height change vs seed [mm] (estimate) | +0.0 | +4.6 | +4.6 |
+| Tilt-table tip angle [deg] (seed 62.13) | 62.13 | 61.79 | 61.79 |
 
 Wheel rates, frequencies and the roll budget follow from each column's springs and ride MR; where those match, they only move with the MR progression and are listed to show that, not as a difference between the layouts. The spring unseating row is the same story: with no preload the spring comes off its seat at its static compression divided by the MR, whatever the layout.
 
@@ -262,6 +262,78 @@ Front W, as sketched by the team: each pushrod and its coil-over lie in one plan
 
 - Front W: neither bracket is at a node: the rocker pivot is 84.1 mm and the coil-over eye 148.1 mm from the hoop's upper corner node (flagged, limit 60 mm); the eye bracket comes off the hoop's top bar 58 mm from its bend, so the coil-over force goes into the front hoop in bending (up to 55 N·m). The front hoop is primary structure: a bracket there is the chassis team's and the rules' call.
 - Front W: mounted high: rockers and coil-overs between z 540 and 617 mm (moving mass at z 599 mm), just ahead of the hoop (x -23 to -38 mm), where the steering wheel, dash and the driver's sight line are (not modelled). Tightest gaps: coil-over vs the hoop's top bar 8.5 mm, rod vs UCA rear leg 13.2 mm, rocker hub 14.4 mm, eyes left vs right 14.7 mm.
+- Rear R1: rocker and coil-over eye both on brackets at mid-span of the upper side rail, 118 and 150 mm from nodes (flagged, limit 60 mm), with bracket couples up to 84 / 64 N·m into that rail. The LCA rear leg carries the clevis 58.8 mm from the ball joint: about 46 N·m of bending at ride (87 MPa, hand estimate). Tightest gaps: rocker hub 4.2 mm (limit 2), coil-over vs the rail 7.0 mm, rod vs UCA front leg 7.0 mm. 5 mm moves: pivot 3 of 6 directions broke a threshold, damper end 1, rod mount 0 (node distances left out).
+
+**Not checked**
+
+- The +-36 mm travel limit is a design input (design_intent): a bump stop and a droop limiter that are not in the project. With them each damper keeps about 10 mm at each end (it uses about 36.5 of its 57 mm stroke, an estimate).
+- Damping: the damper moves 0.506 mm per mm of wheel instead of 0.80, so the same valving gives (0.506/0.80)^2 = 40 % of today's damping at the wheel. Damping is outside this tool.
+- Structure: no load cases, stress, fatigue or sizing of rockers, brackets, clevises, rods or wishbones. Leg-bending figures are hand estimates (simply supported leg, rod force at ride, 25.4x1.2 tube); bracket couples are upper bounds.
+- With no preload the springs come off their seats at -23.7 mm (front) and -30.0 mm (rear) of wheel travel, inside the +-36 mm range.
+- Envelopes: spring OD 55 mm, 220 mm eye to eye and 260 mm overall are from the coil-over drawing; the piggyback reservoir (OD 38 mm, 50 mm off the axis) is scaled from that drawing (estimate). Rod, rocker plates and bolts, rocker hub, wishbone and frame tube sizes are estimates. Bodywork, the steering wheel and dash, and the driver beyond the template sketches are not modelled.
+- Drivetrain: the chain, sprockets, differential and drive shafts are estimates (no CAD). The chain estimate itself passes through four rear-box tubes (front post -27.3 mm, top rail -25.0 mm, diagonal -14.2 mm, rear post -10.3 mm), so the real chain path differs from it; each rear here needs a check against the real drivetrain.
+
+## Concept W2: front W2 (as W, with the pushrod on the UCA instead of the LCA: a short rod from the top of the UCA up to the rocker); rear R1 (as concept X)
+
+![views](concept_W2_views.svg)
+
+Front W2: concept W's layout (rocker at the top of the box side, coil-over straight across the top to an eye off the front hoop's top bar, the two eyes facing each other 55 mm apart) with the pushrod moved from the LCA to the UCA: a clevis on the UCA rear leg 40.9 mm from the upper ball joint, a 315 mm rod (W: 489 mm) at 42 deg from horizontal up to a rocker 48.4 mm from the tube from the UCA front node to the hoop's upper corner. No physical interference; the evaluator's only flags at the front are the node distances (79.1 / 151.1 mm, limit 60). Rear R1, as concept X.
+
+| point (LEFT corner) | front | rear |
+|---|---|---|
+| rod outer end (on the mount body) | (-17.0, 499.1, 400.1) | (-1532.4, 504.8, 152.5) |
+| rocker pivot | (-30.2, 208.0, 546.1) | (-1232.3, 289.4, 382.9) |
+| rocker axis (unit) | (-0.9988, 0.0231, -0.0439) | (0.1345, -0.6303, -0.7646) |
+| rocker rod pickup | (-31.7, 264.5, 609.3) | (-1291.3, 252.7, 402.8) |
+| rocker damper pickup | (-32.5, 218.6, 603.6) | (-1197.2, 246.8, 424.2) |
+| coil-over chassis end | (-37.7, 27.6, 620.7) | (-1027.3, 327.3, 387.8) |
+| rod type / mount body | pushrod / uca | pushrod / lca |
+
+**Where the tightest numbers are:**
+
+- front gap rod frame: 86.1 mm — Tri_Frente (560, 175, 500)->(-88, 156, 563) (sketch only), L at +36 mm
+- front gap rocker frame: 25.5 mm — Tri_Frente (560, 175, 500)->(-88, 156, 563) (sketch only), L at +36 mm
+- front gap coilover frame: 7.9 mm — Tri_Frente (560, 175, 500)->(-88, 156, 563) (sketch only), L at -36 mm
+- front gap rod members: 29.1 mm — UCA rear leg at -36 mm, rack -38
+- front gap rod linkage: 12.4 mm — rocker arm to the rod pickup at +36 mm
+- front gap solid bodies: 9.1 mm — coil-over vs 'Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(16)[4]' box, L at +10 mm
+- front gap driver: 81.3 mm — rocker vs leg template at -36 mm
+- front gap reservoir: 45.5 mm — body at the rocker end, side -: FRONTO HO (-85, 85, 606)->(-85, -85, 606), L at +36 mm (unclocked: body at the chassis end, side + 43.3, body at the chassis end, side - -25.1, body at the rocker end, side + -31.6 mm)
+- front gap hub: 14.8 mm — Tri_Frente (101, 255, 330)->(-88, 156, 563) (L)
+- front pivot bracket: 48.4 mm — Tri_Frente (101, 255, 330)->(-88, 156, 563) (L), foot 64 mm from its nearer end
+- front damper bracket: 49.9 mm — FRONTO HO (-85, 85, 606)->(-85, -85, 606) (L), foot 57 mm from its nearer end
+- front pivot node: 79.1 mm — node (-89, 157, 561) (L), 4 tube ends: FRONTO HO, Tri_Frente, Tri_Meio
+- front damper node: 151.1 mm — node (-89, 157, 561) (L), 4 tube ends: FRONTO HO, Tri_Frente, Tri_Meio
+- rear gap rod frame: 20.0 mm — Tri_Tras (-1336, 255, 337)->(-884, 350, 348), L at -36 mm
+- rear gap rocker frame: 7.6 mm — 3DSketch8 (-1063, 194, 399)->(-1336, 255, 337), L at -36 mm
+- rear gap coilover frame: 7.0 mm — Tri_Tras (-1336, 255, 337)->(-884, 350, 348), L at +36 mm
+- rear gap rod members: 7.0 mm — UCA front leg at -5 mm, rack +0
+- rear gap rod linkage: 12.8 mm — rocker arm to the rod pickup at +36 mm
+- rear gap rod rim: 63.3 mm — at +36 mm, rack +0
+- rear gap engine: 25.9 mm — rocker vs engine (features), R at -36 mm
+- rear gap solid bodies: 222.6 mm — eyes vs 'Ressalto-extrusão1' box, L at -36 mm
+- rear gap drivetrain: 111.5 mm — rocker at -5 mm
+- rear gap reservoir: 14.2 mm — body at the chassis end, side +: 3DSketch8 (-1034, -218, 382)->(-1034, -268, 382), R at +36 mm (unclocked: body at the chassis end, side - 7.4, body at the rocker end, side + 7.5, body at the rocker end, side - 10.6 mm)
+- rear gap hub: 4.2 mm — Tri_Tras (-1336, 255, 337)->(-884, 350, 348) (L)
+- rear pivot bracket: 45.1 mm — Tri_Tras (-1336, 255, 337)->(-884, 350, 348) (L), foot 109 mm from its nearer end
+- rear damper bracket: 43.7 mm — Tri_Tras (-1336, 255, 337)->(-884, 350, 348) (L), foot 144 mm from its nearer end
+- rear pivot node: 118.2 mm — node (-1336, 255, 337) (L), 4 tube ends: 3DSketch8, PST, Tri_Tras
+- rear damper node: 149.9 mm — node (-884, 349, 348) (L), 7 tube ends: 3DSketch8, MH esb, Tri_Meio, Tri_Tras
+
+**Outside the thresholds:** front rocker pivot to the nearest frame node (3+ tubes) 79.1 (limit ≤ 60); front coil-over chassis end to the nearest frame node (3+ tubes) 151.1 (limit ≤ 60); rear rocker pivot to the nearest frame node (3+ tubes) 118.2 (limit ≤ 60); rear coil-over chassis end to the nearest frame node (3+ tubes) 149.9 (limit ≤ 60)
+
+**Pros**
+
+- Front W2: a short, stiff pushrod: 315 mm, it buckles at 20.0 kN of wheel load (W: 489 mm, 9.2 kN). The lowest pivot reaction of all fronts so far: 702 N at ride (W 1050 N); rod 794 N (1.36x the wheel load; W 719 N). MR 0.475 / 0.506 / 0.532 over +-25 mm (+11.3 %, rising in bump; W +7.3 %).
+- Front W2: a compact rocker (arms 85 / 58 mm) that stays within |y| = 281 mm (W 325 mm), so less of it sits outboard of the box. The UCA leg carries a smaller hand-estimate bending at ride than W's LCA leg (20 N·m, 37 MPa; W 27 N·m, 52 MPa).
+- Front W2: robust to 5 mm moves: pivot 2 of 6 directions broke a threshold (coil-over vs frame), damper end 0, rod mount 1 (rod vs rim) (node distances left out). Far from the driver space (81.3 mm), rack and column.
+- Rear R1: the furthest of the set from the chain estimate (35.4 mm) and the drivetrain keep-out (111.5 mm); engine features 25.9 mm, drive shaft 30.8 mm. MR flat: 0.504 / 0.506 / 0.505 (+0.1 %). Rod 1390 N, pivot 1870 N at ride.
+- Rear R1: rocker and coil-over between z 367 and 447 mm and outboard of |y| = 217 mm: above the chain estimate and outboard of the engine.
+
+**Cons**
+
+- Front W2: the spring load now goes through the upper ball joint and the UCA: the UCA, its pivots and the upright's upper joint carry the vertical load that the LCA carries in W (sizing not done here). The rocker turns more (-18.7 / +17.6 deg; W +-14.6), and the rod sits close to the tyre's inner face when the mount moves outboard (one 5 mm direction breaks the 15 mm rod-to-rim limit).
+- Front W2: as W, neither bracket is at a node (pivot 79.1 mm, eye 151.1 mm from the hoop's upper corner node; flagged, limit 60), the eye bracket comes off the front hoop's top bar (up to 58 N·m), and everything sits high (z 546-624 mm), just ahead of the hoop where the steering wheel, dash and sight line are (not modelled). Tightest gaps: coil-over vs the box's top side rail (a sketch line in the CAD) 7.9 mm, rocker hub 14.8 mm, eyes left vs right 15.1 mm.
 - Rear R1: rocker and coil-over eye both on brackets at mid-span of the upper side rail, 118 and 150 mm from nodes (flagged, limit 60 mm), with bracket couples up to 84 / 64 N·m into that rail. The LCA rear leg carries the clevis 58.8 mm from the ball joint: about 46 N·m of bending at ride (87 MPa, hand estimate). Tightest gaps: rocker hub 4.2 mm (limit 2), coil-over vs the rail 7.0 mm, rod vs UCA front leg 7.0 mm. 5 mm moves: pivot 3 of 6 directions broke a threshold, damper end 1, rod mount 0 (node distances left out).
 
 **Not checked**

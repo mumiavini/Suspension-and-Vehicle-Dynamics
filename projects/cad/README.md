@@ -52,6 +52,11 @@ concept X. Run and open it like the X, Y, Z macros above. Regenerate with
 `--project projects/FSAE_2027_rocker_concept_W.vdproj.json --reservoir front=1,0 rear=1,0`
 and `--name suspension_W_solids`, or `--name suspension_W_assembly --asm-name SUSP_W`.
 
+Concept W2 is W with the pushrod on the UCA instead of the LCA (a short rod from the
+top of the UCA up to the rocker): `suspension_W2_assembly_Xasis_33.3.bas` (folder
+`SUSP_W2`) and `suspension_W2_solids_*.bas`, same `--reservoir front=1,0 rear=1,0`,
+from `projects/FSAE_2027_rocker_concept_W2.vdproj.json`.
+
 ## Suspension solids for SolidWorks (concept GH: front of G, rear of H)
 
 The team project's rocker layout (`projects/rocker_concepts/`; earlier
