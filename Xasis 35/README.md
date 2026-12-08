@@ -13,7 +13,11 @@ as they are, for reference.
 | `pdf_points.json` | The report's numbers (§4, §5), typed in once, left side, PDF frame | the PDF |
 | `SUSP_PDF.SLDPRT` | The report's suspension in the chassis frame: the points sketch `PDF_pontos` and one round bar per wishbone leg | built from `pdf_points.json` |
 | `RODA_ESTRELA.SLDPRT` | The team's wheel ("roda estrela"), copied from `Ultimos conceitos/SUSP_W/`, with its `P_CENTER` / `P_CENTER_B` reference points | team CAD |
-| `MONT_XASIS35_SUSP_PDF.SLDASM` | Xasis 35 with `SUSP_PDF` and four wheels on it, all fixed | built |
+| `SUSP_DIA/` | The team's front dampers (with springs), rockers, rocker tabs and damper support, from `Mont_SuspDia.zip` (2026-12-08), and `placement.json` with their poses on the chassis | team CAD |
+| `MANGAS/MANGA_<FL,FR,RL,RR>.SLDPRT` | First sketch of each upright, from the PDF points | built |
+| `DIRECAO/Cremalheira.SLDPRT` | The team's rack bar (from Downloads, 2026-10-17) | team CAD |
+| `DIRECAO/steering.json`, `DIRECAO/BARRAS.SLDPRT` | The chosen rack station, tie-rod points, and the two tie rods | `_gerador/rack_study.py` |
+| `MONT_XASIS35_SUSP_PDF.SLDASM` | Xasis 35 with `SUSP_PDF`, four wheels, the `SUSP_DIA` parts, the four uprights, the rack and the tie rods, all fixed | built |
 | `_gerador/build_pdf_suspension.py` | Builds the last two through SolidWorks | |
 
 The VD Studio project with these points stays with the other projects (VD Studio
@@ -95,6 +99,124 @@ Node positions are from `projects/cad/Xasis 35_survey.json`.
 As the PDF says itself (§8): no upright / ball-joint details beyond the wishbone
 tips, no tie rods or toe links, no wheel offset, no pushrod or damper points.
 Those are still design values (`design_intent`) or come from the chassis CAD.
+
+## Front dampers and rockers (`SUSP_DIA/`)
+
+Taken from the team's front assembly `Mont_SuspDia.SLDASM` (in
+`Mont_SuspDia.zip`): `Amortecedores_Dia.SLDASM` (the two coil-overs,
+`Amortecedor.SLDPRT` with its spring, and the damper support
+`Suporte amortecedor.SLDASM`), four `balancim` rocker plates and four
+`aba_balkancim` rocker tabs. The zip's own chassis, wheel and sketch were not
+taken: ours are already here.
+
+- **Placement.** The zip's `Xasis 35.SLDPRT` has the same frame as ours
+  (identical box and PSD / PST pick-up sketches; it has 5 more bodies and a
+  different `Tri_Meio` sketch). So each part's pose relative to *their*
+  chassis is its pose on ours. `SUSP_DIA/placement.json` records those poses.
+  The build inserts every part fixed at its pose and checks the 7 parts inside
+  `Amortecedores_Dia` against their recorded poses (all exact).
+- **Their PDF alignment differs from ours by 9.19 mm.** The zip's
+  `sketch susp.SLDPRT` holds exactly the PDF's points (sketches
+  `Braços Susp`, `Centro das Rodas`). Its author placed it with the same turn,
+  (-x, y, -z), but moved it **9.19 mm rearward and 1.2 mm down** (chassis
+  +y, +z) against the chassis; their wheels follow it. This repo's `SUSP_PDF`
+  and wheels use no shift. The dampers and rockers are placed relative to the
+  chassis, so they sit where the team drew them, but our wishbones and wheels
+  are 9.19 / 1.2 mm away from where theirs were. There is no pushrod in either
+  assembly yet. Settle which alignment is meant (same question as the 18 mm
+  pivots above).
+- **Interference.** The new parts touch nothing of ours. Each coil-over
+  overlaps its own support by about 0.5 mm³ (4 places, 2 mm³ in all), as in
+  the team's assembly.
+
+## Uprights: first sketch (`MANGAS/`)
+
+One part per corner, drawn in the chassis frame from the PDF's points and
+fixed at the assembly origin. Each has:
+
+- a 3D sketch `eixos`: the kingpin axis (lower to upper wishbone tip), the
+  spindle axis from the kingpin (at wheel-centre height) through the wheel
+  centre to the hub face, and the wheel-centre point;
+- a bearing housing on the spindle (Ø 80 x 40 mm, outboard face 10 mm inboard
+  of the wheel-centre plane), a ball-joint boss on each tip (Ø 36 x 24 mm,
+  along the kingpin) and a Ø 24 mm round arm from the housing to each boss.
+
+**Every size is a placeholder** (`UPRIGHT` in `_gerador/build_pdf_suspension.py`):
+nothing here is a bearing, ball-joint or hub selection. Each solid is a
+circular sweep along its own sketch line, so diameters and end points can be
+edited. Not drawn yet: **the steering arm and the rear toe-link arm** (the
+PDF has no tie-rod or toe-link point; the front steering arm is now drawn, see
+below), the hub, the brake disc and the caliper.
+
+What the PDF points give (left side, 0 camber, 0 toe, ground at the tyre's
+free radius of 252.6 mm below the wheel centre):
+
+| | Front | Rear |
+|---|---|---|
+| KPI | 10.2° | 9.1° |
+| Caster | 5.0° | 0.0° |
+| Kingpin length (ball joint to ball joint) | 255.9 mm | 253.2 mm |
+| Spindle length (kingpin to wheel centre, at wheel-centre height) | 56.8 mm | 53.6 mm |
+| Scrub radius at the ground | 11.5 mm | 13.1 mm |
+| Mechanical trail | 22.0 mm | -1.0 mm |
+| Ball joints from the wheel axis | 135.5 / 116.4 mm | 134.0 / 116.0 mm |
+
+Interference: the uprights touch nothing but the wishbone bars, where those
+end at the ball-joint centres. No upright touches a wheel. That is static, at
+0 steer, without the hub, the disc or the caliper.
+
+## Steering: rack station and tie rods (`DIRECAO/`)
+
+There was no rack position for Xasis 35, so it follows the method of the
+earlier stages (`steering_geometry.py`, the 2027 team project), changing only
+what the new parts force. `_gerador/rack_study.py` does the work on VD
+Studio's engine (DWSolver), using `projects/FSAE_2027_pdf_report_points.vdproj.json`.
+
+- **Steering arm: the 2027 rule, unchanged.** The tie-rod outer point is
+  40 mm up the kingpin from the lower ball joint, then 80 mm forward at -12°
+  (`_tro_from_arm_params`; it reproduces the 2027 project's point to
+  0.000000 mm).
+- **Inner points come from the rack CAD.** `Cremalheira.SLDPRT` is a Ø 17 x
+  265 mm bar whose eye holes are at ±120.5 mm. That fixes the half length,
+  which 2027 had solved freely (±270 mm). Its 80 mm of teeth match the
+  2027 travel of ±38 mm.
+- **Zero bump steer comes from the rack height.** With the half length fixed,
+  2027's zero-bump-steer condition is solved for the height instead.
+- **The station moved.** 2027's station (30 mm behind the axle) is inside
+  the team's new damper set, so the rack goes to the first clear station
+  ahead of or behind that set (25 mm from its box).
+
+| Station | Ahead (chosen) | Behind |
+|---|---|---|
+| Rack, from the front axle | 48.5 mm ahead | 68.4 mm behind |
+| Rack height (zero bump steer) | 149.0 mm above ground | 148.0 mm |
+| Tie rod (band 150-350) | **474 mm** | **497 mm** |
+| Ackermann at 10° (band 60-120 %) | **28.9 %** | 64.9 % |
+| Steering-wheel torque, max (≤ 10) | 9.4 N·m | **12.1 N·m** |
+| Rod-end misalignment, max (≤ 12°) | 7.9° | 7.9° |
+| Steering ratio, on centre | 4.87:1 | 4.61:1 |
+| Bump steer, linear / peak | 0.00002 °/mm / 0.15° | 0.00002 °/mm / 0.16° |
+
+Ground is 75 mm below the PDF's Z = 0, as in the PDF-points project.
+**Behind is not buildable**: its tie rods pass through the team's rockers
+(at the rockers' lateral position they are at x -30 to -3 mm and z 156-161 mm,
+inside the rocker boxes). Ahead clears them by 35 mm or more. So the assembly
+uses **ahead, with the 2027 arm angle**. In the chassis frame, the rack centre
+is at (0, -169.5, -74.0) mm. Its consequences are flagged, not fixed:
+
+- The tie rods are 474 mm long, beyond the 2027 band of 150-350 mm. That
+  is what eyes at ±120.5 mm give.
+- Ackermann is 28.9 %, below the 2027 band of 60-120 %. No arm angle reaches
+  2027's 100 % target here. At -30° it is 70 % (in band), so the arm angle is
+  the lever, at the cost of the other numbers. That needs re-checking.
+- The checks are static: the interference is at zero steer and ride height.
+  No sweep over steer and travel was run in the CAD.
+
+Built parts: a Ø 20 mm steering arm from the kingpin (40 mm up) to the tie-rod
+outer point on each front upright, with a Ø 24 mm eye there, and Ø 16 mm tie
+rods in `BARRAS.SLDPRT`. These are placeholders like the rest. No rack housing
+or pinion is drawn, and the pinion side of the bar is not set. Interference:
+the rack, the tie rods and the arms touch only each other, at their joints.
 
 ## Where the work goes
 

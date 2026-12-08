@@ -1,0 +1,48 @@
+{
+ "source": "rack_study.py, station 'ahead', 2027 arm angle (see README)",
+ "frame": "Xasis 35 chassis frame, mm (ISO -> chassis: (x, y, z) -> (-y, -x - 120.4, 75 - z))",
+ "rack_x_mm_rearward_of_axle": -48.5,
+ "rack_z_mm_above_ground": 148.968,
+ "steer_arm_angle_deg": -12.0,
+ "rack_centre": [
+  0.0,
+  -169.5,
+  -73.9682
+ ],
+ "tri": {
+  "FL": [
+   -120.5,
+   -169.5,
+   -73.9682
+  ],
+  "FR": [
+   120.5,
+   -169.5,
+   -73.9682
+  ]
+ },
+ "tro": {
+  "FL": [
+   -592.1523,
+   -205.524,
+   -103.7823
+  ],
+  "FR": [
+   592.1523,
+   -205.524,
+   -103.7823
+  ]
+ },
+ "arm_base": {
+  "FL": [
+   -576.9674,
+   -127.5618,
+   -94.2265
+  ],
+  "FR": [
+   576.9674,
+   -127.5618,
+   -94.2265
+  ]
+ }
+}

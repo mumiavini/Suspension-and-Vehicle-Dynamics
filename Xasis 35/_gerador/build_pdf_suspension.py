@@ -18,7 +18,19 @@ model's frame and writes, next to ``Xasis 35.SLDPRT``:
 * ``MONT_XASIS35_SUSP_PDF.SLDASM``: the chassis and that part, both fixed at the
   assembly origin, so every point sits where the PDF puts it in the chassis frame; and four
   wheels, fixed with ``P_CENTER`` on the PDF's wheel centres and the spin axis straight
-  across the car (0 camber, 0 toe: the PDF gives neither).
+  across the car (0 camber, 0 toe: the PDF gives neither); and the team's front dampers
+  (with springs), rockers, rocker tabs and damper support from ``SUSP_DIA`` (taken from
+  ``Mont_SuspDia.zip``), each fixed at the pose relative to the chassis that
+  ``SUSP_DIA\placement.json`` records from the team's own assembly.
+* ``MANGAS\MANGA_<corner>.SLDPRT``: a FIRST SKETCH of each upright, in the chassis frame:
+  the kingpin axis (lower to upper wishbone tip), the spindle axis (on the wheel centre,
+  straight across: 0 camber, 0 toe), a bearing housing on the spindle, a ball-joint boss on
+  each tip and a round arm from the housing to each boss. Every size is in ``UPRIGHT`` and
+  is a placeholder, not a design value. No rear toe-link arm: the PDF has no toe-link point.
+* Steering, if ``DIRECAO\steering.json`` exists (written from ``rack_study.py``'s chosen
+  station): the team's rack ``DIRECAO\Cremalheira.SLDPRT`` on its station, a steering arm on
+  each front upright (kingpin point to the tie-rod outer point) and ``DIRECAO\BARRAS.SLDPRT``
+  with the two tie rods, eye to tie-rod outer point.
 
 Frames (see ..\README.md): the PDF has X to the left, Y to the rear, Z up. Xasis 35 has
 Y to the rear too, but Z points DOWN (the upper pivots are at more negative z), so its X
@@ -47,6 +59,27 @@ ASM = os.path.join(FOLDER, "MONT_XASIS35_SUSP_PDF.SLDASM")
 WHEEL = os.path.join(FOLDER, "RODA_ESTRELA.SLDPRT")
 WHEEL_SRC = os.path.join(os.path.dirname(FOLDER), "Ultimos conceitos", "SUSP_W", "RODA_ESTRELA.SLDPRT")
 WHEEL_CENTER_Y_MM = -77.39  # P_CENTER on the wheel part's "Plano medio"
+SUSP_DIA = os.path.join(FOLDER, "SUSP_DIA")
+MANGAS = os.path.join(FOLDER, "MANGAS")
+# upright first sketch: placeholders (mm), not design values
+UPRIGHT = {
+    "housing_od": 80.0,       # bearing housing, coaxial with the spindle
+    "housing_len": 40.0,
+    "housing_face": -10.0,    # its outboard face, from the wheel-centre plane (+ outboard)
+    "boss_od": 36.0,          # ball-joint bosses, along the kingpin axis
+    "boss_len": 24.0,
+    "arm_od": 24.0,           # arms from the housing centre to each boss
+    "hub_face": 77.39,        # wheel hub face from the wheel-centre plane (RODA_ESTRELA)
+}
+UPRIGHT_RGB = (0.45, 0.62, 0.50)
+PLACEMENT = os.path.join(SUSP_DIA, "placement.json")
+DIRECAO = os.path.join(FOLDER, "DIRECAO")
+STEERING = os.path.join(DIRECAO, "steering.json")
+RACK = os.path.join(DIRECAO, "Cremalheira.SLDPRT")
+TIE_RODS = os.path.join(DIRECAO, "BARRAS.SLDPRT")
+STEER_RGB = (0.75, 0.75, 0.80)
+STEER_ARM_OD = 20.0     # placeholders, like UPRIGHT
+TIE_ROD_OD = 16.0
 
 BAR_DIA_MM = 16.0  # display placeholder: the PDF gives no tube dimensions
 COLORS = {"UCA": (0.15, 0.35, 0.85), "LCA": (0.90, 0.45, 0.10)}
@@ -150,14 +183,14 @@ class Build:
             C(self.model, "BlankSketch")
         self.clear()
 
-    def bar(self, name, p1, p2, rgb):
+    def bar(self, name, p1, p2, rgb, dia_mm=BAR_DIA_MM):
         path = self.sketch3d(name + "_eixo", lambda sm: C(sm, "CreateLine", *m(p1), *m(p2)) is not None)
         if path is None:
             return
         fm = self.model.FeatureManager
         data = C(fm, "CreateDefinition", 17)  # swFmSweep
         data.CircularProfile = True
-        data.CircularProfileDiameter = BAR_DIA_MM * MM
+        data.CircularProfileDiameter = dia_mm * MM
         self.clear()
         f = C(fm, "CreateFeature", data) if C(path, "Select2", False, 4) else None
         self.clear()
@@ -191,11 +224,62 @@ class Build:
         C(self.model, "ForceRebuild3", False)
         self.save_as(PART)
 
+    def upright(self, cid, arms, wc_):
+        """First sketch of one upright, drawn in the chassis frame (insert at the origin)."""
+        U = arms[f"{cid}_UCA"]["tip"]
+        L = arms[f"{cid}_LCA"]["tip"]
+        W = wc_
+        out = -1.0 if W[0] < 0 else 1.0                    # outboard along chassis X
+        a = (out, 0.0, 0.0)
+        k = [u - l for u, l in zip(U, L)]
+        kl = math.sqrt(sum(v * v for v in k))
+        k = [v / kl for v in k]                            # kingpin direction, lower -> upper
+        t = (W[2] - L[2]) / (U[2] - L[2])
+        K = [l + t * (u - l) for u, l in zip(U, L)]        # kingpin at wheel-centre height
+
+        def along(p, d, s):
+            return tuple(pv + s * dv for pv, dv in zip(p, d))
+
+        g = UPRIGHT
+        self.model = self.new_doc(8)
+        hub = along(W, a, g["hub_face"])
+        self.sketch3d("eixos", lambda sm: all(x is not None for x in (
+            C(sm, "CreateLine", *m(L), *m(U)),                    # kingpin
+            C(sm, "CreateLine", *m(K), *m(hub)),                  # spindle, to the hub face
+            C(sm, "CreatePoint", *m(W)))))
+        h1 = along(W, a, g["housing_face"])
+        h0 = along(h1, a, -g["housing_len"])
+        c = along(h1, a, -g["housing_len"] / 2)
+        self.bar("alojamento_rolamento", h0, h1, UPRIGHT_RGB, g["housing_od"])
+        for nm, p in (("rotula_sup", U), ("rotula_inf", L)):
+            self.bar(nm, along(p, k, -g["boss_len"] / 2), along(p, k, g["boss_len"] / 2), UPRIGHT_RGB, g["boss_od"])
+        self.bar("braco_sup", c, U, UPRIGHT_RGB, g["arm_od"])
+        self.bar("braco_inf", c, L, UPRIGHT_RGB, g["arm_od"])
+        st = self.steering
+        if st is not None and cid in st["tro"]:
+            tro, base = st["tro"][cid], st["arm_base"][cid]
+            self.bar("braco_direcao", base, tro, UPRIGHT_RGB, STEER_ARM_OD)
+            self.bar("olhal_direcao", along(tro, k, -12.0), along(tro, k, 12.0), UPRIGHT_RGB, 24.0)  # longer than the arm OD: no tangency
+        C(self.model, "ForceRebuild3", False)
+        os.makedirs(MANGAS, exist_ok=True)
+        self.save_as(os.path.join(MANGAS, f"MANGA_{cid}.SLDPRT"))
+
+    def tie_rods(self):
+        st = self.steering
+        self.model = self.new_doc(8)
+        self.sketch3d("barras", lambda sm: all(
+            C(sm, "CreateLine", *m(st["tri"][c]), *m(st["tro"][c])) is not None for c in st["tri"]))
+        for c in st["tri"]:
+            self.bar(f"barra_{c}", st["tri"][c], st["tro"][c], STEER_RGB, TIE_ROD_OD)
+        C(self.model, "ForceRebuild3", False)
+        self.save_as(TIE_RODS)
+
     def add_fixed(self, path, rt, title):
         """Insert a component and fix it at the pose rt = 3x3 rotation (images of the part's
         X, Y, Z axes) + translation, metres, as in the SolidWorks transform array."""
         if C(self.sw, "GetOpenDocumentByName", path) is None:
-            C(self.sw, "OpenDoc6", path, 1, 1, "", byref_long(), byref_long())
+            kind = 2 if path.upper().endswith(".SLDASM") else 1
+            C(self.sw, "OpenDoc6", path, kind, 1, "", byref_long(), byref_long())
             d = C(self.sw, "ActivateDoc3", title, False, 1, byref_long())
             if d is not None:
                 self.model = d
@@ -239,6 +323,36 @@ class Build:
         else:
             print(f"{cid} wheel: P_CENTER on the PDF centre ({d:.6f} mm)", flush=True)
 
+    def add_susp_dia(self, title):
+        """The team's dampers, rockers and their mounts, at their recorded chassis-relative poses."""
+        pl = json.load(open(PLACEMENT, encoding="utf-8"))
+        for comp in pl["components"]:
+            rt = [v for row in comp["rotation_rows"] for v in row] + [v * MM for v in comp["translation_mm"]]
+            c = self.add_fixed(os.path.join(SUSP_DIA, comp["file"]), rt, title)
+            if c is None or not comp["file"].upper().endswith(".SLDASM"):
+                continue
+            # a subassembly is placed whole: check its parts land where the team had them
+            want = {k["name"]: k for k in pl["check_children"]}
+            got = {}
+
+            def walk(x):
+                for k in C(x, "GetChildren") or []:
+                    got[k.Name2.split("/", 1)[1]] = k
+                    walk(k)
+            walk(c)
+            for nm, k in want.items():
+                g = got.get(nm)
+                if g is None:
+                    self.fail(f"{c.Name2}: no child {nm}")
+                    continue
+                a = g.Transform2.ArrayData
+                rt_k = [v for row in k["rotation_rows"] for v in row] + [v * MM for v in k["translation_mm"]]
+                err_r = max(abs(x - y) for x, y in zip(a[:9], rt_k[:9]))
+                err_t = max(abs(x - y) for x, y in zip(a[9:12], rt_k[9:12])) / MM
+                if err_r > 1e-6 or err_t > 0.01:
+                    self.fail(f"{c.Name2}/{nm} off its recorded pose ({err_t:.3f} mm, {err_r:.2e} rot)")
+            print(f"checked {len(want)} parts inside {c.Name2}", flush=True)
+
     def assembly(self, wheels):
         self.model = self.new_doc(9)
         self.save_as(ASM)
@@ -252,6 +366,14 @@ class Build:
         self.add_fixed(PART, ident, title)
         for cid, wc_ in wheels.items():
             self.add_wheel(cid, wc_, title)
+        self.add_susp_dia(title)
+        for cid in sorted(self.upright_files):
+            self.add_fixed(self.upright_files[cid], ident, title)
+        if self.steering is not None:
+            # rack part: its axis is the part's Z, centred on its origin -> chassis X (lateral)
+            rc = [v * MM for v in self.steering["rack_centre"]]
+            self.add_fixed(RACK, [0, 1, 0, 0, 0, 1, 1, 0, 0] + rc, title)
+            self.add_fixed(TIE_RODS, ident, title)
         C(self.model, "ForceRebuild3", False)
         self.model.ShowNamedView2("*Isometric", 7)
         C(self.model, "ViewZoomtofit2")
@@ -262,7 +384,8 @@ class Build:
 
 def main():
     force = "--force" in sys.argv[1:]
-    for p in (PART, ASM):
+    uprights = [os.path.join(MANGAS, f"MANGA_{c}.SLDPRT") for c in ("FL", "FR", "RL", "RR")]
+    for p in (PART, ASM, TIE_RODS, *uprights):
         if os.path.exists(p) and not force:
             sys.exit(f"{p} exists; pass --force to rebuild it")
     if not os.path.exists(CHASSIS):
@@ -270,19 +393,26 @@ def main():
     arms, wheels = load_points()
     b = Build()
     if force:  # an open copy would block the save; never throw away unsaved edits
-        for p in (ASM, PART):
+        for p in (ASM, PART, TIE_RODS, *uprights):
             d = C(b.sw, "GetOpenDocumentByName", p)
             if d is not None and C(d, "GetSaveFlag"):
                 sys.exit(f"{os.path.basename(p)} has unsaved changes in SolidWorks: save or close it first")
-        for p in (ASM, PART):
+        for p in (ASM, PART, TIE_RODS, *uprights):
             if C(b.sw, "GetOpenDocumentByName", p) is not None:
                 C(b.sw, "CloseDoc", os.path.basename(p))
     if not os.path.exists(WHEEL):
         shutil.copyfile(WHEEL_SRC, WHEEL)
         print(f"copied the wheel from {WHEEL_SRC}", flush=True)
+    b.steering = json.load(open(STEERING, encoding="utf-8")) if os.path.exists(STEERING) else None
     b.part(arms, wheels)
+    if b.steering is not None:
+        b.tie_rods()
+    b.upright_files = {}
+    for cid, wc_ in wheels.items():
+        b.upright(cid, arms, wc_)
+        b.upright_files[cid] = os.path.join(MANGAS, f"MANGA_{cid}.SLDPRT")
     b.assembly(wheels)
-    print(f"done: {len(arms)} wishbones, {2 * len(arms)} bars, {len(wheels)} wheels, "
+    print(f"done: {len(arms)} wishbones, {2 * len(arms)} bars, {len(wheels)} wheels, {len(b.upright_files)} uprights, "
           f"{b.fails} failure(s)")
     return 1 if b.fails else 0
 
