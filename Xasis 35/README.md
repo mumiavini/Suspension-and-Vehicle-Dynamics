@@ -214,11 +214,53 @@ is at (0, -169.5, -74.0) mm. Its consequences are flagged, not fixed:
 - The checks are static: the interference is at zero steer and ride height.
   No sweep over steer and travel was run in the CAD.
 
-Built parts: a Ø 20 mm steering arm from the kingpin (40 mm up) to the tie-rod
-outer point on each front upright, with a Ø 24 mm eye there, and Ø 16 mm tie
-rods in `BARRAS.SLDPRT`. These are placeholders like the rest. No rack housing
-or pinion is drawn, and the pinion side of the bar is not set. Interference:
-the rack, the tie rods and the arms touch only each other, at their joints.
+### The tie rod, rack to upright (`steering.json` → `tie_rod`)
+
+Defined from the earlier stages' rules where they have one, and from the rack
+CAD where it forces the choice. Sizes are estimates until parts are picked.
+
+| | Definition | From |
+|---|---|---|
+| Centre-to-centre at ride | 474.0 mm (rack eye to the upright joint) | rack study (ahead station) |
+| Rod ends | spherical, male thread, **10 mm bore**, ball 14 mm wide, housing Ø 28 mm | bore = the rack's Ø 10 mm eye; ball width = earlier rod-end size |
+| Bolt axes | **vertical at both ends** | `RodEndBolts` default (earlier stages) |
+| Inner joint | rod end **under** the rack's 6 mm eye tab, single shear, M10 bolt, 6 mm spacer | the rack is a single tab |
+| Outer joint | **double-shear clevis** on the upright's steering arm, vertical M10 bolt, 3 mm misalignment spacer each side | earlier stages' clevis |
+| Tube | Ø 16 mm, threaded inserts, one end left-hand; about 406 mm long (34 mm from each joint centre to the tube) | earlier stages' rod size |
+| Rod-end misalignment | 7.9° inner / 7.6° outer over bump × steer (limit 12°) | rack study, vertical bolts |
+
+Consequences of the rack's single tab:
+
+- **The rod end sits beside the tab, not in it.** The ball centre is 16 mm from
+  the tab's mid-plane (3 mm half tab + 6 mm spacer + 7 mm half ball). The spacer
+  is 6 mm so that the Ø 28 mm housing clears the Ø 17 mm bar next to the 24 mm
+  tab, and the 7.9° tilt.
+- **The ball centre is what has to sit on the zero-bump-steer point.** So the
+  rack itself sits 16 mm **above** it. The rack centre in the chassis frame is
+  at (0, -169.5, -90.0) mm.
+- **Why under, not on top.** With the rod end on top, the rack would sit
+  16 mm lower and hit the two front floor tubes ("assoalho frontal",
+  ±118.6 mm). Tried in SolidWorks: on top touches, under is clear.
+- **The rack is turned to suit.** Its part X (the eye-hole axis) is vertical:
+  rows `[0,0,1, 0,-1,0, 1,0,0]`.
+- **Single shear on a 6 mm tab** is weaker than the earlier stages' double
+  shear. It is flagged here, not sized: this tool does no stress work.
+
+Toe adjustment by turning the tube (left/right-hand ends) is approximately
+0.74° of toe per side per mm of tie-rod length. That comes from the on-centre
+rack travel per wheel degree, 1.35 mm/°, and the rod is 6° off lateral. With
+an M10 × 1.25 thread, one turn is 2.5 mm, about 1.9° of toe, so a quarter turn
+is about 0.5°.
+
+Built parts: on each front upright, a Ø 20 mm steering arm from the kingpin
+(40 mm up) to a clevis at the outer point (yoke Ø 10 mm, ears 6 mm, 3 mm gap
+each side of the rod end). `BARRAS.SLDPRT` holds, for each link, the two rod
+ends (Ø 28 × 14 mm along the bolt), the Ø 10 mm shanks and the Ø 16 mm tube.
+No rack housing or pinion is drawn, and the pinion side of the bar is not set.
+
+Interference: the rack and the front tie rods touch nothing, and the clevis
+gaps hold. The front tie rod passes 31.6 mm (centrelines) from the nearest
+frame tube.
 
 ## Rear toe link (`DIRECAO/toe_link.json`)
 
@@ -257,8 +299,10 @@ zero. The team project `FSAE_2027.vdproj.json` as it stands now reads
 and its toe link was not re-solved. So the 2027 column quotes the audit.
 
 Built parts: a Ø 20 mm toe-link arm on each rear upright, from the kingpin
-(level with the outboard point) to the outboard point, with a Ø 24 mm eye
-there, and the two Ø 16 mm links in `BARRAS.SLDPRT`. These are placeholders.
+(level with the outboard point) to a clevis at the outboard point, and the two
+links in `BARRAS.SLDPRT`. Both use the same rod ends, clevis and tube as the
+front tie rod. The inner rod end's chassis clevis is not drawn, because its
+bracket waits on the 18 mm question. These are placeholders.
 Interference: each link crosses the frame tube at the rear lower-box corner
 (PST sketch), 26 mm from its inboard end. This has the same cause as the
 wishbone bars: the PDF's LCA rear pickup is 18 mm inboard of the chassis

@@ -7,7 +7,7 @@
  "rack_centre": [
   0.0,
   -169.5,
-  -73.9682
+  -89.9682
  ],
  "tri": {
   "FL": [
@@ -44,5 +44,39 @@
    -127.5618,
    -94.2265
   ]
+ },
+ "rack_rows": [
+  0,
+  0,
+  1,
+  0,
+  -1,
+  0,
+  1,
+  0,
+  0
+ ],
+ "tie_rod": {
+  "source": "earlier stages (export_suspension_solids SIZES, RodEndBolts, rocker-concept estimates) + Cremalheira.SLDPRT",
+  "rod_end": {
+   "type": "spherical rod end, male thread",
+   "bore_mm": 10.0,
+   "ball_width_mm": 14.0,
+   "housing_od_mm": 28.0,
+   "centre_to_tube_end_mm": 34.0,
+   "source": "estimate (bore from the rack's 10 mm eye)"
+  },
+  "bolt_axis": "vertical, both ends (RodEndBolts default)",
+  "inner_joint": "rod end UNDER the rack's 6 mm eye tab, single shear, M10 bolt, 6 mm spacer (clears the 17 mm bar beside the tab and the misalignment); ball centre 16 mm below the tab mid-plane (3 + 6 + 7), so the rack sits 16 mm above the zero-bump-steer point. With the rod end on top instead, the rack would sit 16 mm lower and hit the front floor tubes ('assoalho frontal')",
+  "outer_joint": "double-shear clevis on the upright steering arm, vertical M10 bolt, 3 mm misalignment spacers each side",
+  "tube": {
+   "od_mm": 16.0,
+   "source": "earlier stages' rod size, estimate",
+   "ends": "threaded inserts, one left-hand: turning the tube changes the length"
+  },
+  "spacer_mm": {
+   "rack_side": 6.0,
+   "upright_clevis_each_side": 3.0
+  }
  }
 }

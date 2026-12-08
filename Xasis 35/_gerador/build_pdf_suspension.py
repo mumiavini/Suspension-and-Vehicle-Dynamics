@@ -84,6 +84,11 @@ TIE_RODS = os.path.join(DIRECAO, "BARRAS.SLDPRT")
 STEER_RGB = (0.75, 0.75, 0.80)
 STEER_ARM_OD = 20.0     # placeholders, like UPRIGHT
 TIE_ROD_OD = 16.0
+# tie rods / toe links: spherical rod ends (10 mm bore, the rack's eye), vertical bolts
+# (RodEndBolts default), tube between them; sizes are estimates, see DIRECAO\steering.json
+ROD_END = {"housing_od": 28.0, "ball_w": 14.0, "shank_od": 10.0, "c2tube": 34.0}
+BOLT_AXIS = (0.0, 0.0, 1.0)  # chassis frame: vertical
+CLEVIS = {"gap": 3.0, "ear_t": 6.0, "yoke_back": 20.0, "ear_fwd": 10.0, "yoke_od": 10.0}
 
 BAR_DIA_MM = 16.0  # display placeholder: the PDF gives no tube dimensions
 COLORS = {"UCA": (0.15, 0.35, 0.85), "LCA": (0.90, 0.45, 0.10)}
@@ -263,19 +268,47 @@ class Build:
         if st is not None and cid in st["tro"]:
             tro, base = st["tro"][cid], st["arm_base"][cid]
             nm = "direcao" if cid[0] == "F" else "convergencia"
-            self.bar(f"braco_{nm}", base, tro, UPRIGHT_RGB, STEER_ARM_OD)
-            self.bar(f"olhal_{nm}", along(tro, k, -12.0), along(tro, k, 12.0), UPRIGHT_RGB, 24.0)  # longer than the arm OD: no tangency
+            # arm to a double-shear clevis around the rod end (vertical bolt): a yoke behind the
+            # joint and two ears above and below the rod-end ball
+            u = [t - b for t, b in zip(tro, base)]
+            ul = math.sqrt(sum(v * v for v in u))
+            u = [v / ul for v in u]
+            v = BOLT_AXIS
+            cv = CLEVIS
+            ear = ROD_END["ball_w"] / 2 + cv["gap"] + cv["ear_t"] / 2
+            yoke = along(tro, u, -cv["yoke_back"])
+            self.bar(f"braco_{nm}", base, yoke, UPRIGHT_RGB, STEER_ARM_OD)
+            self.bar(f"garfo_{nm}", along(yoke, v, -(ear + cv["ear_t"] / 2 + 2.0)),   # past the ears:
+                     along(yoke, v, ear + cv["ear_t"] / 2 + 2.0), UPRIGHT_RGB, cv["yoke_od"])  # no flush faces
+            for side, sg in (("sup", -1.0), ("inf", 1.0)):     # chassis z is down
+                e0 = along(yoke, v, sg * ear)
+                self.bar(f"orelha_{nm}_{side}", e0, along(along(tro, v, sg * ear), u, cv["ear_fwd"]),
+                         UPRIGHT_RGB, cv["ear_t"])
         C(self.model, "ForceRebuild3", False)
         os.makedirs(MANGAS, exist_ok=True)
         self.save_as(os.path.join(MANGAS, f"MANGA_{cid}.SLDPRT"))
 
     def tie_rods(self):
+        """Each link: a rod end at both joints (ball along the bolt), shanks, and the tube."""
         st = self.steering
         self.model = self.new_doc(8)
         self.sketch3d("barras", lambda sm: all(
             C(sm, "CreateLine", *m(st["tri"][c]), *m(st["tro"][c])) is not None for c in st["tri"]))
+        r = ROD_END
         for c in st["tri"]:
-            self.bar(f"barra_{c}", st["tri"][c], st["tro"][c], STEER_RGB, TIE_ROD_OD)
+            p, q = st["tri"][c], st["tro"][c]
+            d = [b - a for a, b in zip(p, q)]
+            n = math.sqrt(sum(x * x for x in d))
+            u = [x / n for x in d]
+            t0 = tuple(a + r["c2tube"] * x for a, x in zip(p, u))
+            t1 = tuple(b - r["c2tube"] * x for b, x in zip(q, u))
+            for end, j in (("int", p), ("ext", q)):
+                self.bar(f"terminal_{c}_{end}", tuple(a - r["ball_w"] / 2 * b for a, b in zip(j, BOLT_AXIS)),
+                         tuple(a + r["ball_w"] / 2 * b for a, b in zip(j, BOLT_AXIS)), STEER_RGB, r["housing_od"])
+            # shanks run 5 mm into the tube (threaded insert): no flush end faces
+            self.bar(f"haste_{c}_int", p, tuple(a + 5.0 * x for a, x in zip(t0, u)), STEER_RGB, r["shank_od"])
+            self.bar(f"haste_{c}_ext", tuple(a - 5.0 * x for a, x in zip(t1, u)), q, STEER_RGB, r["shank_od"])
+            self.bar(f"tubo_{c}", t0, t1, STEER_RGB, TIE_ROD_OD)
         C(self.model, "ForceRebuild3", False)
         self.save_as(TIE_RODS)
 
@@ -377,7 +410,8 @@ class Build:
         if self.steering is not None and "rack_centre" in self.steering:
             # rack part: its axis is the part's Z, centred on its origin -> chassis X (lateral)
             rc = [v * MM for v in self.steering["rack_centre"]]
-            self.add_fixed(RACK, [0, 1, 0, 0, 0, 1, 1, 0, 0] + rc, title)
+            rows = self.steering.get("rack_rows", [0, 1, 0, 0, 0, 1, 1, 0, 0])
+            self.add_fixed(RACK, list(rows) + rc, title)
         if self.steering is not None:
             self.add_fixed(TIE_RODS, ident, title)
         C(self.model, "ForceRebuild3", False)
