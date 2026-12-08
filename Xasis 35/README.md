@@ -12,7 +12,8 @@ as they are, for reference.
 | `pdf_report_suspension_points.SLDPRT` | The report's points sketched in SolidWorks, in the PDF's frame (made 2026-12-07, moved here from `projects/cad/`) | derived from the PDF |
 | `pdf_points.json` | The report's numbers (§4, §5), typed in once, left side, PDF frame | the PDF |
 | `SUSP_PDF.SLDPRT` | The report's suspension in the chassis frame: the points sketch `PDF_pontos` and one round bar per wishbone leg | built from `pdf_points.json` |
-| `MONT_XASIS35_SUSP_PDF.SLDASM` | Xasis 35 with `SUSP_PDF` on it, both fixed at the origin | built |
+| `RODA_ESTRELA.SLDPRT` | The team's wheel ("roda estrela"), copied from `Ultimos conceitos/SUSP_W/`, with its `P_CENTER` / `P_CENTER_B` reference points | team CAD |
+| `MONT_XASIS35_SUSP_PDF.SLDASM` | Xasis 35 with `SUSP_PDF` and four wheels on it, all fixed | built |
 | `_gerador/build_pdf_suspension.py` | Builds the last two through SolidWorks | |
 
 The VD Studio project with these points stays with the other projects (VD Studio
@@ -49,7 +50,22 @@ PDF's to 0.001 mm.
   tube sizes. Each bar is a circular sweep along its own 3D sketch line
   (`<arm>_perna_<n>_eixo`), so the diameter is an editable dimension.
 - UCA in blue, LCA in orange. Wheel centres are points in `PDF_pontos`. No
-  uprights, tie rods, wheels or dampers: the report has none.
+  uprights, tie rods or dampers: the report has none.
+- Four `RODA_ESTRELA` wheels, fixed, with `P_CENTER` (the wheel centre, on the
+  part's mid plane, 77.39 mm inboard of the hub face) on the PDF's wheel
+  centres, the hub face outboard and the spin axis straight across the car:
+  **0 camber and 0 toe**, because the report gives neither. Checked in the
+  build: each `P_CENTER` is on its PDF centre to 0.000001 mm.
+- The tyre is 505 mm in diameter. With the wheel centre 171 mm above the
+  chassis datum, the undeflected tyre reaches 81.6 mm *below* that datum. The
+  ground would then be there, and the lower pick-up nodes about 124 mm above
+  it. That is this tyre's free radius, not a ride height anyone has chosen.
+- Interference (SolidWorks, static): no wheel touches anything. The bars
+  overlap the frame tubes at 80 places, near the pivots: the PDF's pivots are
+  3-18 mm from the tube centrelines and no brackets are drawn.
+- Opening the assembly rebuilds `Xasis 35.SLDPRT` and marks it modified. The
+  model does not change (same bodies, sketches and features), but answer
+  **No** for it when SolidWorks asks to save, so the file stays as received.
 
 ### The PDF's pivots are not on the chassis nodes
 
