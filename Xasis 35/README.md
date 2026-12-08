@@ -9,27 +9,70 @@ as they are, for reference.
 |---|---|---|
 | `Xasis 35.SLDPRT` | New chassis part (received 2026-12-08) | `cad` |
 | `relatorio_pontos_suspensao.pdf` | Suspension points report: four wishbones (outer point + two inboard pivots each) and the two wheel centres, left side; the right side is mirrored | as given by its author |
-| `pdf_report_suspension_points.SLDPRT` | The report's points sketched in SolidWorks (made 2026-12-07, moved here from `projects/cad/`) | derived from the PDF |
+| `pdf_report_suspension_points.SLDPRT` | The report's points sketched in SolidWorks, in the PDF's frame (made 2026-12-07, moved here from `projects/cad/`) | derived from the PDF |
+| `pdf_points.json` | The report's numbers (§4, §5), typed in once, left side, PDF frame | the PDF |
+| `SUSP_PDF.SLDPRT` | The report's suspension in the chassis frame: the points sketch `PDF_pontos` and one round bar per wishbone leg | built from `pdf_points.json` |
+| `MONT_XASIS35_SUSP_PDF.SLDASM` | Xasis 35 with `SUSP_PDF` on it, both fixed at the origin | built |
+| `_gerador/build_pdf_suspension.py` | Builds the last two through SolidWorks | |
 
 The VD Studio project with these points stays with the other projects (VD Studio
 looks for projects there): `projects/FSAE_2027_pdf_report_points.vdproj.json`.
 
-## The report's frame is not ISO 8855
+## Frames: PDF, chassis CAD, ISO 8855
 
-The PDF uses its own axes. Convert before typing any number into vdcore or
-VD Studio:
+| PDF | Meaning | Xasis 35 CAD | ISO 8855 (this repo) |
+|---|---|---|---|
+| X | lateral, + to the car's **left** | -x (CAD X+ is right) | y |
+| Y | longitudinal, + to the **rear** | y | -x |
+| Z | up | -z (CAD Z+ is **down**) | z |
 
-| PDF | Meaning | ISO 8855 (this repo) |
-|---|---|---|
-| X | lateral, + to the car's **left** | y |
-| Y | longitudinal, + to the **rear** | -x |
-| Z | up, Z = 0 "ground" | z |
+The PDF and the chassis CAD share their origin: on the centreline, at the front
+LCA's rear pivot station, 42.4 mm below the lower pick-up nodes. So the PDF's
+"Z = 0 is the ground" is really the **chassis datum, not the ground**: that is
+why its wheel centres sit at Z = 171 mm. Where the ground is (ride height) is
+not in the report.
 
 `FSAE_2027_pdf_report_points.vdproj.json` applies x = -Y_pdf - 120.4 and
 z = Z_pdf + 75, which puts the front wheel centre at x = 0.6, z = 246. Check
-those two offsets before relying on that project. The PDF puts the wheel
-centres at Z = 171 mm, which is a short loaded radius for its own "Z = 0 is the
-ground".
+those two offsets against the real ride height before relying on that project.
+
+## The assembly (`MONT_XASIS35_SUSP_PDF.SLDASM`)
+
+Built with `python -I _geradoruild_pdf_suspension.py` (add `--force` to
+rebuild; it refuses to overwrite otherwise). `SUSP_PDF.SLDPRT` is drawn
+directly in the chassis frame, with (x, y, z)_CAD = (-x, y, -z)_PDF and no
+shift, so both components are simply fixed at the assembly origin. Read back
+from the saved part, all 28 points (8 wishbones, 4 wheel centres) are the
+PDF's to 0.001 mm.
+
+- The bars are Ø 16 mm round bar, a **display placeholder**: the PDF gives no
+  tube sizes. Each bar is a circular sweep along its own 3D sketch line
+  (`<arm>_perna_<n>_eixo`), so the diameter is an editable dimension.
+- UCA in blue, LCA in orange. Wheel centres are points in `PDF_pontos`. No
+  uprights, tie rods, wheels or dampers: the report has none.
+
+### The PDF's pivots are not on the chassis nodes
+
+Every inboard pivot sits off the nearest pick-up node of the chassis sketches
+`PSD` / `PST` by almost the same amount: **18 mm inboard**, 3 mm forward and
+0.6 mm lower (front UCA: 13-23 mm). The same pattern on all 16 pivots points to
+a systematic difference between the report and this chassis (an older or
+narrower frame, or pivots deliberately moved), not to typos. The assembly
+places them where the PDF says. Ask the report's author which one is meant
+before designing brackets.
+
+| Pivot (left; the right mirrors) | PDF, chassis frame | Nearest node | Distance |
+|---|---|---|---|
+| FL UCA 1 | (-263, -218, -256) | PSD (-280.0, -202.1, -257.9) | 23.4 mm |
+| FL UCA 2 | (-263, -17, -247) | Tri_Meio (-275.8, -13.4, -249.1) | 13.5 mm |
+| FL LCA 1 | (-212, -3, -43) | PSD (-230.0, 0.0, -42.4) | 18.3 mm |
+| FL LCA 2 | (-212, -238, -43) | (-230.0, -232.4, -51.2) | 20.5 mm |
+| RL UCA 1 | (-218, 1342, -255) | PST (-234.6, 1348.8, -254.1) | 18.0 mm |
+| RL UCA 2 | (-262, 1220, -263) | PST (-280.0, 1223.0, -262.4) | 18.3 mm |
+| RL LCA 1 | (-183, 1322, -54) | PST (-201.0, 1325.0, -53.4) | 18.3 mm |
+| RL LCA 2 | (-221, 1156, -54) | PST (-239.0, 1159.0, -53.4) | 18.3 mm |
+
+Node positions are from `projects/cad/Xasis 35_survey.json`.
 
 ## What the report does not give
 
@@ -43,4 +86,4 @@ Those are still design values (`design_intent`) or come from the chassis CAD.
   `scripts/survey_chassis.py`) write to `projects/cad/`, like Xasis 33.3's.
 - VD Studio projects and variants go in `projects/`; concept studies go in
   `projects/rocker_concepts/`.
-- SolidWorks assemblies built on this chassis go here, in subfolders.
+- SolidWorks assemblies built on this chassis go here; their builder scripts in `_gerador/`.
