@@ -1,0 +1,148 @@
+{
+ "method": "2027 (geometry_summary REAR_TOE_LINK_*): inboard on the LCA rear bracket, Z for zero linear bump steer, rounded to the mm; outboard = the 2027 rear upright's steering-arm point carried rigidly onto the PDF upright",
+ "outboard_in_upright_frame_mm": [
+  58.5277,
+  -29.4627,
+  54.6
+ ],
+ "z_null_mm": 170.6613,
+ "z_built_mm": 171.0,
+ "iso_left": {
+  "inboard": [
+   -1442.4,
+   183.0,
+   171.0
+  ],
+  "outboard": [
+   -1596.5472,
+   523.685,
+   183.3018
+  ]
+ },
+ "link_length_mm": 374.14,
+ "plan_view_sweep_deg": 24.34,
+ "outboard_behind_axle_mm": 56.15,
+ "inboard_above_lca_rear_mm": 42.0,
+ "clearance_to_lca_rear_leg_centreline_mm": 42.0,
+ "kpis": {
+  "rear.toe_L": {
+   "label": "Toe per side (L)",
+   "value": 3.181644951725117e-15,
+   "unit": "deg",
+   "band": null
+  },
+  "rear.total_toe": {
+   "label": "Total toe (L + R)",
+   "value": 6.363289903450234e-15,
+   "unit": "deg",
+   "band": null
+  },
+  "rear.tie_rod_len": {
+   "label": "Tie rod / toe link",
+   "value": 374.13760650560994,
+   "unit": "mm",
+   "band": null
+  },
+  "rear.toe_link_rod_end_inner": {
+   "label": "Toe link rod end, inner: misalignment (max)",
+   "value": 5.544503399100118,
+   "unit": "deg",
+   "band": [
+    0.0,
+    12.0
+   ]
+  },
+  "rear.toe_link_rod_end_outer": {
+   "label": "Toe link rod end, outer: misalignment (max)",
+   "value": 4.69785676652596,
+   "unit": "deg",
+   "band": [
+    0.0,
+    12.0
+   ]
+  },
+  "rear.bump_steer": {
+   "label": "Bump steer, linear (per side)",
+   "value": 0.0007971987744068319,
+   "unit": "deg/mm",
+   "band": [
+    -0.005,
+    0.005
+   ]
+  },
+  "rear.bump_steer_peak": {
+   "label": "Bump steer, peak |toe| (per side)",
+   "value": 0.04161531559208037,
+   "unit": "deg",
+   "band": [
+    0.0,
+    0.3
+   ]
+  },
+  "rear.toe_full_bump": {
+   "label": "Toe change at +25 mm (per side)",
+   "value": 0.04161531559208037,
+   "unit": "deg",
+   "band": null
+  },
+  "rear.toe_full_droop": {
+   "label": "Toe change at −25 mm (per side)",
+   "value": 0.0021118076886753137,
+   "unit": "deg",
+   "band": null
+  }
+ },
+ "reference_2027": {
+  "inboard": [
+   -1440.0,
+   175.0,
+   169.0
+  ],
+  "outboard": [
+   -1594.6,
+   520.81,
+   183.53
+  ],
+  "link_length_mm": 379.07,
+  "bump_steer_linear": 0.001982550009063593,
+  "bump_steer_peak": 0.0719945231888308
+ },
+ "chassis": {
+  "tli": {
+   "RL": [
+    -183.0,
+    1322.0,
+    -96.0
+   ],
+   "RR": [
+    183.0,
+    1322.0,
+    -96.0
+   ]
+  },
+  "tlo": {
+   "RL": [
+    -523.685,
+    1476.1472,
+    -108.3018
+   ],
+   "RR": [
+    523.685,
+    1476.1472,
+    -108.3018
+   ]
+  },
+  "arm_base": {
+   "RL": [
+    -551.7532,
+    1421.0,
+    -112.7927
+   ],
+   "RR": [
+    551.7532,
+    1421.0,
+    -112.7927
+   ]
+  }
+ }
+}

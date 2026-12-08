@@ -31,6 +31,9 @@ model's frame and writes, next to ``Xasis 35.SLDPRT``:
   station): the team's rack ``DIRECAO\Cremalheira.SLDPRT`` on its station, a steering arm on
   each front upright (kingpin point to the tie-rod outer point) and ``DIRECAO\BARRAS.SLDPRT``
   with the two tie rods, eye to tie-rod outer point.
+* Rear toe links, if ``DIRECAO\toe_link.json`` exists (written by ``toe_link_study.py``): a
+  toe-link arm on each rear upright (from the kingpin to the outboard point) and the two
+  links, added to ``BARRAS.SLDPRT``.
 
 Frames (see ..\README.md): the PDF has X to the left, Y to the rear, Z up. Xasis 35 has
 Y to the rear too, but Z points DOWN (the upper pivots are at more negative z), so its X
@@ -75,6 +78,7 @@ UPRIGHT_RGB = (0.45, 0.62, 0.50)
 PLACEMENT = os.path.join(SUSP_DIA, "placement.json")
 DIRECAO = os.path.join(FOLDER, "DIRECAO")
 STEERING = os.path.join(DIRECAO, "steering.json")
+TOE_LINK = os.path.join(DIRECAO, "toe_link.json")
 RACK = os.path.join(DIRECAO, "Cremalheira.SLDPRT")
 TIE_RODS = os.path.join(DIRECAO, "BARRAS.SLDPRT")
 STEER_RGB = (0.75, 0.75, 0.80)
@@ -258,8 +262,9 @@ class Build:
         st = self.steering
         if st is not None and cid in st["tro"]:
             tro, base = st["tro"][cid], st["arm_base"][cid]
-            self.bar("braco_direcao", base, tro, UPRIGHT_RGB, STEER_ARM_OD)
-            self.bar("olhal_direcao", along(tro, k, -12.0), along(tro, k, 12.0), UPRIGHT_RGB, 24.0)  # longer than the arm OD: no tangency
+            nm = "direcao" if cid[0] == "F" else "convergencia"
+            self.bar(f"braco_{nm}", base, tro, UPRIGHT_RGB, STEER_ARM_OD)
+            self.bar(f"olhal_{nm}", along(tro, k, -12.0), along(tro, k, 12.0), UPRIGHT_RGB, 24.0)  # longer than the arm OD: no tangency
         C(self.model, "ForceRebuild3", False)
         os.makedirs(MANGAS, exist_ok=True)
         self.save_as(os.path.join(MANGAS, f"MANGA_{cid}.SLDPRT"))
@@ -369,10 +374,11 @@ class Build:
         self.add_susp_dia(title)
         for cid in sorted(self.upright_files):
             self.add_fixed(self.upright_files[cid], ident, title)
-        if self.steering is not None:
+        if self.steering is not None and "rack_centre" in self.steering:
             # rack part: its axis is the part's Z, centred on its origin -> chassis X (lateral)
             rc = [v * MM for v in self.steering["rack_centre"]]
             self.add_fixed(RACK, [0, 1, 0, 0, 0, 1, 1, 0, 0] + rc, title)
+        if self.steering is not None:
             self.add_fixed(TIE_RODS, ident, title)
         C(self.model, "ForceRebuild3", False)
         self.model.ShowNamedView2("*Isometric", 7)
@@ -404,6 +410,12 @@ def main():
         shutil.copyfile(WHEEL_SRC, WHEEL)
         print(f"copied the wheel from {WHEEL_SRC}", flush=True)
     b.steering = json.load(open(STEERING, encoding="utf-8")) if os.path.exists(STEERING) else None
+    if os.path.exists(TOE_LINK):  # rear toe links ride on the same tie-rod / arm machinery
+        toe = json.load(open(TOE_LINK, encoding="utf-8"))["chassis"]
+        b.steering = b.steering or {"tri": {}, "tro": {}, "arm_base": {}}
+        b.steering["tri"].update(toe["tli"])
+        b.steering["tro"].update(toe["tlo"])
+        b.steering["arm_base"].update(toe["arm_base"])
     b.part(arms, wheels)
     if b.steering is not None:
         b.tie_rods()

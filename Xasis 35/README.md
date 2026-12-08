@@ -16,7 +16,8 @@ as they are, for reference.
 | `SUSP_DIA/` | The team's front dampers (with springs), rockers, rocker tabs and damper support, from `Mont_SuspDia.zip` (2026-12-08), and `placement.json` with their poses on the chassis | team CAD |
 | `MANGAS/MANGA_<FL,FR,RL,RR>.SLDPRT` | First sketch of each upright, from the PDF points | built |
 | `DIRECAO/Cremalheira.SLDPRT` | The team's rack bar (from Downloads, 2026-10-17) | team CAD |
-| `DIRECAO/steering.json`, `DIRECAO/BARRAS.SLDPRT` | The chosen rack station, tie-rod points, and the two tie rods | `_gerador/rack_study.py` |
+| `DIRECAO/steering.json`, `DIRECAO/BARRAS.SLDPRT` | The chosen rack station, tie-rod points, and the tie rods and rear toe links | `_gerador/rack_study.py` |
+| `DIRECAO/toe_link.json` | The rear toe-link points and their checks | `_gerador/toe_link_study.py` |
 | `MONT_XASIS35_SUSP_PDF.SLDASM` | Xasis 35 with `SUSP_PDF`, four wheels, the `SUSP_DIA` parts, the four uprights, the rack and the tie rods, all fixed | built |
 | `_gerador/build_pdf_suspension.py` | Builds the last two through SolidWorks | |
 
@@ -144,9 +145,10 @@ fixed at the assembly origin. Each has:
 **Every size is a placeholder** (`UPRIGHT` in `_gerador/build_pdf_suspension.py`):
 nothing here is a bearing, ball-joint or hub selection. Each solid is a
 circular sweep along its own sketch line, so diameters and end points can be
-edited. Not drawn yet: **the steering arm and the rear toe-link arm** (the
-PDF has no tie-rod or toe-link point; the front steering arm is now drawn, see
-below), the hub, the brake disc and the caliper.
+edited. The PDF has no tie-rod or toe-link point; the front steering arm and
+the rear toe-link arm are now drawn from the earlier stages' rules (see the
+steering and rear toe link sections below). Not drawn yet: the hub, the brake
+disc and the caliper.
 
 What the PDF points give (left side, 0 camber, 0 toe, ground at the tyre's
 free radius of 252.6 mm below the wheel centre):
@@ -217,6 +219,52 @@ outer point on each front upright, with a Ø 24 mm eye there, and Ø 16 mm tie
 rods in `BARRAS.SLDPRT`. These are placeholders like the rest. No rack housing
 or pinion is drawn, and the pinion side of the bar is not set. Interference:
 the rack, the tie rods and the arms touch only each other, at their joints.
+
+## Rear toe link (`DIRECAO/toe_link.json`)
+
+The rear has no rack. The PDF gives no toe-link point either, so the link
+follows the 2027 method: `scripts/geometry_summary.py` (`REAR_TOE_LINK_*`) and
+`docs/GEOMETRY_AUDIT_2026-09-01_rev5.md` section 4 / `..._rev6.md` section 2.
+`_gerador/toe_link_study.py` does the work, on the same engine and project as
+the rack study.
+
+- **Inboard (chassis): on the lower wishbone's rear bracket.** It has the
+  same X and Y as `LCA_IN_REAR`, so one bracket carries both. Its height is
+  the bump-steer knob: the zero of the linear rate is at 170.66 mm above the
+  ground, and, as in 2027 (null 169.065, built at 169), the round number
+  inside the 0.5 mm build tolerance is used: **171 mm**, 42 mm above the LCA
+  pickup.
+- **Outboard (upright): the 2027 rear steering-arm point, carried rigidly**
+  from the 2027 rear upright onto the PDF's. It is expressed in the upright's
+  own frame (lower ball joint, kingpin, wheel centre) and rebuilt there. It
+  sits 56.2 mm behind the axle line (2027: 54.6 mm), which keeps 2027's sign
+  of toe change under longitudinal load.
+
+| | Xasis 35 (PDF) | 2027 design |
+|---|---|---|
+| Inboard, ISO (left) | (-1442.4, 183.0, 171.0) | (-1440.0, 175.0, 169.0) |
+| Outboard, ISO (left) | (-1596.5, 523.7, 183.3) | (-1594.6, 520.8, 183.5) |
+| Link length | 374.1 mm | 379.1 mm |
+| Bump steer, linear (≤ 0.005 °/mm) | +0.0008 °/mm | -0.00015 °/mm (rev 6 audit) |
+| Bump steer, peak over ±25 mm (≤ 0.3°) | 0.042° | 0.0125° (rev 6 audit) |
+| Rod-end misalignment, inner / outer (≤ 12°) | 5.5° / 4.7° | - |
+| Plan-view sweep | 24.3° | 21.3° (rev 5) |
+| Gap to the LCA rear leg (centrelines) | 42.0 mm | 39.5 mm (rev 5) |
+
+The 0.0008 °/mm comes from rounding 170.66 up to 171. The exact null gives
+zero. The team project `FSAE_2027.vdproj.json` as it stands now reads
++0.002 °/mm on this engine: its rear geometry moved after the rev 6 audit,
+and its toe link was not re-solved. So the 2027 column quotes the audit.
+
+Built parts: a Ø 20 mm toe-link arm on each rear upright, from the kingpin
+(level with the outboard point) to the outboard point, with a Ø 24 mm eye
+there, and the two Ø 16 mm links in `BARRAS.SLDPRT`. These are placeholders.
+Interference: each link crosses the frame tube at the rear lower-box corner
+(PST sketch), 26 mm from its inboard end. This has the same cause as the
+wishbone bars: the PDF's LCA rear pickup is 18 mm inboard of the chassis
+node, so anything leaving that bracket passes through the tube. It goes away
+when the 18 mm question is settled and the pickups sit on brackets. The links
+touch nothing else.
 
 ## Where the work goes
 
