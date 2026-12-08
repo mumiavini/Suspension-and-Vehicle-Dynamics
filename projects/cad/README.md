@@ -5,6 +5,9 @@ writes `<model>_survey.json` and an isometric `.png` here: the model's sketches,
 reference geometry and bounding boxes in its own frame, in mm. Analysed by
 anyone, without SolidWorks. See `docs/VD_STUDIO.md`, "Checking the chassis CAD".
 
+The new chassis, `Xasis 35`, and its suspension points report live in
+`Xasis 35/` (see its README). Everything below was built on `Xasis 33.3`.
+
 ## Concepts X, Y and Z (layouts to compare, not the team project)
 
 The three layouts of `projects/rocker_concepts/concept_xyz.md`, each with its

@@ -775,33 +775,50 @@ def _anti_kpis(b: _Builder, geo: CarGeometry, axle: str, l_res: SolverResult,
 
 
 def _tilt_kpi(b: _Builder, geo: CarGeometry, rc_f: float, rc_r: float) -> None:
-    """Tip angle on the tilt table with body roll (engine/tilt.py)."""
-    from .tilt import TiltInputs, tilt_table  # tilt imports this module
+    """Tip angle on the tilt table with body roll and the springs extending (engine/tilt.py)."""
+    from .tilt import TiltInputs, spring_sag, tilt_table  # tilt imports this module
 
     veh = geo.vehicle_data
-    spec = [("vehicle.tilt_angle", "Tilt table: tip angle (with body roll)", "Vehicle & rules",
+    spec = [("vehicle.tilt_angle", "Tilt table: tip angle (roll + springs)", "Vehicle & rules",
              "vehicle", "deg")]
     if not (math.isfinite(rc_f) and math.isfinite(rc_r)):
         b.fail(spec, "static roll centre unavailable")
         return
+    sag = spring_sag(geo)
     try:
         r = tilt_table(geo, {"front": rc_f, "rear": rc_r},
-                       TiltInputs(veh.tilt_test_angle_deg, veh.target_roll_gradient_deg_per_g))
+                       TiltInputs(veh.tilt_test_angle_deg, veh.target_roll_gradient_deg_per_g,
+                                  springs=sag if sag.ok else None))
     except ValueError as exc:
         b.fail(spec, str(exc))
         return
     if not math.isfinite(r.tip_angle_deg):
         b.fail(spec, "; ".join(r.notes) or "tip angle not found")
         return
+    ang = veh.tilt_test_angle_deg
+    if sag.ok:
+        springs = (f"springs ({sag.spring_lb_in['front']:g}/{sag.spring_lb_in['rear']:g} lb/in, "
+                   f"wheel rate F {sag.wheel_rate_n_mm['front']:.1f} / R "
+                   f"{sag.wheel_rate_n_mm['rear']:.1f} N/mm at the ride motion ratio) extend "
+                   f"under the cos θ load and lift the CG {r.spring_rise_mm:.1f} mm at {ang:g}°")
+        source = ("tipping line through the downhill patches at the CG station; body roll from "
+                  "the target roll gradient (design_intent); spring rise from the fitted "
+                  "springs and the rocker's ride motion ratio")
+    else:
+        springs = (f"springs NOT included ({sag.error}): the body is rigid in heave, which "
+                   "overstates the tip angle (each +10 mm of CG ≈ −0.7°)")
+        source = ("tipping line through the downhill patches at the CG station; body roll from "
+                  "the target roll gradient (design_intent); no spring rise")
+    extra = "; ".join(r.notes)
     b.add("vehicle.tilt_angle", spec[0][1], spec[0][2], "vehicle", r.tip_angle_deg, "deg", ".2f",
-          "tipping line through the downhill patches at the CG station; body roll from the "
-          "target roll gradient (design_intent)", (veh.tilt_test_angle_deg, 90.0), _RULES,
-          note=f"rigid {r.tip_angle_rigid_deg:.2f}°; at {veh.tilt_test_angle_deg:g}° the body "
-               f"rolls {r.roll_deg:.2f}° and the CG moves {r.cg_shift_mm:.1f} mm downhill; "
-               f"tips at {veh.tilt_test_angle_deg:g}° with h_cg = {r.max_cg_height_mm:.0f} mm. "
-               "Not modelled: springs extending under cos θ load (each +10 mm of CG ≈ "
-               "−0.7°), tyre side deflection (no tyre data). Mass and CG are the vehicle "
-               "data's (tilt test: tallest driver).")
+          source, (ang, 90.0), _RULES,
+          note=f"rigid {r.tip_angle_rigid_deg:.2f}°; at {ang:g}° the body rolls "
+               f"{r.roll_deg:.2f}° and the CG moves {r.cg_shift_mm:.1f} mm downhill; {springs}; "
+               f"tips at {ang:g}° with h_cg = {r.max_cg_height_mm:.0f} mm. "
+               + (f"{extra}. " if extra else "")
+               + "Not modelled: tyre radial and side deflection (no tyre data), jacking from "
+               "the roll centres. Mass and CG are the vehicle data's (tilt test: tallest "
+               "driver).")
 
 
 def _vehicle_roll_kpis(b: _Builder, geo: CarGeometry, rc_f: float, rc_r: float) -> None:

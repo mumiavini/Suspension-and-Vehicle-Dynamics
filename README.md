@@ -70,4 +70,6 @@ tests/            pytest unit, property, and benchmark tests for vdcore
 scripts/          Dev scripts (purity check, hooks, export utilities)
 docs/             Documentation (legacy app README, onboarding, theory)
 configs/          Versioned vehicle configurations
+projects/         VD Studio projects, concept studies, CAD surveys and macros
+Xasis 35/         New chassis (Xasis 35) and its suspension points report: the current baseline
 ```

@@ -1,0 +1,52 @@
+SUSP_2027 build log
+folder: C:\soft\FSAE\Suspension and Vehicle Dynamics\Suspension 2027 CAD\SUSP_2027\
+CreateBodyFromCyl point is the centre: Falso
+saved SUSP_FL_chassis_mounts.SLDPRT
+saved SUSP_FL_UCA.SLDPRT
+saved SUSP_FL_LCA.SLDPRT
+saved SUSP_FL_upright.SLDPRT
+saved SUSP_FL_tie_rod.SLDPRT
+saved SUSP_FL_pushrod.SLDPRT
+saved SUSP_FL_rocker.SLDPRT
+saved SUSP_FL_damper_body.SLDPRT
+saved SUSP_FL_damper_shaft.SLDPRT
+saved SUSP_FL_wheel.SLDPRT
+saved SUSP_FR_chassis_mounts.SLDPRT
+saved SUSP_FR_UCA.SLDPRT
+saved SUSP_FR_LCA.SLDPRT
+saved SUSP_FR_upright.SLDPRT
+saved SUSP_FR_tie_rod.SLDPRT
+saved SUSP_FR_pushrod.SLDPRT
+saved SUSP_FR_rocker.SLDPRT
+saved SUSP_FR_damper_body.SLDPRT
+saved SUSP_FR_damper_shaft.SLDPRT
+saved SUSP_FR_wheel.SLDPRT
+saved SUSP_RL_chassis_mounts.SLDPRT
+saved SUSP_RL_UCA.SLDPRT
+saved SUSP_RL_LCA.SLDPRT
+saved SUSP_RL_upright.SLDPRT
+saved SUSP_RL_toe_link.SLDPRT
+saved SUSP_RL_pullrod.SLDPRT
+saved SUSP_RL_rocker.SLDPRT
+saved SUSP_RL_damper_body.SLDPRT
+saved SUSP_RL_damper_shaft.SLDPRT
+saved SUSP_RL_wheel.SLDPRT
+saved SUSP_RR_chassis_mounts.SLDPRT
+saved SUSP_RR_UCA.SLDPRT
+saved SUSP_RR_LCA.SLDPRT
+saved SUSP_RR_upright.SLDPRT
+saved SUSP_RR_toe_link.SLDPRT
+saved SUSP_RR_pullrod.SLDPRT
+saved SUSP_RR_rocker.SLDPRT
+saved SUSP_RR_damper_body.SLDPRT
+saved SUSP_RR_damper_shaft.SLDPRT
+saved SUSP_RR_wheel.SLDPRT
+saved SUSP_rack.SLDPRT
+saved SUSP_skeleton.SLDPRT
+saved SUSP_FL.SLDASM
+saved SUSP_FR.SLDASM
+saved SUSP_RL.SLDASM
+saved SUSP_RR.SLDASM
+saved SUSP_2027.SLDASM
+SUSP_2027: 149 of 149 solids, 136 of 136 reference points / axes, 68 of 68 mates.
+

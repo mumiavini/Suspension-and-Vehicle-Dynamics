@@ -35,11 +35,14 @@ from .project import (
     CORNERS,
     INPUT_POINTS,
     AxleAlignment,
+    DamperSpec,
     HardpointSet,
     Layout,
     Project,
     Pt,
+    RockerSpec,
     RodEndBolts,
+    SpringSpec,
     TurningEnvelope,
 )
 
@@ -96,6 +99,12 @@ class CarGeometry:
     turning_envelope: TurningEnvelope = field(default_factory=TurningEnvelope)
     # brake / drive layout: picks the anti-geometry reference point
     layout: Layout = field(default_factory=Layout)
+    # ride: rocker linkage (LEFT corner of each axle), fitted springs and the damper --
+    # the tilt table's spring rise needs the wheel rates
+    rockers: dict[str, RockerSpec] = field(
+        default_factory=lambda: {"front": RockerSpec(), "rear": RockerSpec()})
+    springs: SpringSpec = field(default_factory=SpringSpec)
+    damper: DamperSpec = field(default_factory=DamperSpec)
 
     # -- access ---------------------------------------------------------------
     def corner(self, cid: str) -> Corner:
@@ -143,6 +152,12 @@ class CarGeometry:
 # --------------------------------------------------------------------------- #
 # Helpers
 # --------------------------------------------------------------------------- #
+
+def _ride(project: Project) -> dict:
+    """The ride parts a CarGeometry carries along (rockers, springs, damper)."""
+    return {"rockers": {"front": project.rocker_front, "rear": project.rocker_rear},
+            "springs": project.springs, "damper": project.damper}
+
 
 def contact_patch_point(wc: Pt, loaded_radius_mm: float, camber_deg: float, left: bool) -> Pt:
     """Contact patch from the wheel centre; mirrors ``vdcore.geometry.derived``.
@@ -259,6 +274,7 @@ def synthesize(project: Project) -> CarGeometry:
         steering_inputs=steer, design=design, steering_geometry=sg, warnings=warnings,
         layout=project.layout, mass_source=project.mass_source,
         rod_end_bolts=project.rod_end_bolts, turning_envelope=project.turning_envelope,
+        **_ride(project),
     )
 
 
@@ -330,7 +346,7 @@ def from_hardpoints(project: Project) -> CarGeometry:
         vehicle=vehicle, vehicle_data=veh, front_inputs=front_in, rear_inputs=rear_in,
         steering_inputs=project.steering, warnings=warnings, layout=project.layout,
         mass_source=project.mass_source, rod_end_bolts=project.rod_end_bolts,
-        turning_envelope=project.turning_envelope,
+        turning_envelope=project.turning_envelope, **_ride(project),
     )
 
 

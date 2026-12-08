@@ -350,11 +350,54 @@ target is your query argument.
 downhill on its right.
 
 **Results:**
-- the angle at which it tips, with body roll and for a rigid car, and the
-  margin to the test angle;
+- the angle at which it tips, with body roll and the springs extending, and
+  for a rigid car, and the margin to the test angle;
 - the first uphill wheel to lift and at what angle;
 - the wheel loads at the test angle;
+- the CG rise from the springs, the wheel rates it used and each uphill
+  wheel's droop (heave + roll) at the test angle;
 - the CG height at which the car tips exactly at the test angle.
+
+**Spring rise:** on the table the load normal to it drops to cos θ of the
+level value, so the springs extend and the body rises
+`sag × (1 − cos θ)` per axle. `sag` is the sprung corner load over the
+wheel rate `k·MR²`: the fitted spring (Rocker & springs) at the rocker's
+motion ratio at ride height, the same rate the Rocker & springs page shows.
+At 60° that is half the static sag. On FSAE_2027 (550 lb/in, MR 0.506) the
+CG rises 11.7 mm, which takes the tip angle from 62.13° to 61.25°. The
+springs are linear at the ride-height rate. A project with no rocker drawn
+has no wheel rate. Its tip angle leaves the springs out and says so in a
+banner and in the KPI note.
+
+**Roll:** the body rolls about a roll axis through the static roll centres
+that moves up with the body. The roll stiffness is what the roll gradient
+implies on level ground, with the pendulum term: `K = W_s·d·(1/g + 1)`, the
+Rocker & springs roll budget's definition. With no corner held, the roll is
+`sin θ / (1/g + 1 − cos θ)`, within 1 % of `gradient × sin θ`.
+
+**Droop limit:** the uphill wheel droops by the body heave plus the roll,
+`e + φ·T/2`. It stops at its droop limit: the damper's full extension, or a
+droop limiter set shorter on the page. A held corner stops that side rising
+and also makes the body roll less, because roll would have to compress the
+downhill spring alone. The page therefore solves heave and roll together:
+the minimum of the springs', roll stiffness's and weight's potential, with
+the limit as a constraint. The banner says which corner is held.
+
+On FSAE_2027 the tip angle at each limit is:
+
+| Droop limit, both axles | Tip angle |
+|---|---|
+| damper full extension (~56 mm) | 61.25° |
+| 20 mm | 61.39° |
+| 10 mm | 61.80° |
+| 5 mm | 62.01° |
+| 0 mm | 62.21° |
+
+An independent energy minimisation (its own rocker solve and its own
+equilibrium) agrees with these to 0.002°. With a corner held, the per-wheel
+load split still ignores the limiter's force, so read the first-lift angle
+as approximate. Droop travel is also a ride and handling setting, and it
+must be how the car races.
 
 **Plots:**
 - a rear view of the car on the table: the CG's vertical against the tipping
@@ -368,12 +411,15 @@ downhill on its right.
 - Not saved (what-if only):
   - the roll-stiffness front share, which decides which wheel lifts first but
     not the tip angle;
-  - the CG rise from the springs extending under the cos θ load;
+  - a droop limit per axle (default: none, so the damper's full extension);
+  - an extra CG rise on top of the springs' (the tyres growing as they
+    unload, jacking from the roll centres);
   - an extra downhill CG shift (tyre side deflection).
 
-  These last two are not modelled (no wheel rates, no tyre data), so the page
-  shows their effect instead of inventing them. The dashboard KPI
-  `vehicle.tilt_angle` is the same calculation (`engine/tilt.py`).
+  These last two are not modelled (no tyre data), so the page shows their
+  effect instead of inventing them. The dashboard KPI `vehicle.tilt_angle`
+  is the same calculation with the springs included and both extras at zero
+  (`engine/tilt.py`).
 
 ## Trade-offs
 

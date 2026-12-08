@@ -9,7 +9,7 @@ Make "Ultimos conceitos" self-contained, so the folder can be zipped and opened 
    car copy: it pulled in the whole Suspension 2027 CAD\SUSP_2027 tree;
 4. every car's dependencies are listed again: all must be inside the folder and exist.
 
-Usage:  python -I make_portable.py
+Usage:  python -I make_portable.py [concepts, default XYZ]
 """
 import os
 import shutil
@@ -41,7 +41,7 @@ def deps(sw, path):
     return sorted(set(d[1::2])) if d else []
 
 
-def main():
+def main(concepts="XYZ"):
     sw = wc.GetActiveObject("SldWorks.Application")
     C(sw, "CloseAllDocuments", True)
     os.makedirs(DST, exist_ok=True)
@@ -49,7 +49,7 @@ def main():
         if not os.path.exists(os.path.join(DST, p)):
             shutil.copy2(os.path.join(SRC, p), os.path.join(DST, p))
     bad = False
-    for c in "XYZ":
+    for c in concepts:
         car = ROOT + rf"\MONT_CHASSI_SUSP_{c}.SLDASM"
         for p in PARTS:
             ok = C(sw, "ReplaceReferencedDocument", car, os.path.join(SRC, p), os.path.join(DST, p))
@@ -77,4 +77,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1].upper() if len(sys.argv) > 1 else "XYZ")
