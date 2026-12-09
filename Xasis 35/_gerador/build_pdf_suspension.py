@@ -90,6 +90,24 @@ ROD_END = {"housing_od": 28.0, "ball_w": 14.0, "shank_od": 10.0, "c2tube": 34.0}
 BOLT_AXIS = (0.0, 0.0, 1.0)  # chassis frame: vertical
 CLEVIS = {"gap": 3.0, "ear_t": 6.0, "yoke_back": 20.0, "ear_fwd": 10.0, "yoke_od": 10.0}
 
+# new front rocker plate (BALANCIM\rocker.json, from rocker_plate_study.py): when present it
+# replaces the team's balancim plates and shows each coil-over at its ride length
+BALANCIM = os.path.join(FOLDER, "BALANCIM")
+ROCKER_JSON = os.path.join(BALANCIM, "rocker.json")
+PULLRODS = os.path.join(BALANCIM, "PULLRODS.SLDPRT")
+# the team's coil-over is modelled fully extended (eyes 220 mm apart); it is shown at its ride
+# length as two copies that slide on its axis (the earlier stages' build_susp.py split):
+# body side (top eye, reservoir, spring) at the chassis eye, shaft side at the rocker eye
+DAMPER_SRC = os.path.join(SUSP_DIA, "Amortecedor.SLDPRT")
+DAMPER_BODY = os.path.join(BALANCIM, "AMORTECEDOR_CORPO.SLDPRT")
+DAMPER_SHAFT = os.path.join(BALANCIM, "AMORTECEDOR_HASTE.SLDPRT")
+DAMPER_EYE_MM = 220.0        # its eyes: shaft side at y = 0, body side at y = 220 (part Y axis)
+# turn about the damper's own axis (its reservoir side), per corner: the reservoirs mirror each
+# other; at 0 deg on the left the body overlaps the chassis by 80808 mm3, at 180 it clears
+DAMPER_CLOCK_DEG = {"FL": 180.0, "FR": 0.0}
+ROCKER_RGB = (0.80, 0.55, 0.15)
+COILOVER_RGB = (0.80, 0.15, 0.15)
+
 BAR_DIA_MM = 16.0  # display placeholder: the PDF gives no tube dimensions
 COLORS = {"UCA": (0.15, 0.35, 0.85), "LCA": (0.90, 0.45, 0.10)}
 MM = 0.001  # the SolidWorks API is always in metres
@@ -361,9 +379,249 @@ class Build:
         else:
             print(f"{cid} wheel: P_CENTER on the PDF centre ({d:.6f} mm)", flush=True)
 
+    def ref_plane_y(self, y_mm):
+        """A reference plane parallel to the part's XZ plane ("Plano superior") at y = y_mm."""
+        top = None
+        for f in self.model.FeatureManager.GetFeatures(False):
+            if C(f, "GetTypeName2") == "RefPlane":
+                tr = C(f, "GetSpecificFeature2").Transform.ArrayData
+                if abs(tr[6]) < 1e-9 and abs(abs(tr[7]) - 1.0) < 1e-9 and abs(tr[8]) < 1e-9:  # normal (row 3) = Y
+                    top = f
+                    break
+        for flip in (0, 256):          # swRefPlaneReferenceConstraint_OptionFlip
+            self.clear()
+            C(top, "Select2", False, 0)
+            pl = C(self.model.FeatureManager, "InsertRefPlane", 8 | flip, abs(y_mm) * MM, 0, 0.0, 0, 0.0)
+            self.clear()
+            if pl is None:
+                continue
+            got = C(pl, "GetSpecificFeature2").Transform.ArrayData[10] / MM
+            if abs(got - y_mm) < 1e-6:
+                return pl
+            C(pl, "Select2", False, 0)
+            C(self.model, "EditDelete")
+        self.fail(f"plane at y = {y_mm}")
+        return None
+
+    def plate(self, name, y_mid, holes, outline_r, thick, rgb):
+        """A flat plate in the plane y = y_mid (chassis XZ), extruded mid-plane: the hull of
+        circles of radius ``outline_r`` round the hole centres, with the holes cut through."""
+        pl = self.ref_plane_y(y_mid)
+        if pl is None:
+            return
+        self.clear()
+        C(pl, "Select2", False, 0)
+        sm = self.model.SketchManager
+        sm.AddToDB = True
+        C(sm, "InsertSketch", True)
+        sk = sm.ActiveSketch
+        xf = sk.ModelToSketchTransform
+
+        def to_sk(p):
+            q = C(C(self.math, "CreatePoint", dbl_array([v * MM for v in p])), "MultiplyTransform", xf).ArrayData
+            return q[0], q[1]
+
+        pts = [to_sk(h[0]) for h in holes]
+        area = sum(pts[i][0] * pts[(i + 1) % 3][1] - pts[(i + 1) % 3][0] * pts[i][1] for i in range(3))
+        order = [0, 1, 2] if area > 0 else [0, 2, 1]               # counter-clockwise
+        P = [pts[i] for i in order]
+        R = outline_r * MM
+        segs = []
+        for i in range(3):                                          # offset edges
+            (x1, y1), (x2, y2) = P[i], P[(i + 1) % 3]
+            dx, dy = x2 - x1, y2 - y1
+            L = math.hypot(dx, dy)
+            nx, ny = dy / L, -dx / L                                # outward for CCW
+            segs.append(((x1 + R * nx, y1 + R * ny), (x2 + R * nx, y2 + R * ny)))
+        ok = True
+        for i in range(3):
+            a, b = segs[i]
+            ok &= C(sm, "CreateLine", a[0], a[1], 0, b[0], b[1], 0) is not None
+            c = P[(i + 1) % 3]
+            nxt = segs[(i + 1) % 3][0]
+            ok &= C(sm, "CreateArc", c[0], c[1], 0, b[0], b[1], 0, nxt[0], nxt[1], 0, 1) is not None
+        for (hp, dia), (x, y) in zip(holes, pts):
+            ok &= C(sm, "CreateCircleByRadius", x, y, 0, dia * MM / 2) is not None
+        C(sm, "InsertSketch", True)
+        sm.AddToDB = False
+        skf = C(self.model, "FeatureByPositionReverse", 0)
+        self.clear()
+        C(skf, "Select2", False, 0)
+        f = C(self.model.FeatureManager, "FeatureExtrusion3", True, False, False, 6, 0, thick * MM, 0.0,
+              False, False, False, False, 0.0, 0.0, False, False, False, False, True, True, True, 0, 0.0, False)
+        self.clear()
+        if not ok or f is None:
+            self.fail(f"plate {name}")
+            return
+        f.Name = name
+        try:
+            C(f, "SetMaterialPropertyValues2", dbl_array([*rgb, 0.5, 0.7, 0.3, 0.3, 0, 0]), 1, NOTHING)
+        except pythoncom.com_error:
+            pass
+
+    def rocker_parts(self):
+        """New front rocker plates (one part per corner), and the pullrods and simplified
+        coil-overs at ride (one part), all in the chassis frame."""
+        rk = self.rocker
+        files = {}
+        for cid in ("FL", "FR"):
+            g = rk["corners"][cid]
+            self.model = self.new_doc(8)
+            holes = [(g["rocker_pivot"], rk["holes_mm"]["pivot"]), (g["rocker_rod"], rk["holes_mm"]["rod"]),
+                     (g["rocker_damper"], rk["holes_mm"]["damper"])]
+            for i, y in enumerate(rk["plate_mid_y"]):
+                self.plate(f"placa_{i + 1}", y, holes, rk["outline_r_mm"], rk["plate_t_mm"], ROCKER_RGB)
+            C(self.model, "ForceRebuild3", False)
+            os.makedirs(BALANCIM, exist_ok=True)
+            files[cid] = os.path.join(BALANCIM, f"BALANCIM_X35_{cid}.SLDPRT")
+            self.save_as(files[cid])
+        self.model = self.new_doc(8)
+        for cid in ("FL", "FR"):
+            g = rk["corners"][cid]
+            self.bar(f"pullrod_{cid}", g["rod_mount"], g["rocker_rod"], STEER_RGB, rk["rod_od_mm"])
+        C(self.model, "ForceRebuild3", False)
+        self.save_as(PULLRODS)
+        self.damper_copies()
+        return files
+
+    # ---- the team's coil-over, split so it can be shown at its ride length
+    def _open_copy(self, src, dst):
+        d = C(self.sw, "GetOpenDocumentByName", dst)
+        if d is not None:
+            C(self.sw, "CloseDoc", C(d, "GetTitle"))
+        shutil.copyfile(src, dst)
+        os.chmod(dst, 0o666)
+        self.model = C(self.sw, "OpenDoc6", dst, 1, 1, "", byref_long(), byref_long())
+        return self.model
+
+    def _box(self):
+        boxes = [C(b, "GetBodyBox") for b in (C(self.model, "GetBodies2", 0, False) or [])]
+        return [min(b[i] for b in boxes) for i in range(3)] + [max(b[i] for b in boxes) for i in range(3, 6)]
+
+    def _volume(self):
+        return C(self.model.Extension, "CreateMassProperty").Volume
+
+    def _sketch(self, plane, draw):
+        self.clear()
+        C(plane, "Select2", False, 0)
+        C(self.model.SketchManager, "InsertSketch", True)
+        draw(self.model.SketchManager)
+        C(self.model.SketchManager, "InsertSketch", True)
+        return C(self.model, "FeatureByPositionReverse", 0)
+
+    def _extrude(self, sk, cut, through, depth_m, reverse):
+        self.clear()
+        C(sk, "Select2", False, 0)
+        fm, t1 = self.model.FeatureManager, (1 if through else 0)
+        if cut:
+            return C(fm, "FeatureCut4", True, False, reverse, t1, 0, depth_m, depth_m, False, False, False,
+                     False, 0.0, 0.0, False, False, False, False, False, False, True, False, False, False,
+                     0, 0.0, False, False)
+        return C(fm, "FeatureExtrusion3", True, False, reverse, t1, 0, depth_m, depth_m, False, False, False,
+                 False, 0.0, 0.0, False, False, False, False, True, True, True, 0, 0.0, False)
+
+    def _both_ways(self, make, check, what):
+        for rev in (False, True):
+            f = make(rev)
+            if f is not None and check():
+                return f
+            if f is not None:
+                self.clear()
+                C(f, "Select2", False, 0)
+                C(self.model, "EditDelete")
+        self.fail(f"coil-over copy: {what}")
+        return None
+
+    def damper_copies(self):
+        """AMORTECEDOR_CORPO / _HASTE from the team's Amortecedor.SLDPRT (left untouched).
+        Its revolve profile: shaft r 6 from y 40 to 95, body r 16.7 from 95 to 165, spring
+        y 40..165, eye blocks 0..30 and 175..220, reservoir on the body side."""
+        big = lambda sm: C(sm, "CreateCenterRectangle", 0, 0, 0, 0.12, 0.12, 0)
+        # body side: remove everything below the spring seat (y < 40) and the shaft (40..95)
+        self._open_copy(DAMPER_SRC, DAMPER_BODY)
+        sk = self._sketch(self.ref_plane_y(40.0), big)
+        self._both_ways(lambda r: self._extrude(sk, True, True, 0.0, r),
+                        lambda: abs(self._box()[1] - 0.040) < 1e-4, "cut below the spring seat")
+        v1 = self._volume()
+        rod = math.pi * 0.006 ** 2 * 0.055
+        sk = self._sketch(self.ref_plane_y(95.0), lambda sm: C(sm, "CreateCircleByRadius", 0, 0, 0, 0.015))
+        self._both_ways(lambda r: self._extrude(sk, True, False, 0.055, r),
+                        lambda: abs((v1 - self._volume()) - rod) < rod * 0.05, "shaft removal")
+        C(self.model, "ForceRebuild3", False)
+        C(self.model, "Save3", 1, byref_long(), byref_long())
+        print(f"saved {os.path.basename(DAMPER_BODY)}", flush=True)
+        C(self.sw, "CloseDoc", C(self.model, "GetTitle"))
+        # shaft side: remove the spring and everything above y 95; shaft continued 55 mm inside
+        self._open_copy(DAMPER_SRC, DAMPER_SHAFT)
+        bodies = C(self.model, "GetBodies2", 0, False) or []
+        spring = [b for b in bodies if C(b, "GetBodyBox")[1] > 0.03]
+        if len(spring) == 1 and len(bodies) == 2:
+            self.clear()
+            C(spring[0], "Select2", False, NOTHING)
+            C(self.model.FeatureManager, "InsertDeleteBody2", False)
+        else:
+            self.fail("coil-over shaft copy: could not tell the spring apart")
+        sk = self._sketch(self.ref_plane_y(95.0), big)
+        self._both_ways(lambda r: self._extrude(sk, True, True, 0.0, r),
+                        lambda: abs(self._box()[4] - 0.095) < 1e-4, "cut above the shaft")
+        sk = self._sketch(self.ref_plane_y(95.0), lambda sm: C(sm, "CreateCircleByRadius", 0, 0, 0, 0.006))
+        self._both_ways(lambda r: self._extrude(sk, False, False, 0.055, r),
+                        lambda: abs(self._box()[4] - 0.150) < 1e-4, "shaft inside the body")
+        C(self.model, "ForceRebuild3", False)
+        C(self.model, "Save3", 1, byref_long(), byref_long())
+        print(f"saved {os.path.basename(DAMPER_SHAFT)}", flush=True)
+        C(self.sw, "CloseDoc", C(self.model, "GetTitle"))
+
+    def add_dampers(self, title):
+        """Each coil-over at ride: part Y along the damper (rocker eye -> chassis eye), part Z
+        (the eye pins) along the rocker axis (fore-aft); body eye on the chassis eye, shaft eye
+        on the rocker eye."""
+        for cid, g in self.rocker["corners"].items():
+            a, d = g["rocker_damper"], g["damper_chassis"]
+            L = math.dist(a, d)
+            y = [(q - p) / L for p, q in zip(a, d)]
+            pin = (0.0, 1.0, 0.0)
+            k = sum(p * q for p, q in zip(pin, y))
+            z = [p - k * q for p, q in zip(pin, y)]
+            zn = math.sqrt(sum(v * v for v in z))
+            z = [v / zn for v in z]
+            x = [y[1] * z[2] - y[2] * z[1], y[2] * z[0] - y[0] * z[2], y[0] * z[1] - y[1] * z[0]]
+            t = math.radians(DAMPER_CLOCK_DEG.get(cid, 0.0))
+            x, z = ([math.cos(t) * p - math.sin(t) * q for p, q in zip(x, z)],
+                    [math.sin(t) * p + math.cos(t) * q for p, q in zip(x, z)])
+            rot = x + y + z
+            body_o = [(p - DAMPER_EYE_MM * q) * MM for p, q in zip(d, y)]
+            shaft_o = [p * MM for p in a]
+            for path, o, eye_y, target in ((DAMPER_BODY, body_o, DAMPER_EYE_MM, d), (DAMPER_SHAFT, shaft_o, 0.0, a)):
+                c = self.add_fixed(path, rot + o, title)
+                if c is None:
+                    continue
+                w = C(C(self.math, "CreatePoint", dbl_array([0, eye_y * MM, 0])), "MultiplyTransform",
+                      c.Transform2).ArrayData
+                err = math.dist([v / MM for v in w], target)
+                if err > 0.01:
+                    self.fail(f"{c.Name2}: eye {err:.3f} mm off")
+            print(f"{cid} coil-over at {L:.2f} mm eye to eye (modelled at {DAMPER_EYE_MM:g})", flush=True)
+
     def add_susp_dia(self, title):
         """The team's dampers, rockers and their mounts, at their recorded chassis-relative poses."""
         pl = json.load(open(PLACEMENT, encoding="utf-8"))
+        if self.rocker is not None:
+            # new plates replace the team's; the coil-overs are shown at ride (PULLRODS), so of the
+            # team's damper subassembly only its support goes in, at its recorded pose
+            kids = {k["name"]: k for k in pl["check_children"]}
+            keep = [dict(kids["Suporte amortecedor-1"], file="Suporte amortecedor.SLDASM"),
+                    dict(kids["lateral suporte amortecedor-1"], file="lateral suporte amortecedor.SLDPRT")]
+            comps = [c for c in pl["components"] if not c["name"].startswith(("balancim", "Amortecedores_Dia"))]
+            for comp in comps + keep:
+                rt = [v for row in comp["rotation_rows"] for v in row] + [v * MM for v in comp["translation_mm"]]
+                self.add_fixed(os.path.join(SUSP_DIA, comp["file"]), rt, title)
+            ident = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
+            for f in self.rocker_files.values():
+                self.add_fixed(f, ident, title)
+            self.add_fixed(PULLRODS, ident, title)
+            self.add_dampers(title)
+            return
         for comp in pl["components"]:
             rt = [v for row in comp["rotation_rows"] for v in row] + [v * MM for v in comp["translation_mm"]]
             c = self.add_fixed(os.path.join(SUSP_DIA, comp["file"]), rt, title)
@@ -425,7 +683,9 @@ class Build:
 def main():
     force = "--force" in sys.argv[1:]
     uprights = [os.path.join(MANGAS, f"MANGA_{c}.SLDPRT") for c in ("FL", "FR", "RL", "RR")]
-    for p in (PART, ASM, TIE_RODS, *uprights):
+    rockers = [os.path.join(BALANCIM, f"BALANCIM_X35_{c}.SLDPRT") for c in ("FL", "FR")] + [
+        PULLRODS, DAMPER_BODY, DAMPER_SHAFT]
+    for p in (PART, ASM, TIE_RODS, *uprights, *rockers):
         if os.path.exists(p) and not force:
             sys.exit(f"{p} exists; pass --force to rebuild it")
     if not os.path.exists(CHASSIS):
@@ -433,11 +693,11 @@ def main():
     arms, wheels = load_points()
     b = Build()
     if force:  # an open copy would block the save; never throw away unsaved edits
-        for p in (ASM, PART, TIE_RODS, *uprights):
+        for p in (ASM, PART, TIE_RODS, *uprights, *rockers):
             d = C(b.sw, "GetOpenDocumentByName", p)
             if d is not None and C(d, "GetSaveFlag"):
                 sys.exit(f"{os.path.basename(p)} has unsaved changes in SolidWorks: save or close it first")
-        for p in (ASM, PART, TIE_RODS, *uprights):
+        for p in (ASM, PART, TIE_RODS, *uprights, *rockers):
             if C(b.sw, "GetOpenDocumentByName", p) is not None:
                 C(b.sw, "CloseDoc", os.path.basename(p))
     if not os.path.exists(WHEEL):
@@ -450,7 +710,9 @@ def main():
         b.steering["tri"].update(toe["tli"])
         b.steering["tro"].update(toe["tlo"])
         b.steering["arm_base"].update(toe["arm_base"])
+    b.rocker = json.load(open(ROCKER_JSON, encoding="utf-8")) if os.path.exists(ROCKER_JSON) else None
     b.part(arms, wheels)
+    b.rocker_files = b.rocker_parts() if b.rocker is not None else {}
     if b.steering is not None:
         b.tie_rods()
     b.upright_files = {}

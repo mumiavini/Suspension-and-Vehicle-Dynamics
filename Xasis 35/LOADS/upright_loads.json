@@ -1,0 +1,999 @@
+{
+ "frame": "Xasis 35 chassis CAD frame: X+ right, Y+ rearward, Z+ down; mm, N, N·mm. Left corners; right corners mirror X (forces: negate the X component).",
+ "vehicle": {
+  "total_mass_kg": 315.0,
+  "cg_height_mm": 320.0,
+  "wheelbase_mm": 1540.0,
+  "cg_from_front_axle_mm": 847.0,
+  "lltd_front": 0.45,
+  "mu_longitudinal": 1.4,
+  "mu_lateral": 1.5
+ },
+ "sources": "load cases: design_intent (typical FSAE quasi-static); vehicle data: project estimates",
+ "geometry": {
+  "FL": {
+   "UBJ": [
+    -539.0,
+    -109.0,
+    -306.0
+   ],
+   "LBJ": [
+    -584.0,
+    -131.0,
+    -55.0
+   ],
+   "LCA_IN_FRONT": [
+    -212.0,
+    -238.0,
+    -43.0
+   ],
+   "LCA_IN_REAR": [
+    -212.0,
+    -3.0,
+    -43.0
+   ],
+   "UCA_IN_FRONT": [
+    -263.0,
+    -218.0,
+    -256.0
+   ],
+   "UCA_IN_REAR": [
+    -263.0,
+    -17.0,
+    -247.0
+   ],
+   "LINK_IN": [
+    -120.5,
+    -169.5,
+    -73.968
+   ],
+   "LINK_OUT": [
+    -592.152,
+    -205.524,
+    -103.782
+   ],
+   "WC": [
+    -620.0,
+    -121.0,
+    -171.0
+   ],
+   "PATCH": [
+    -620.0,
+    -121.0,
+    75.0
+   ]
+  },
+  "RL": {
+   "UBJ": [
+    -521.0,
+    1421.0,
+    -305.0
+   ],
+   "LBJ": [
+    -561.0,
+    1421.0,
+    -55.0
+   ],
+   "LCA_IN_FRONT": [
+    -221.0,
+    1156.0,
+    -54.0
+   ],
+   "LCA_IN_REAR": [
+    -183.0,
+    1322.0,
+    -54.0
+   ],
+   "UCA_IN_FRONT": [
+    -262.0,
+    1220.0,
+    -263.0
+   ],
+   "UCA_IN_REAR": [
+    -218.0,
+    1342.0,
+    -255.0
+   ],
+   "LINK_IN": [
+    -183.0,
+    1322.0,
+    -96.0
+   ],
+   "LINK_OUT": [
+    -523.685,
+    1476.147,
+    -108.302
+   ],
+   "WC": [
+    -596.0,
+    1420.0,
+    -171.0
+   ],
+   "PATCH": [
+    -596.0,
+    1420.0,
+    75.0
+   ]
+  }
+ },
+ "cases": {
+  "FL": {
+   "static_1g": {
+    "desc": "1 g static",
+    "tyre_force_N": [
+     0.0,
+     0.0,
+     -695.3
+    ],
+    "applied_at": "contact patch",
+    "on_upright_N": {
+     "UBJ": [
+      -214.9,
+      -32.9,
+      689.7
+     ],
+     "LBJ": [
+      258.9,
+      36.3,
+      8.4
+     ],
+     "LINK": [
+      -43.9,
+      -3.4,
+      -2.8
+     ]
+    },
+    "magnitude_N": {
+     "UBJ": 723.2,
+     "LBJ": 261.5,
+     "LINK": 44.1
+    },
+    "axial_N": {
+     "LCA_front": 87.0,
+     "LCA_rear": 185.5,
+     "link": -44.1
+    },
+    "hub": {
+     "bearing_force_N": [
+      0.0,
+      0.0,
+      -695.3
+     ],
+     "bearing_moment_Nmm": [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     "caliper_torque_Nmm": 0.0
+    },
+    "check_residual": 7.131206818864226e-13,
+    "pullrod_tension_N": 1145.0
+   },
+   "bump_3g": {
+    "desc": "3 g vertical at the wheel",
+    "tyre_force_N": [
+     0.0,
+     0.0,
+     -2085.9
+    ],
+    "applied_at": "contact patch",
+    "on_upright_N": {
+     "UBJ": [
+      -644.8,
+      -98.8,
+      2069.1
+     ],
+     "LBJ": [
+      776.6,
+      108.8,
+      25.1
+     ],
+     "LINK": [
+      -131.8,
+      -10.1,
+      -8.3
+     ]
+    },
+    "magnitude_N": {
+     "UBJ": 2169.5,
+     "LBJ": 784.6,
+     "LINK": 132.4
+    },
+    "axial_N": {
+     "LCA_front": 261.0,
+     "LCA_rear": 556.4,
+     "link": -132.4
+    },
+    "hub": {
+     "bearing_force_N": [
+      0.0,
+      0.0,
+      -2085.9
+     ],
+     "bearing_moment_Nmm": [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     "caliper_torque_Nmm": 0.0
+    },
+    "check_residual": 1.468917596013739e-11,
+    "pullrod_tension_N": 3435.0
+   },
+   "braking_1.5g": {
+    "desc": "1.5 g braking, every wheel Fx = 1.5 Fz (outboard brakes: at the patch)",
+    "tyre_force_N": [
+     0.0,
+     1765.3,
+     -1176.9
+    ],
+    "applied_at": "contact patch",
+    "on_upright_N": {
+     "UBJ": [
+      -416.9,
+      860.6,
+      1156.9
+     ],
+     "LBJ": [
+      205.1,
+      -2642.1,
+      6.6
+     ],
+     "LINK": [
+      211.8,
+      16.2,
+      13.4
+     ]
+    },
+    "magnitude_N": {
+     "UBJ": 1500.9,
+     "LBJ": 2650.1,
+     "LINK": 212.8
+    },
+    "axial_N": {
+     "LCA_front": 4470.4,
+     "LCA_rear": -4326.3,
+     "link": 212.8
+    },
+    "hub": {
+     "bearing_force_N": [
+      0.0,
+      1765.3,
+      -1176.9
+     ],
+     "bearing_moment_Nmm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "caliper_torque_Nmm": -434263.0
+    },
+    "check_residual": 7.290154618149881e-12,
+    "pullrod_tension_N": 1874.0
+   },
+   "acceleration": {
+    "desc": "1.09 g acceleration, rear traction limit mu 1.4 (at the rear wheel centre)",
+    "tyre_force_N": [
+     0.0,
+     0.0,
+     -346.7
+    ],
+    "applied_at": "contact patch",
+    "on_upright_N": {
+     "UBJ": [
+      -107.2,
+      -16.4,
+      343.9
+     ],
+     "LBJ": [
+      129.1,
+      18.1,
+      4.2
+     ],
+     "LINK": [
+      -21.9,
+      -1.7,
+      -1.4
+     ]
+    },
+    "magnitude_N": {
+     "UBJ": 360.6,
+     "LBJ": 130.4,
+     "LINK": 22.0
+    },
+    "axial_N": {
+     "LCA_front": 43.4,
+     "LCA_rear": 92.5,
+     "link": -22.0
+    },
+    "hub": {
+     "bearing_force_N": [
+      0.0,
+      0.0,
+      -346.7
+     ],
+     "bearing_moment_Nmm": [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     "caliper_torque_Nmm": 0.0
+    },
+    "check_residual": 1.819496152108591e-12,
+    "pullrod_tension_N": 570.9
+   },
+   "cornering_1.5g_outer": {
+    "desc": "1.5 g cornering, outer wheel, Fy = 1.5 Fz",
+    "tyre_force_N": [
+     1850.4,
+     0.0,
+     -1233.6
+    ],
+    "applied_at": "contact patch",
+    "on_upright_N": {
+     "UBJ": [
+      467.0,
+      -62.7,
+      1295.1
+     ],
+     "LBJ": [
+      -2744.9,
+      30.0,
+      -88.5
+     ],
+     "LINK": [
+      427.6,
+      32.7,
+      27.0
+     ]
+    },
+    "magnitude_N": {
+     "UBJ": 1378.1,
+     "LBJ": 2746.5,
+     "LINK": 429.7
+    },
+    "axial_N": {
+     "LCA_front": -1606.0,
+     "LCA_rear": -1272.1,
+     "link": 429.7
+    },
+    "hub": {
+     "bearing_force_N": [
+      1850.4,
+      0.0,
+      -1233.6
+     ],
+     "bearing_moment_Nmm": [
+      -0.0,
+      455187.0,
+      0.0
+     ],
+     "caliper_torque_Nmm": 0.0
+    },
+    "check_residual": 4.0689724683427995e-12,
+    "pullrod_tension_N": 1880.0
+   },
+   "cornering_1.5g_inner": {
+    "desc": "1.5 g cornering, inner wheel, Fy = 1.5 Fz",
+    "tyre_force_N": [
+     -235.5,
+     0.0,
+     -157.0
+    ],
+    "applied_at": "contact patch",
+    "on_upright_N": {
+     "UBJ": [
+      -156.5,
+      -6.9,
+      146.7
+     ],
+     "LBJ": [
+      466.3,
+      12.6,
+      15.0
+     ],
+     "LINK": [
+      -74.3,
+      -5.7,
+      -4.7
+     ]
+    },
+    "magnitude_N": {
+     "UBJ": 214.6,
+     "LBJ": 466.7,
+     "LINK": 74.6
+    },
+    "axial_N": {
+     "LCA_front": 243.7,
+     "LCA_rear": 245.7,
+     "link": -74.6
+    },
+    "hub": {
+     "bearing_force_N": [
+      -235.5,
+      0.0,
+      -157.0
+     ],
+     "bearing_moment_Nmm": [
+      -0.0,
+      -57933.0,
+      0.0
+     ],
+     "caliper_torque_Nmm": 0.0
+    },
+    "check_residual": 1.3648340431635654e-12,
+    "pullrod_tension_N": 277.8
+   },
+   "brake1g_corner1g_outer": {
+    "desc": "1.0 g braking + 1.0 g cornering, outer wheel",
+    "tyre_force_N": [
+     1375.2,
+     1375.2,
+     -1375.2
+    ],
+    "applied_at": "contact patch",
+    "on_upright_N": {
+     "UBJ": [
+      164.0,
+      645.6,
+      1409.0
+     ],
+     "LBJ": [
+      -2050.9,
+      -2059.8,
+      -66.2
+     ],
+     "LINK": [
+      511.7,
+      39.1,
+      32.3
+     ]
+    },
+    "magnitude_N": {
+     "UBJ": 1558.5,
+     "LBJ": 2907.5,
+     "LINK": 514.2
+    },
+    "axial_N": {
+     "LCA_front": 2231.6,
+     "LCA_rear": -4437.9,
+     "link": 514.2
+    },
+    "hub": {
+     "bearing_force_N": [
+      1375.2,
+      1375.2,
+      -1375.2
+     ],
+     "bearing_moment_Nmm": [
+      0.0,
+      338298.0,
+      0.0
+     ],
+     "caliper_torque_Nmm": -338298.0
+    },
+    "check_residual": 1.456611915095615e-11,
+    "pullrod_tension_N": 2102.2
+   },
+   "accel0.8g_corner1g_outer": {
+    "desc": "0.8 g acceleration + 1.0 g cornering, outer wheel",
+    "tyre_force_N": [
+     797.3,
+     0.0,
+     -797.3
+    ],
+    "applied_at": "contact patch",
+    "on_upright_N": {
+     "UBJ": [
+      119.1,
+      -39.6,
+      821.7
+     ],
+     "LBJ": [
+      -1083.8,
+      26.8,
+      -35.0
+     ],
+     "LINK": [
+      167.4,
+      12.8,
+      10.6
+     ]
+    },
+    "magnitude_N": {
+     "UBJ": 831.2,
+     "LBJ": 1084.7,
+     "LINK": 168.3
+    },
+    "axial_N": {
+     "LCA_front": -658.7,
+     "LCA_rear": -477.2,
+     "link": 168.3
+    },
+    "hub": {
+     "bearing_force_N": [
+      797.3,
+      0.0,
+      -797.3
+     ],
+     "bearing_moment_Nmm": [
+      -0.0,
+      196135.0,
+      0.0
+     ],
+     "caliper_torque_Nmm": 0.0
+    },
+    "check_residual": 1.2862197421537486e-12,
+    "pullrod_tension_N": 1247.7
+   }
+  },
+  "RL": {
+   "static_1g": {
+    "desc": "1 g static",
+    "tyre_force_N": [
+     0.0,
+     0.0,
+     -849.8
+    ],
+    "applied_at": "contact patch",
+    "on_upright_N": {
+     "UBJ": [
+      -254.4,
+      -3.6,
+      849.2
+     ],
+     "LBJ": [
+      256.4,
+      2.7,
+      0.6
+     ],
+     "LINK": [
+      -2.0,
+      0.9,
+      -0.1
+     ]
+    },
+    "magnitude_N": {
+     "UBJ": 886.5,
+     "LBJ": 256.4,
+     "LINK": 2.2
+    },
+    "axial_N": {
+     "LCA_front": -171.1,
+     "LCA_rear": 404.5,
+     "link": -2.2
+    },
+    "hub": {
+     "bearing_force_N": [
+      0.0,
+      0.0,
+      -849.8
+     ],
+     "bearing_moment_Nmm": [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     "caliper_torque_Nmm": 0.0
+    },
+    "check_residual": 3.0772984404992426e-14
+   },
+   "bump_3g": {
+    "desc": "3 g vertical at the wheel",
+    "tyre_force_N": [
+     0.0,
+     0.0,
+     -2549.4
+    ],
+    "applied_at": "contact patch",
+    "on_upright_N": {
+     "UBJ": [
+      -763.2,
+      -10.7,
+      2547.7
+     ],
+     "LBJ": [
+      769.2,
+      8.0,
+      1.9
+     ],
+     "LINK": [
+      -6.0,
+      2.7,
+      -0.2
+     ]
+    },
+    "magnitude_N": {
+     "UBJ": 2659.6,
+     "LBJ": 769.2,
+     "LINK": 6.5
+    },
+    "axial_N": {
+     "LCA_front": -513.2,
+     "LCA_rear": 1213.6,
+     "link": -6.5
+    },
+    "hub": {
+     "bearing_force_N": [
+      0.0,
+      0.0,
+      -2549.4
+     ],
+     "bearing_moment_Nmm": [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     "caliper_torque_Nmm": 0.0
+    },
+    "check_residual": 1.4551933059257382e-11
+   },
+   "braking_1.5g": {
+    "desc": "1.5 g braking, every wheel Fx = 1.5 Fz (outboard brakes: at the patch)",
+    "tyre_force_N": [
+     0.0,
+     552.3,
+     -368.2
+    ],
+    "applied_at": "contact patch",
+    "on_upright_N": {
+     "UBJ": [
+      -85.7,
+      275.5,
+      371.4
+     ],
+     "LBJ": [
+      201.1,
+      -880.0,
+      1.0
+     ],
+     "LINK": [
+      -115.4,
+      52.2,
+      -4.2
+     ]
+    },
+    "magnitude_N": {
+     "UBJ": 470.3,
+     "LBJ": 902.7,
+     "LINK": 126.7
+    },
+    "axial_N": {
+     "LCA_front": 2027.0,
+     "LCA_rear": -1444.8,
+     "link": -126.7
+    },
+    "hub": {
+     "bearing_force_N": [
+      0.0,
+      552.3,
+      -368.2
+     ],
+     "bearing_moment_Nmm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "caliper_torque_Nmm": -135869.0
+    },
+    "check_residual": 1.5002032571423346e-11
+   },
+   "acceleration": {
+    "desc": "1.09 g acceleration, rear traction limit mu 1.4 (at the rear wheel centre)",
+    "tyre_force_N": [
+     0.0,
+     -1677.8,
+     -1198.4
+    ],
+    "applied_at": "wheel centre",
+    "on_upright_N": {
+     "UBJ": [
+      -638.6,
+      889.6,
+      1153.6
+     ],
+     "LBJ": [
+      -670.7,
+      1380.6,
+      -2.5
+     ],
+     "LINK": [
+      1309.2,
+      -592.4,
+      47.3
+     ]
+    },
+    "magnitude_N": {
+     "UBJ": 1590.6,
+     "LBJ": 1534.9,
+     "LINK": 1437.8
+    },
+    "axial_N": {
+     "LCA_front": -2952.1,
+     "LCA_rear": 1713.6,
+     "link": 1437.8
+    },
+    "hub": {
+     "bearing_force_N": [
+      0.0,
+      -1677.8,
+      -1198.4
+     ],
+     "bearing_moment_Nmm": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "caliper_torque_Nmm": 0.0
+    },
+    "check_residual": 1.627112457100779e-11
+   },
+   "cornering_1.5g_outer": {
+    "desc": "1.5 g cornering, outer wheel, Fy = 1.5 Fz",
+    "tyre_force_N": [
+     2301.3,
+     0.0,
+     -1534.2
+    ],
+    "applied_at": "contact patch",
+    "on_upright_N": {
+     "UBJ": [
+      728.8,
+      -3.5,
+      1540.8
+     ],
+     "LBJ": [
+      -3060.1,
+      17.1,
+      -7.6
+     ],
+     "LINK": [
+      30.0,
+      -13.6,
+      1.1
+     ]
+    },
+    "magnitude_N": {
+     "UBJ": 1704.4,
+     "LBJ": 3060.2,
+     "LINK": 33.0
+    },
+    "axial_N": {
+     "LCA_front": 1921.7,
+     "LCA_rear": -4730.2,
+     "link": 33.0
+    },
+    "hub": {
+     "bearing_force_N": [
+      2301.3,
+      0.0,
+      -1534.2
+     ],
+     "bearing_moment_Nmm": [
+      -0.0,
+      566115.0,
+      0.0
+     ],
+     "caliper_torque_Nmm": 0.0
+    },
+    "check_residual": 4.547473508864641e-13
+   },
+   "cornering_1.5g_inner": {
+    "desc": "1.5 g cornering, inner wheel, Fy = 1.5 Fz",
+    "tyre_force_N": [
+     -248.1,
+     0.0,
+     -165.4
+    ],
+    "applied_at": "contact patch",
+    "on_upright_N": {
+     "UBJ": [
+      -177.6,
+      -1.0,
+      164.5
+     ],
+     "LBJ": [
+      429.7,
+      -0.8,
+      1.1
+     ],
+     "LINK": [
+      -4.0,
+      1.8,
+      -0.1
+     ]
+    },
+    "magnitude_N": {
+     "UBJ": 242.1,
+     "LBJ": 429.7,
+     "LINK": 4.4
+    },
+    "axial_N": {
+     "LCA_front": -273.8,
+     "LCA_rear": 667.4,
+     "link": -4.4
+    },
+    "hub": {
+     "bearing_force_N": [
+      -248.1,
+      0.0,
+      -165.4
+     ],
+     "bearing_moment_Nmm": [
+      -0.0,
+      -61031.0,
+      0.0
+     ],
+     "caliper_torque_Nmm": 0.0
+    },
+    "check_residual": 1.0634429903501374e-13
+   },
+   "brake1g_corner1g_outer": {
+    "desc": "1.0 g braking + 1.0 g cornering, outer wheel",
+    "tyre_force_N": [
+     985.0,
+     985.0,
+     -985.0
+    ],
+    "applied_at": "contact patch",
+    "on_upright_N": {
+     "UBJ": [
+      257.3,
+      491.3,
+      993.7
+     ],
+     "LBJ": [
+      -1050.2,
+      -1563.2,
+      -1.7
+     ],
+     "LINK": [
+      -192.1,
+      86.9,
+      -6.9
+     ]
+    },
+    "magnitude_N": {
+     "UBJ": 1137.9,
+     "LBJ": 1883.2,
+     "LINK": 211.0
+    },
+    "axial_N": {
+     "LCA_front": 4503.6,
+     "LCA_rear": -4757.5,
+     "link": -211.0
+    },
+    "hub": {
+     "bearing_force_N": [
+      985.0,
+      985.0,
+      -985.0
+     ],
+     "bearing_moment_Nmm": [
+      0.0,
+      242310.0,
+      0.0
+     ],
+     "caliper_torque_Nmm": -242310.0
+    },
+    "check_residual": 6.431098710768743e-13
+   },
+   "accel0.8g_corner1g_outer": {
+    "desc": "0.8 g acceleration + 1.0 g cornering, outer wheel",
+    "tyre_force_N": [
+     1562.9,
+     -1250.3,
+     -1562.9
+    ],
+    "applied_at": "wheel centre",
+    "on_upright_N": {
+     "UBJ": [
+      -1406.8,
+      662.1,
+      1530.4
+     ],
+     "LBJ": [
+      -1153.0,
+      1039.3,
+      -3.5
+     ],
+     "LINK": [
+      996.9,
+      -451.1,
+      36.0
+     ]
+    },
+    "magnitude_N": {
+     "UBJ": 2181.6,
+     "LBJ": 1552.3,
+     "LINK": 1094.8
+    },
+    "axial_N": {
+     "LCA_front": -1806.3,
+     "LCA_rear": 280.8,
+     "link": 1094.8
+    },
+    "hub": {
+     "bearing_force_N": [
+      1562.9,
+      -1250.3,
+      -1562.9
+     ],
+     "bearing_moment_Nmm": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "caliper_torque_Nmm": 0.0
+    },
+    "check_residual": 1.4560794303711523e-11
+   }
+  }
+ },
+ "joints": {
+  "FL": {
+   "UBJ": {
+    "peak_N": 2169.5,
+    "peak_case": "bump_3g",
+    "bolt_axis_min_thrust": [
+     0.925,
+     0.374,
+     0.07
+    ],
+    "max_thrust_N_on_that_axis": 498.9
+   },
+   "LBJ": {
+    "peak_N": 2907.5,
+    "peak_case": "brake1g_corner1g_outer",
+    "bolt_axis_min_thrust": [
+     -0.035,
+     0.002,
+     0.999
+    ],
+    "max_thrust_N_on_that_axis": 7.2
+   },
+   "LINK": {
+    "peak_N": 514.2,
+    "peak_case": "brake1g_corner1g_outer",
+    "bolt_axis_min_thrust": [
+     -0.06,
+     -0.035,
+     0.998
+    ],
+    "max_thrust_N_on_that_axis": 0.1
+   }
+  },
+  "RL": {
+   "UBJ": {
+    "peak_N": 2659.6,
+    "peak_case": "bump_3g",
+    "bolt_axis_min_thrust": [
+     -0.406,
+     -0.911,
+     0.07
+    ],
+    "max_thrust_N_on_that_axis": 497.1
+   },
+   "LBJ": {
+    "peak_N": 3060.2,
+    "peak_case": "cornering_1.5g_outer",
+    "bolt_axis_min_thrust": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "max_thrust_N_on_that_axis": 7.6
+   },
+   "LINK": {
+    "peak_N": 1437.8,
+    "peak_case": "acceleration",
+    "bolt_axis_min_thrust": [
+     -0.025,
+     0.024,
+     0.999
+    ],
+    "max_thrust_N_on_that_axis": 0.0
+   }
+  }
+ }
+}

@@ -18,7 +18,9 @@ as they are, for reference.
 | `DIRECAO/Cremalheira.SLDPRT` | The team's rack bar (from Downloads, 2026-10-17) | team CAD |
 | `DIRECAO/steering.json`, `DIRECAO/BARRAS.SLDPRT` | The chosen rack station, tie-rod points, and the tie rods and rear toe links | `_gerador/rack_study.py` |
 | `DIRECAO/toe_link.json` | The rear toe-link points and their checks | `_gerador/toe_link_study.py` |
-| `MONT_XASIS35_SUSP_PDF.SLDASM` | Xasis 35 with `SUSP_PDF`, four wheels, the `SUSP_DIA` parts, the four uprights, the rack and the tie rods, all fixed | built |
+| `BALANCIM/` | The new front rocker plates (`BALANCIM_X35_FL/FR`), the pullrods (`PULLRODS`), the team's coil-over split to show it at ride (`AMORTECEDOR_CORPO/HASTE`), and `rocker.json` | `_gerador/rocker_plate_study.py` |
+| `LOADS/upright_loads.md`, `.json` | Forces at the upright's connections, front and rear, per load case (input for the topology optimisation) | `_gerador/upright_loads_study.py` |
+| `MONT_XASIS35_SUSP_PDF.SLDASM` | Xasis 35 with `SUSP_PDF`, four wheels, the team's rocker tabs and damper support, the new rockers, pullrods and coil-overs at ride, the four uprights, the rack and the tie rods, all fixed | built |
 | `_gerador/build_pdf_suspension.py` | Builds the last two through SolidWorks | |
 
 The VD Studio project with these points stays with the other projects (VD Studio
@@ -309,6 +311,131 @@ wishbone bars: the PDF's LCA rear pickup is 18 mm inboard of the chassis
 node, so anything leaving that bracket passes through the tube. It goes away
 when the 18 mm question is settled and the pickups sit on brackets. The links
 touch nothing else.
+
+## Front pullrod and the new rocker plate (`BALANCIM/`)
+
+**The team's rocker could not be used as drawn.** Its plate (`SUSP_DIA/balancim`)
+pivots on the chassis tabs (hole B, axis fore-aft). Its damper arm is 42.6 mm and its
+rod arm 65.3 mm, 64° apart. It swings in the plane of the upper ball joint (y = -110,
+the UCA tip is at -109, 0.8 mm away; this supports placing the PDF suspension
+without the team's 9.19 mm shift). On the PDF suspension:
+
+- a **pullrod from the UCA** to its rod eye passes almost through the pivot (a
+  toggle: MR +2.6 / -2.3 / solver failures near the drawn pose), and turns the
+  damper the wrong way once the damper is at mid-stroke;
+- a **pushrod from the LCA** works the right way but is nearly horizontal:
+  MR 0.12-0.19, against the earlier stages' 0.506.
+
+**The team's coil-over is modelled fully extended** (`Amortecedor.SLDPRT`, eyes
+220 mm apart = its extended length), which is why their assembly showed it at
+218.5 mm with 1.5 mm of droop left.
+
+**What was kept, what is new.** Kept: the team's pivot tabs, their coil-over and
+its line, their plate style (two 4.76 mm plates, mid-planes at y -94.70 / -124.94,
+holes Ø 6 pivot / Ø 6 rod / Ø 8 damper). New, by the earlier stages' method
+(`rocker_concepts.make_spec`, in `_gerador/rocker_plate_study.py`):
+
+- **Pullrod on the UCA** (`mount_body = "uca"`, like every pullrod in the rocker
+  concepts). Its rod end is 25 mm below the UCA, in the rocker plane. The plane
+  meets the UCA only between its legs, so the mount is 50 mm inboard of the upper
+  ball joint, on a bracket across the legs (not drawn).
+- **Damper at mid-stroke at ride** (191.5 mm, about 10 mm of stroke left at each
+  end over ±36 mm of wheel travel), the earlier stages' rule.
+- **The damper arm solved for MR 0.506 at ride** for a 75 mm rod arm.
+
+**The trade-off, and the choice.** With both arms perpendicular, every layout's MR
+falls 6-12 % in bump. Turning the damper arm makes it rise (-10°: +1.6 %), but
+moves the damper eye up into the front-triangle diagonal (`Tri_Frente`): -6 mm in
+SolidWorks. At this pivot, no layout both rises and clears the frame by the
+earlier stages' 5 mm:
+
+| Damper arm turned (rod arm 75 mm) | MR droop / ride / bump | Frame gap (≥ 5 mm) |
+|---|---|---|
+| -10° | 0.495 / 0.506 / 0.503 (+1.6 %) | -6.2 mm |
+| 0° (perpendicular) | 0.518 / 0.506 / 0.476 (-8.4 %) | +2.4 mm |
+| **+5° (chosen by the designer)** | **0.531 / 0.506 / 0.461 (-13.8 %)** | **+7.1 mm** |
+
+Gaps are approximate (round 25.4 mm tubes, sampled points); SolidWorks
+confirms the chosen layout clear. The chosen plate (left; the right mirrors x):
+
+| | Chassis frame (mm) | |
+|---|---|---|
+| Pivot (team tabs) | (-253.4, -109.8, -60.6) | |
+| Rod eye | (-314.7, -109.3, -17.4) | rod arm 75.0 mm |
+| Damper eye | (-234.6, -110.4, -120.4) | damper arm 62.7 mm, 142.7° from the rod arm |
+| Pullrod mount (UCA) | (-493.9, -110.9, -271.6) | pullrod 311.0 mm |
+| Coil-over chassis eye | (-47.9, -110.5, -79.0) | **17.5 mm outboard of the team's** (-30.8, …, -75.2) |
+
+Over ±36 mm: transmission angles 13.4° (rod) / 22.9° (damper), limit 30°;
+rocker rotation 17.2°, limit 35°; stroke left 10.1 / 10.7 mm. The pullrod is in
+tension, 0.833 × the damper force.
+
+Consequences, flagged and not fixed:
+
+- **The MR falls 13.8 %.** The earlier stages rejected concept H's front for -8.4 %
+  in 2027. Rising MR here needs the pivot moved (the team's tabs).
+- **The coil-over's chassis eye moves 17.5 mm outboard** along its own line. The
+  team's central support needs its eyes moved that much, or a longer coil-over.
+- **The pullrod mount needs a bracket across the UCA legs**, 50 mm in from the
+  ball joint. It is not drawn.
+
+**The coil-over at ride.** The team's model is split into two copies that slide
+on its axis (the earlier stages' `build_susp.py` split; the team's file is not
+touched): `AMORTECEDOR_CORPO` (top eye, body, reservoir, spring) on the chassis
+eye, and `AMORTECEDOR_HASTE` (bottom eye, lower seat, shaft continued 55 mm into
+the body) on the rocker eye, 191.2 mm apart. The spring is drawn at its free
+length, so it overlaps the lower seat (a display limit, not a clash). The
+reservoirs mirror: the left coil-over is turned 180° about its axis, otherwise
+its body overlaps the chassis by 80,808 mm³.
+
+Interference (static, ride height): the rocker plates, pullrods and coil-overs
+touch nothing but each other's joints, and the plate touches the team's tab by
+2 mm³ at the pivot. Not checked: the sweep over wheel travel, the pullrod's rod
+ends and bolts (placeholders: Ø 16 mm rod, rod ends not drawn), and the plate's
+strength (it keeps the team's 4.76 mm thickness).
+
+## Upright loads (`LOADS/`)
+
+`_gerador/upright_loads_study.py` computes the forces on each upright (left;
+the right mirrors X) at the upper ball joint, the lower ball joint and the
+tie-rod / toe-link point, plus what the hub brings in (bearing force and
+moment) and the caliper torque. Results are in `LOADS/upright_loads.md`, in the
+chassis CAD frame, ready to set up the optimisation.
+
+- **Load cases are design values (`design_intent`), typical FSAE**, applied
+  with the project's vehicle data (estimates: 315 kg, CG 320 mm, 45 % front,
+  LLTD 45 % front, μ 1.4 / 1.5):
+  - 1 g static and 3 g bump;
+  - 1.5 g braking (every wheel at Fx = 1.5 Fz);
+  - acceleration at the rear traction limit (1.09 g);
+  - 1.5 g cornering, outer and inner wheel;
+  - 1 g braking + 1 g cornering;
+  - 0.8 g acceleration + 1 g cornering.
+- **No dynamic or safety factor is included**: apply the team's factor.
+- **The upper ball joint carries a 3D force.** The spring rod is on the UCA (a
+  pullrod at the front), so the UCA's legs are not two-force members. The
+  upright is solved with the UBJ as a free 3D force, the two LCA legs and the
+  link (6 unknowns, exact). That is why the repo's six-link
+  `upright_link_forces` (rod on the upright) is not used here.
+- **Check:** the static front pullrod, 1145 N, equals 695 N ÷ MR 0.506 × the
+  rocker's rod / damper force ratio 0.833.
+- **Assumed: the rear rod also goes on the UCA** (as the 2027 rear, concept H).
+  The rear has no rocker yet. If its rod goes on the LCA, the two ball joints
+  swap roles.
+- **Where the tyre force acts.** Braking at the contact patch: the brakes are
+  outboard, so the caliper on the upright reacts the brake torque. The upright
+  gets that torque through the caliper mounts, not the bearing. Traction at
+  the rear wheel centre: the drive is inboard, so the shaft couple goes to the
+  chassis. This is why the rear toe link takes 1438 N in acceleration: the
+  traction acts at the wheel centre, about 54 mm from the kingpin, against
+  the link's 56 mm arm.
+- **Scope:** static geometry (ride height), 0 camber and toe, loaded radius
+  246 mm, unsprung inertia left out.
+
+Peaks on the upright: front UBJ 2.17 kN (bump), LBJ 2.91 kN (braking +
+cornering), tie rod 0.51 kN; rear UBJ 2.66 kN (bump), LBJ 3.06 kN (cornering),
+toe link 1.44 kN (acceleration). Brake torque at the caliper: 434 N·m front,
+136 N·m rear (1.5 g).
 
 ## Where the work goes
 
