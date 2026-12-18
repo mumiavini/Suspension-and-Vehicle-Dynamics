@@ -20,6 +20,9 @@ as they are, for reference.
 | `DIRECAO/toe_link.json` | The rear toe-link points and their checks | `_gerador/toe_link_study.py` |
 | `BALANCIM/` | The new front rocker plates (`BALANCIM_X35_FL/FR`), the pullrods (`PULLRODS`), the team's coil-over split to show it at ride (`AMORTECEDOR_CORPO/HASTE`), and `rocker.json` | `_gerador/rocker_plate_study.py` |
 | `LOADS/upright_loads.md`, `.json` | Forces at the upright's connections, front and rear, per load case (input for the topology optimisation) | `_gerador/upright_loads_study.py` |
+| `BRAKES/` | The team's brake disc and calipers (`FREIO 2027`, from Downloads 2026-12-18), and `brakes.json` with their placement | team CAD; `_gerador/brake_study.py` |
+| `LOADS/brake_loads.md`, `.json` | Caliper bolt forces and bearing loads per case | `_gerador/brake_study.py` |
+| `TO/` | Design space for the uprights' topology optimisation: `ESPACO_PROJETO_<FL,RL>` (where material may go), `NAO_PROJETO_<FL,RL>` (fixed clevis ears), STEP copies, and `MONT_TO.SLDASM` to check them with the wheels | `_gerador/design_space_study.py`, `build_design_space.py` |
 | `MONT_XASIS35_SUSP_PDF.SLDASM` | Xasis 35 with `SUSP_PDF`, four wheels, the team's rocker tabs and damper support, the new rockers, pullrods and coil-overs at ride, the four uprights, the rack and the tie rods, all fixed | built |
 | `_gerador/build_pdf_suspension.py` | Builds the last two through SolidWorks | |
 
@@ -436,6 +439,126 @@ Peaks on the upright: front UBJ 2.17 kN (bump), LBJ 2.91 kN (braking +
 cornering), tie rod 0.51 kN; rear UBJ 2.66 kN (bump), LBJ 3.06 kN (cornering),
 toe link 1.44 kN (acceleration). Brake torque at the caliper: 434 N·m front,
 136 N·m rear (1.5 g).
+
+## Design space for the topology optimisation (`TO/`)
+
+`_gerador/design_space_study.py` computes the design space and
+`build_design_space.py` builds it in SolidWorks. Both cover the left front and
+left rear uprights; the right ones mirror X. Everything is in the chassis frame,
+so the parts open in place.
+
+- **Envelope:** stepped cylinders on the spin axis, 5 mm inside the rim's inner
+  profile (RODA_ESTRELA sketch "Esboço60": radius 143 mm at the spokes, 146 at
+  the wheel centre, 157 / 160 inboard). They run from 110 mm inboard of the
+  wheel centre (past the inboard-most joint and its rod end) to 20 mm outboard.
+  **The outboard limit is provisional** until the hub, bearings and disc are
+  chosen. Volume about 8.5 L front, 8.8 L rear.
+- **Keep-outs cut from it.** At each joint: the M8 rod end (Ø 24 housing, 12 mm
+  ball, 3 mm gaps; placeholders) with 2 mm swing clearance. Along each wishbone
+  leg and the tie rod or toe link: the zone it sweeps relative to the upright,
+  over ±36 mm of travel and, at the front, ±38 mm of rack. The poses come from
+  DWSolver, with the upright fitted as a rigid body. Steering swings the front
+  links about 30° relative to the upright, so their fans are sampled every few
+  degrees; the rear links swing 4-5°.
+- **Non-design regions** (`NAO_PROJETO`): two clevis ears per joint (Ø 24 x 6 mm,
+  placeholders) on the bolt axes below. They lie inside the design space on
+  purpose: the optimiser must keep them.
+- **Bolt axes.** For each joint, the axis with the lowest axial load (from
+  `LOADS/`) among those keeping the rod end's misalignment within 12° over travel
+  and steer:
+
+| Joint | Bolt axis | Misalignment | Peak load | Axial load |
+|---|---|---|---|---|
+| Front UBJ | nearly vertical | 11.9° | 2170 N | **1980 N** |
+| Front LBJ | vertical | 8.6° | 2908 N | 17 N |
+| Front tie rod | vertical (as built) | 8.5° | 514 N | 32 N |
+| Rear UBJ | horizontal, fore-aft | 0.7° | 2660 N | 501 N |
+| Rear LBJ | vertical | 4.0° | 3060 N | 8 N |
+| Rear toe link | vertical (as built) | 5.9° | 1438 N | 47 N |
+
+**The front upper ball joint is a conflict, flagged and not solved.** Steering
+turns the front upright about 30° under the UCA, so the joint's bolt must stay
+near the UCA's plane normal (nearly vertical). The front pullrod is on the UCA,
+so the vertical spring load goes through that joint: about 2 kN along the bolt,
+before any safety factor. Spherical rod ends are weak in that direction. The
+options are a joint rated for axial load there (a ball joint, or a spherical
+bearing in a housing), or the pullrod's mount moved from the UCA onto the
+upright (that changes the rocker and the upright). The rear has no steering, so
+its upper joint takes a horizontal bolt with only about 500 N axial.
+
+**Brakes, bearing and hub** (`_gerador/brake_study.py`, `BRAKES/brakes.json`):
+
+- **The team's brake parts** (`BRAKES/`):
+  - disc: Ø 200 x 5 mm, flat, 4 x Ø 9 holes on a 75 mm PCD (the hub's bolt
+    pattern), Ø 57.5 bore;
+  - calipers: floating; the front has two Ø 32 mm pistons, the rear one
+    Ø 37 mm. Each is axially mounted by two Ø 7 holes (M6), 57 mm apart at
+    the front and 67 mm at the rear.
+- **The caliper on the disc** was found by sliding a test disc into each
+  caliper's pad slot in SolidWorks, to the deepest position that touches
+  nothing, minus 1 mm:
+
+| | Disc mid-plane and centre (caliper frame) | Pad radius | Bolts from the disc centre | Bracket face |
+|---|---|---|---|---|
+| Front | z -89, y -87 | 87 mm | 50 / 66 mm | 10 mm inboard of the disc mid-plane |
+| Rear | z -62, y -85 | 85 mm | 71 mm | 18 mm inboard |
+
+- **Disc mid-plane 15 mm outboard of the wheel centre.** That is the furthest
+  outboard that keeps the caliper 5 mm inboard of the wheel's spokes (from
+  +43.4 mm): it keeps the hub short and the caliper out of the upright's way.
+  A design value; the hub is not designed.
+- **Caliper at 150°** (0° ahead, 90° up), front and rear, chosen from a 15°
+  scan against the rim, the joint and link keep-outs, and corridors from the
+  bearing to each joint:
+  - front clear: 15-60° and 120-240°;
+  - rear clear: 315-60° and 120-225°;
+  - both blocked at 75-105°, where the caliper would sit between the bearing
+    and the upper ball joint.
+
+  150° is behind and 30° above the axle, inside the larger clear arc, away
+  from the front steering arm, and in the upper half for the bleed screw.
+  Change `THETA_DEG` to try another position.
+- **The upright's outboard limit** is now the disc's inboard face less 3 mm
+  (s = +9.5 mm). The caliper's real body is cut from the design space (140 cm³
+  front, 88 cm³ rear). Its two mounting lugs (Ø 16 x 10 mm from the bracket
+  face, M6, axial) are non-design regions.
+- **Bearing seat and hub: PLACEHOLDERS** until the hub is designed. A Ø 62 mm
+  bore (a 40 x 62 mm bearing class) from s -30 mm to the outboard limit, with
+  a 6 mm non-design ring around it. Cut from the space inboard of it: the
+  hub's inner end at the front (Ø 45 mm, s -45 to -30), and the drive shaft's
+  CV joint at the rear (Ø 90 mm, from s -30 inboard).
+
+**Loads at the caliper and the bearing** (`LOADS/brake_loads.md`). The brake
+torque reaches the upright through the caliper bolts, as the pad friction
+force at the piston radius. The bearing passes the tyre force minus that force
+(the pads pull the disc one way, the road pushes the tyre the other):
+
+| 1.5 g braking | Brake torque | Pad force | Per M6 bolt | Bearing force |
+|---|---|---|---|---|
+| Front | 434 N·m | 4992 N | 4320 N | 5.3 kN (the tyre force is 2.1 kN) |
+| Rear | 136 N·m | 1598 N | 1054 N | 1.7 kN |
+
+The rear's caliper peak is in braking + cornering: 2851 N pad force, 1880 N
+per bolt. With the joint forces of `upright_loads.md`, the joints, bearing and
+caliper bolts balance on every case (residual 0.2 N, rounding). These are the
+loads to apply in the optimisation.
+
+**Still placeholders:** the hub and bearings (the seat's size and length), the
+rear CV joint's size, and the M8 rod-end and clevis sizes.
+
+Check (`MONT_TO.SLDASM`, with the wheels, discs and calipers in place): the
+design spaces clear the wheels, discs, calipers, tie rods and toe links. They touch only the placeholder wishbone bars, by 38-178 mm³, at
+the joints: those bars run to the joint centre, where the real part is a
+rod-end shank.
+
+To set up the optimisation:
+
+- loads from `LOADS/upright_loads.md` at the joint centres (the clevis bolt
+  axes above), the tyre force and moment at the bearing seat, and the brake
+  torque at the caliper mounts;
+- a support that keeps the load set in equilibrium;
+- the team's safety factor;
+- a stiffness target (for example camber and toe change at the contact patch).
 
 ## Where the work goes
 

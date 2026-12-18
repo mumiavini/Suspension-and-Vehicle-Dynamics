@@ -1,0 +1,652 @@
+{
+ "FL": {
+  "theta_deg": 150.0,
+  "pad_centre": [
+   -635.0,
+   -45.66,
+   -214.5
+  ],
+  "r_eff_mm": 87.0,
+  "bolts": [
+   [
+    -625.0,
+    -73.43,
+    -184.61
+   ],
+   [
+    -625.0,
+    -101.93,
+    -233.97
+   ]
+  ],
+  "bolt_spacing_mm": 57.0,
+  "disc_centre": [
+   -635.0,
+   -121.0,
+   -171.0
+  ],
+  "cases": {
+   "static_1g": {
+    "brake_torque_Nm": 0.0,
+    "caliper_force_N": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "moment_at_bolt_centroid_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bolt_forces_N": [
+     [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "moment_about_bolt_line_Nmm": 0.0,
+    "bearing_force_N": [
+     0.0,
+     0.0,
+     -695.3
+    ],
+    "bearing_moment_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bearing_spin_moment_check_Nmm": 0.0
+   },
+   "bump_3g": {
+    "brake_torque_Nm": 0.0,
+    "caliper_force_N": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "moment_at_bolt_centroid_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bolt_forces_N": [
+     [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "moment_about_bolt_line_Nmm": 0.0,
+    "bearing_force_N": [
+     0.0,
+     0.0,
+     -2085.9
+    ],
+    "bearing_moment_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bearing_spin_moment_check_Nmm": 0.0
+   },
+   "braking_1.5g": {
+    "brake_torque_Nm": -434.3,
+    "caliper_force_N": [
+     0.0,
+     -2495.8,
+     -4322.8
+    ],
+    "moment_at_bolt_centroid_Nmm": [
+     -194670.0,
+     -43228.0,
+     24958.0
+    ],
+    "bolt_forces_N": [
+     [
+      -875.7,
+      1709.8,
+      -3869.0
+     ],
+     [
+      875.7,
+      -4205.6,
+      -453.8
+     ]
+    ],
+    "moment_about_bolt_line_Nmm": -0.0,
+    "bearing_force_N": [
+     0.0,
+     4261.1,
+     3145.9
+    ],
+    "bearing_moment_Nmm": [
+     0.0,
+     64842.0,
+     -37436.0
+    ],
+    "bearing_spin_moment_check_Nmm": 0.0
+   },
+   "acceleration": {
+    "brake_torque_Nm": 0.0,
+    "caliper_force_N": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "moment_at_bolt_centroid_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bolt_forces_N": [
+     [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "moment_about_bolt_line_Nmm": 0.0,
+    "bearing_force_N": [
+     0.0,
+     0.0,
+     -346.7
+    ],
+    "bearing_moment_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bearing_spin_moment_check_Nmm": 0.0
+   },
+   "cornering_1.5g_outer": {
+    "brake_torque_Nm": 0.0,
+    "caliper_force_N": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "moment_at_bolt_centroid_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bolt_forces_N": [
+     [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "moment_about_bolt_line_Nmm": 0.0,
+    "bearing_force_N": [
+     1850.4,
+     0.0,
+     -1233.6
+    ],
+    "bearing_moment_Nmm": [
+     0.0,
+     455187.0,
+     0.0
+    ],
+    "bearing_spin_moment_check_Nmm": 0.0
+   },
+   "cornering_1.5g_inner": {
+    "brake_torque_Nm": 0.0,
+    "caliper_force_N": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "moment_at_bolt_centroid_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bolt_forces_N": [
+     [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "moment_about_bolt_line_Nmm": 0.0,
+    "bearing_force_N": [
+     -235.5,
+     0.0,
+     -157.0
+    ],
+    "bearing_moment_Nmm": [
+     0.0,
+     -57933.0,
+     0.0
+    ],
+    "bearing_spin_moment_check_Nmm": 0.0
+   },
+   "brake1g_corner1g_outer": {
+    "brake_torque_Nm": -338.3,
+    "caliper_force_N": [
+     0.0,
+     -1944.2,
+     -3367.5
+    ],
+    "moment_at_bolt_centroid_Nmm": [
+     -151651.0,
+     -33675.0,
+     19442.0
+    ],
+    "bolt_forces_N": [
+     [
+      -682.2,
+      1332.0,
+      -3014.0
+     ],
+     [
+      682.2,
+      -3276.2,
+      -353.5
+     ]
+    ],
+    "moment_about_bolt_line_Nmm": -0.0,
+    "bearing_force_N": [
+     1375.2,
+     3319.4,
+     1992.3
+    ],
+    "bearing_moment_Nmm": [
+     0.0,
+     388811.0,
+     -29164.0
+    ],
+    "bearing_spin_moment_check_Nmm": 0.0
+   },
+   "accel0.8g_corner1g_outer": {
+    "brake_torque_Nm": 0.0,
+    "caliper_force_N": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "moment_at_bolt_centroid_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bolt_forces_N": [
+     [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "moment_about_bolt_line_Nmm": 0.0,
+    "bearing_force_N": [
+     797.3,
+     0.0,
+     -797.3
+    ],
+    "bearing_moment_Nmm": [
+     0.0,
+     196135.0,
+     0.0
+    ],
+    "bearing_spin_moment_check_Nmm": 0.0
+   }
+  }
+ },
+ "RL": {
+  "theta_deg": 150.0,
+  "pad_centre": [
+   -611.0,
+   1493.61,
+   -213.5
+  ],
+  "r_eff_mm": 85.0,
+  "bolts": [
+   [
+    -593.0,
+    1490.88,
+    -173.24
+   ],
+   [
+    -593.0,
+    1457.38,
+    -231.26
+   ]
+  ],
+  "bolt_spacing_mm": 67.0,
+  "disc_centre": [
+   -611.0,
+   1420.0,
+   -171.0
+  ],
+  "cases": {
+   "static_1g": {
+    "brake_torque_Nm": 0.0,
+    "caliper_force_N": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "moment_at_bolt_centroid_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bolt_forces_N": [
+     [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "moment_about_bolt_line_Nmm": 0.0,
+    "bearing_force_N": [
+     0.0,
+     0.0,
+     -849.8
+    ],
+    "bearing_moment_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bearing_spin_moment_check_Nmm": 0.0
+   },
+   "bump_3g": {
+    "brake_torque_Nm": 0.0,
+    "caliper_force_N": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "moment_at_bolt_centroid_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bolt_forces_N": [
+     [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "moment_about_bolt_line_Nmm": 0.0,
+    "bearing_force_N": [
+     0.0,
+     0.0,
+     -2549.4
+    ],
+    "bearing_moment_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bearing_spin_moment_check_Nmm": 0.0
+   },
+   "braking_1.5g": {
+    "brake_torque_Nm": -135.9,
+    "caliper_force_N": [
+     0.0,
+     -799.2,
+     -1384.3
+    ],
+    "moment_at_bolt_centroid_Nmm": [
+     -35965.0,
+     -24918.0,
+     14386.0
+    ],
+    "bolt_forces_N": [
+     [
+      -429.4,
+      65.3,
+      -960.6
+     ],
+     [
+      429.4,
+      -864.5,
+      -423.8
+     ]
+    ],
+    "moment_about_bolt_line_Nmm": 0.0,
+    "bearing_force_N": [
+     0.0,
+     1351.5,
+     1016.1
+    ],
+    "bearing_moment_Nmm": [
+     0.0,
+     20765.0,
+     -11988.0
+    ],
+    "bearing_spin_moment_check_Nmm": 0.0
+   },
+   "acceleration": {
+    "brake_torque_Nm": 0.0,
+    "caliper_force_N": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "moment_at_bolt_centroid_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bolt_forces_N": [
+     [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "moment_about_bolt_line_Nmm": 0.0,
+    "bearing_force_N": [
+     0.0,
+     -1677.8,
+     -1198.4
+    ],
+    "bearing_moment_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bearing_spin_moment_check_Nmm": 0.0
+   },
+   "cornering_1.5g_outer": {
+    "brake_torque_Nm": 0.0,
+    "caliper_force_N": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "moment_at_bolt_centroid_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bolt_forces_N": [
+     [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "moment_about_bolt_line_Nmm": 0.0,
+    "bearing_force_N": [
+     2301.3,
+     0.0,
+     -1534.2
+    ],
+    "bearing_moment_Nmm": [
+     0.0,
+     566115.0,
+     0.0
+    ],
+    "bearing_spin_moment_check_Nmm": 0.0
+   },
+   "cornering_1.5g_inner": {
+    "brake_torque_Nm": 0.0,
+    "caliper_force_N": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "moment_at_bolt_centroid_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bolt_forces_N": [
+     [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "moment_about_bolt_line_Nmm": 0.0,
+    "bearing_force_N": [
+     -248.1,
+     0.0,
+     -165.4
+    ],
+    "bearing_moment_Nmm": [
+     0.0,
+     -61031.0,
+     0.0
+    ],
+    "bearing_spin_moment_check_Nmm": 0.0
+   },
+   "brake1g_corner1g_outer": {
+    "brake_torque_Nm": -242.3,
+    "caliper_force_N": [
+     0.0,
+     -1425.4,
+     -2468.8
+    ],
+    "moment_at_bolt_centroid_Nmm": [
+     -64141.0,
+     -44438.0,
+     25656.0
+    ],
+    "bolt_forces_N": [
+     [
+      -765.9,
+      116.4,
+      -1713.1
+     ],
+     [
+      765.9,
+      -1541.7,
+      -755.7
+     ]
+    ],
+    "moment_about_bolt_line_Nmm": 0.0,
+    "bearing_force_N": [
+     985.0,
+     2410.4,
+     1483.8
+    ],
+    "bearing_moment_Nmm": [
+     0.0,
+     279342.0,
+     -21380.0
+    ],
+    "bearing_spin_moment_check_Nmm": 0.0
+   },
+   "accel0.8g_corner1g_outer": {
+    "brake_torque_Nm": 0.0,
+    "caliper_force_N": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "moment_at_bolt_centroid_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bolt_forces_N": [
+     [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "moment_about_bolt_line_Nmm": 0.0,
+    "bearing_force_N": [
+     1562.9,
+     -1250.3,
+     -1562.9
+    ],
+    "bearing_moment_Nmm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bearing_spin_moment_check_Nmm": 0.0
+   }
+  }
+ }
+}
