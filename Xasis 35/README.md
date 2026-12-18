@@ -522,11 +522,33 @@ its upper joint takes a horizontal bolt with only about 500 N axial.
   (s = +9.5 mm). The caliper's real body is cut from the design space (140 cm³
   front, 88 cm³ rear). Its two mounting lugs (Ø 16 x 10 mm from the bracket
   face, M6, axial) are non-design regions.
-- **Bearing seat and hub: PLACEHOLDERS** until the hub is designed. A Ø 62 mm
-  bore (a 40 x 62 mm bearing class) from s -30 mm to the outboard limit, with
-  a 6 mm non-design ring around it. Cut from the space inboard of it: the
-  hub's inner end at the front (Ø 45 mm, s -45 to -30), and the drive shaft's
-  CV joint at the rear (Ø 90 mm, from s -30 inboard).
+- **Wheel bearing: one SKF 3208 A double-row angular contact bearing**
+  (40 x 80 x 30.2), chosen by the designer. The cornering moment (Fy x the
+  loaded radius, 455 N·m front and 566 N·m rear at 1.5 g) dominates. Two thin
+  bearings would need to be spread apart:
+
+| Option | Peak radial per bearing (front / rear) | s0 = C0 / load |
+|---|---|---|
+| 2 x 61908 (40x62x12, C0 ≈ 9.8-10 kN) at 47 / 57 mm | 10.8 / 12.1 kN, 9.4 / 10.0 kN | 0.81-1.04 |
+| 2 x 7008 CD (40x68x15, C0 ≈ 11 kN) at 47 / 57 mm | as above | 0.91-1.17 |
+| **1 x 3208 A (C0 ≈ 36.5 kN), 30 mm wide** | moment carried between its rows | **about 2 (estimate)** |
+
+  C0 values are distributor data, to be confirmed on the SKF datasheet; the
+  3208's s0 is an estimate until SKF's calculation is run with the loads below.
+- **The seat, as far outboard as the brakes allow:** the bearing's outboard
+  face is at s = +2 (front) and +5 (rear), 30.2 mm wide, with a 3 mm Ø 72
+  shoulder inboard. A non-design ring (Ø 92, 6 mm wall) surrounds it. At the
+  front the caliper bracket (back face at s +5) reaches to about 40 mm from
+  the axle, so the front ring stops at s +4.5 and the bearing sits 3 mm
+  further inboard. The Ø 80 bore is kept clear out to the outboard limit, for
+  the hub. The front caliper's inner M6 hole is 6 mm from the bearing bore.
+- **Inboard of the bearing (placeholders):** at the front, the hub's nut and
+  washer (Ø 60, to s -45); at the rear, the drive shaft's CV joint (Ø 90,
+  from the shoulder inboard).
+- **To confirm with the team:** the wheel's mounting face and stud pattern.
+  The wheel CAD has 4 x Ø 14.8 holes on a 98 mm circle (M12 studs?), and the
+  hub face is taken at s = +77.4, as in the earlier stages. This only affects
+  the hub outboard of the disc, not the upright.
 
 **Loads at the caliper and the bearing** (`LOADS/brake_loads.md`). The brake
 torque reaches the upright through the caliper bolts, as the pad friction
@@ -543,8 +565,16 @@ per bolt. With the joint forces of `upright_loads.md`, the joints, bearing and
 caliper bolts balance on every case (residual 0.2 N, rounding). These are the
 loads to apply in the optimisation.
 
-**Still placeholders:** the hub and bearings (the seat's size and length), the
-rear CV joint's size, and the M8 rod-end and clevis sizes.
+**Bearing loads** at the bearing's centre are in `LOADS/brake_loads.md`
+(last column), ready for SKF's calculation:
+
+- front peak moment 439 N·m (1.5 g cornering, with 2.2 kN radial and 1.85 kN
+  axial); front peak force 5.3 kN (1.5 g braking);
+- rear peak moment 551 N·m (1.5 g cornering, 2.8 kN radial and 2.3 kN axial);
+  rear peak force 3.0 kN (braking + cornering).
+
+**Still placeholders:** the hub itself (drawn as clearances only), the rear CV
+joint's size, the hub nut, and the M8 rod-end and clevis sizes.
 
 Check (`MONT_TO.SLDASM`, with the wheels, discs and calipers in place): the
 design spaces clear the wheels, discs, calipers, tie rods and toe links. They touch only the placeholder wishbone bars, by 38-178 mm³, at

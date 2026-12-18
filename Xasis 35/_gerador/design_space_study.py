@@ -8,9 +8,10 @@ may not, for the left front and left rear corners (the right ones mirror X).
   ``S_OUTBOARD``: the brake disc's inboard face less ``DISC_CLEAR_MM`` (``BRAKESrakes.json``).
 * **Brakes:** the caliper's body is cut from the space (by ``build_design_space.py``, at its pose
   from ``brakes.json``); its two mounting lugs are non-design regions.
-* **Bearing seat and hub (PLACEHOLDERS, no hub is designed):** a bearing bore ``BEARING`` through
-  the outboard end (a non-design ring around it), the hub's inner end inboard of it at the front,
-  and the drive shaft's CV joint at the rear, both cut from the space.
+* **Wheel bearing (designer's choice): one SKF 3208 A double-row angular contact bearing**
+  (40 x 80 x 30.2), ``BEARING``: its seat (Ø 80 bore, a 3 mm inboard shoulder, a non-design ring
+  around it) as far outboard as the disc allows; inboard of it, the hub's nut at the front and
+  the drive shaft's CV joint at the rear (placeholder sizes), both cut from the space.
 * **Keep-outs (cut from it):** at each joint the M8 rod end with swing clearance, and along each
   link the zone it sweeps RELATIVE TO THE UPRIGHT over wheel travel +-``TRAVEL_MM`` and, at the
   front, rack +-``RACK_MM`` (the earlier stages' packaging ranges). The poses come from VD
@@ -51,9 +52,19 @@ S_INBOARD = -110.0           # mm from the wheel-centre plane, + outboard
 BRAKES = json.load(open(FOLDER / "BRAKES" / "brakes.json", encoding="utf-8"))
 DISC_CLEAR_MM = 3.0
 S_OUTBOARD = min(c["disc_inboard_face_s_mm"] for c in BRAKES["corners"].values()) - DISC_CLEAR_MM
-# placeholders until the hub is designed (a 40 x 62 mm bearing class, a CV joint bell)
-BEARING = {"bore": 62.0, "wall": 6.0, "s_in": -30.0}
-HUB_END = {"F": {"d": 45.0, "s": (-45.0, -30.0)}, "R": {"d": 90.0, "s": (S_INBOARD - 1.0, -30.0)}}
+# the wheel bearing: SKF 3208 A (double-row angular contact, d 40, D 80, B 30.2), outboard face
+# s_out_face from the wheel-centre plane (+ outboard), a shoulder inboard of it, a ring around it
+BEARING = {"name": "SKF 3208 A (double-row angular contact)", "d": 40.0, "D": 80.0, "B": 30.2,
+           "wall": 6.0, "shoulder_d": 72.0, "shoulder_t": 3.0,
+           # per axle: the bearing's outboard face and the ring's outboard end (s, mm). The front
+           # caliper's bracket (back face at s +5) reaches down to ~40 mm from the axle, so the front
+           # ring stops 0.5 mm short of it and the bearing moves 3 mm inboard; the rear has room
+           "s_out_face": {"F": 2.0, "R": 5.0}, "ring_end": {"F": 4.5, "R": S_OUTBOARD}}
+_S_IN_FACE = {ax: BEARING["s_out_face"][ax] - BEARING["B"] for ax in "FR"}
+_S_SHOULDER = {ax: _S_IN_FACE[ax] - BEARING["shoulder_t"] for ax in "FR"}
+# inboard of the bearing (placeholders until the hub and drive shaft are drawn)
+HUB_END = {"F": {"d": 60.0, "s": (-45.0, _S_SHOULDER["F"]), "what": "hub nut and washer"},
+           "R": {"d": 90.0, "s": (S_INBOARD - 1.0, _S_SHOULDER["R"]), "what": "drive shaft CV joint"}}
 CALIPER_LUG = {"d": 16.0, "t": 10.0}
 # rim inner radius vs s (mm from the wheel-centre plane, + outboard), RODA_ESTRELA "Esboço60"
 RIM_PROFILE = [(43.4, 143.0), (-1.6, 146.0), (-28.8, 157.0), (-68.8, 160.0), (-74.8, 160.0)]
@@ -275,12 +286,17 @@ def main():
         inb = -outboard
         lugs = [{"a": list(np.round(b, 3)), "b": list(np.round(np.array(b) + CALIPER_LUG["t"] * inb, 3)),
                  "r": CALIPER_LUG["d"] / 2} for b in br["bolts"]]
-        bearing = {"bore_r": BEARING["bore"] / 2, "ring_r": BEARING["bore"] / 2 + BEARING["wall"],
-                   "a": (wc + BEARING["s_in"] * outboard).round(3).tolist(),
-                   "b": (wc + S_OUTBOARD * outboard).round(3).tolist()}
+        bearing = {"name": BEARING["name"], "bore_r": BEARING["D"] / 2, "ring_r": BEARING["D"] / 2 + BEARING["wall"],
+                   "shoulder_r": BEARING["shoulder_d"] / 2,
+                   "inner_face": (wc + _S_IN_FACE[ax] * outboard).round(3).tolist(),
+                   "outer_face": (wc + BEARING["s_out_face"][ax] * outboard).round(3).tolist(),
+                   "a": (wc + _S_SHOULDER[ax] * outboard).round(3).tolist(),
+                   "b": (wc + BEARING["ring_end"][ax] * outboard).round(3).tolist(),
+                   # the Ø 80 bore is kept clear out to the outboard limit (the hub passes there)
+                   "bore_end": (wc + S_OUTBOARD * outboard).round(3).tolist()}
         he = HUB_END[ax]
         hub_end = {"a": (wc + he["s"][0] * outboard).round(3).tolist(), "b": (wc + he["s"][1] * outboard).round(3).tolist(),
-                   "r": he["d"] / 2, "what": "hub inner end" if ax == "F" else "drive shaft CV joint"}
+                   "r": he["d"] / 2, "what": he["what"]}
         res["corners"][cid] = {"wheel_centre": wc.round(3).tolist(), "outboard": outboard.tolist(),
                                "brake": {"caliper_file": br["caliper_file"], "caliper_rows": br["caliper_rows"],
                                          "caliper_origin": br["caliper_origin"], "lugs": lugs},

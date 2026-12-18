@@ -107,8 +107,10 @@ def main():
         u = [(q - p) for p, q in zip(bg["a"], bg["b"])]
         n = sum(v * v for v in u) ** 0.5
         u = [v / n for v in u]
-        cut_bar(b, "keepout_rolamento", [p - v for p, v in zip(bg["a"], u)], [q + v for q, v in zip(bg["b"], u)],
+        cut_bar(b, "keepout_rolamento", bg["inner_face"], [q + v for q, v in zip(bg["bore_end"], u)],
                 2 * bg["bore_r"])
+        cut_bar(b, "keepout_rolamento_ressalto", [p - v for p, v in zip(bg["a"], u)], bg["inner_face"],
+                2 * bg["shoulder_r"])
         he = c["hub_end"]
         cut_bar(b, "keepout_cubo_ou_junta", he["a"], he["b"], 2 * he["r"])
         subtract_caliper(b, c)
@@ -131,8 +133,8 @@ def main():
         u = [(q - p) for p, q in zip(bg["a"], bg["b"])]
         n = sum(v * v for v in u) ** 0.5
         u = [v / n for v in u]
-        cut_bar(b, "furo_rolamento", [p - v for p, v in zip(bg["a"], u)], [q + v for q, v in zip(bg["b"], u)],
-                2 * bg["bore_r"])
+        cut_bar(b, "furo_rolamento", bg["inner_face"], [q + v for q, v in zip(bg["b"], u)], 2 * bg["bore_r"])
+        cut_bar(b, "furo_ressalto", [p - v for p, v in zip(bg["a"], u)], bg["inner_face"], 2 * bg["shoulder_r"])
         C(b.model, "ForceRebuild3", False)
         p_fixed = os.path.join(TO, f"NAO_PROJETO_{cid}.SLDPRT")
         b.save_as(p_fixed)

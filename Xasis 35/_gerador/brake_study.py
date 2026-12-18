@@ -50,6 +50,9 @@ CALIPER_FIT = {
           "bolts": [(33.5, -22.5), (-33.5, -22.5)], "bolt_hole": 7.0, "bracket_back_z": -80.0},
 }
 DISC_S_MM = 15.0
+# the 3208 A wheel bearing's centre, s from the wheel-centre plane (design_space_study.BEARING:
+# outboard face +2 front / +5 rear, 30.2 mm wide)
+BEARING_CENTRE_S = {"F": 2.0 - 15.1, "R": 5.0 - 15.1}
 SPOKES_S_MM = 43.4
 
 
@@ -203,7 +206,11 @@ def brake_loads(theta):
                           "moment_about_bolt_line_Nmm": round(float(M @ u_b), 0),
                           "bearing_force_N": Fb.round(1).tolist(),
                           "bearing_moment_Nmm": Mb.round(0).tolist(),
-                          "bearing_spin_moment_check_Nmm": round(float(Mb @ spin), 3)}
+                          "bearing_spin_moment_check_Nmm": round(float(Mb @ spin), 3),
+                          # the same load at the bearing's centre (for the bearing check)
+                          "bearing_moment_at_bearing_centre_Nmm": (
+                              Mb + np.cross(wc - (wc + BEARING_CENTRE_S[ax] * np.array([-1.0, 0.0, 0.0])), Fb)
+                          ).round(0).tolist()}
         out[cid] = {"theta_deg": theta[ax], "pad_centre": pad.round(2).tolist(), "r_eff_mm": round(r_eff, 2),
                     "bolts": [b.round(2).tolist() for b in bolts], "bolt_spacing_mm": round(d_b, 2),
                     "disc_centre": centre.round(2).tolist(), "cases": rows}
@@ -248,13 +255,16 @@ def write():
         L.append(f"## {cid}: caliper at {c['theta_deg']:g} deg (behind and above the axle)\n")
         L.append(f"Pad centre {c['pad_centre']} (r_eff {c['r_eff_mm']} mm); bolts {c['bolts'][0]} and "
                  f"{c['bolts'][1]} ({c['bolt_spacing_mm']} mm apart, Ø 7 holes, M6); disc centre {c['disc_centre']}.\n")
-        L.append("| Case | Brake torque (N·m) | Caliper force (X, Y, Z) | Bolt 1 | Bolt 2 | Bearing force | Bearing moment (N·m) |")
-        L.append("|---|---|---|---|---|---|---|")
+        L.append("Bearing force and moment: on the upright, the moment about the wheel centre, and (last column) "
+                 f"about the 3208 bearing's centre (s = {BEARING_CENTRE_S[cid[0]]:+.1f} mm), for the bearing check.\n")
+        L.append("| Case | Brake torque (N·m) | Caliper force (X, Y, Z) | Bolt 1 | Bolt 2 | Bearing force | Bearing moment (N·m) | at the bearing centre (N·m) |")
+        L.append("|---|---|---|---|---|---|---|---|")
         for n, row in c["cases"].items():
             f3 = lambda v: "(" + ", ".join(f"{x:.0f}" for x in v) + ")"
             bm = "(" + ", ".join(f"{x / 1000:.1f}" for x in row["bearing_moment_Nmm"]) + ")"
+            bc = "(" + ", ".join(f"{x / 1000:.1f}" for x in row["bearing_moment_at_bearing_centre_Nmm"]) + ")"
             L.append(f"| {n} | {row['brake_torque_Nm']:.1f} | {f3(row['caliper_force_N'])} | {f3(row['bolt_forces_N'][0])} | "
-                     f"{f3(row['bolt_forces_N'][1])} | {f3(row['bearing_force_N'])} | {bm} |")
+                     f"{f3(row['bolt_forces_N'][1])} | {f3(row['bearing_force_N'])} | {bm} | {bc} |")
         L.append("")
     open(os.path.join(FOLDER, "LOADS", "brake_loads.md"), "w", encoding="utf-8", newline="\n").write("\n".join(L) + "\n")
     # equilibrium check: joints + bearing + caliper bolts balance on the upright, every case
