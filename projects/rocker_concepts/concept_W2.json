@@ -1,0 +1,74 @@
+{
+ "concept_id": "W2",
+ "name": "front W2 (as W, with the pushrod on the UCA instead of the LCA: a short rod from the top of the UCA up to the rocker); rear R1 (as concept X)",
+ "summary": "Front W2: concept W's layout (rocker at the top of the box side, coil-over straight across the top to an eye off the front hoop's top bar, the two eyes facing each other 55 mm apart) with the pushrod moved from the LCA to the UCA: a clevis on the UCA rear leg 40.9 mm from the upper ball joint, a 315 mm rod (W: 489 mm) at 42 deg from horizontal up to a rocker 48.4 mm from the tube from the UCA front node to the hoop's upper corner. No physical interference; the evaluator's only flags at the front are the node distances (79.1 / 151.1 mm, limit 60). Rear R1, as concept X.",
+ "springs_lb_in": {
+  "front": 550,
+  "rear": 550
+ },
+ "travel_limit_mm": 36.0,
+ "front": {
+  "rod_type": "pushrod",
+  "mount_body": "uca",
+  "rod_mount": [
+   -17.04,
+   499.09,
+   400.09
+  ],
+  "pivot": [
+   -30.2,
+   208.04,
+   546.13
+  ],
+  "damper_end": [
+   -38.0,
+   14.98,
+   621.87
+  ],
+  "rod_arm_mm": 84.78,
+  "damper_clock_deg": 5.2,
+  "target_mr": 0.506
+ },
+ "rear": {
+  "rod_type": "pushrod",
+  "mount_body": "lca",
+  "rod_mount": [
+   -1532.38,
+   504.83,
+   152.52
+  ],
+  "pivot": [
+   -1232.34,
+   289.38,
+   382.95
+  ],
+  "damper_end": [
+   -1080.58,
+   302.04,
+   399.22
+  ],
+  "rod_arm_mm": 72.21,
+  "damper_clock_deg": -4.5,
+  "target_mr": 0.506
+ },
+ "pros": [
+  "Front W2: a short, stiff pushrod: 315 mm, it buckles at 20.0 kN of wheel load (W: 489 mm, 9.2 kN). The lowest pivot reaction of all fronts so far: 702 N at ride (W 1050 N); rod 794 N (1.36x the wheel load; W 719 N). MR 0.475 / 0.506 / 0.532 over +-25 mm (+11.3 %, rising in bump; W +7.3 %).",
+  "Front W2: a compact rocker (arms 85 / 58 mm) that stays within |y| = 281 mm (W 325 mm), so less of it sits outboard of the box. The UCA leg carries a smaller hand-estimate bending at ride than W's LCA leg (20 N·m, 37 MPa; W 27 N·m, 52 MPa).",
+  "Front W2: robust to 5 mm moves: pivot 2 of 6 directions broke a threshold (coil-over vs frame), damper end 0, rod mount 1 (rod vs rim) (node distances left out). Far from the driver space (81.3 mm), rack and column.",
+  "Rear R1: the furthest of the set from the chain estimate (35.4 mm) and the drivetrain keep-out (111.5 mm); engine features 25.9 mm, drive shaft 30.8 mm. MR flat: 0.504 / 0.506 / 0.505 (+0.1 %). Rod 1390 N, pivot 1870 N at ride.",
+  "Rear R1: rocker and coil-over between z 367 and 447 mm and outboard of |y| = 217 mm: above the chain estimate and outboard of the engine."
+ ],
+ "cons": [
+  "Front W2: the spring load now goes through the upper ball joint and the UCA: the UCA, its pivots and the upright's upper joint carry the vertical load that the LCA carries in W (sizing not done here). The rocker turns more (-18.7 / +17.6 deg; W +-14.6), and the rod sits close to the tyre's inner face when the mount moves outboard (one 5 mm direction breaks the 15 mm rod-to-rim limit).",
+  "Front W2: as W, neither bracket is at a node (pivot 79.1 mm, eye 151.1 mm from the hoop's upper corner node; flagged, limit 60), the eye bracket comes off the front hoop's top bar (up to 58 N·m), and everything sits high (z 546-624 mm), just ahead of the hoop where the steering wheel, dash and sight line are (not modelled). Tightest gaps: coil-over vs the box's top side rail (a sketch line in the CAD) 7.9 mm, rocker hub 14.8 mm, eyes left vs right 15.1 mm.",
+  "Rear R1: rocker and coil-over eye both on brackets at mid-span of the upper side rail, 118 and 150 mm from nodes (flagged, limit 60 mm), with bracket couples up to 84 / 64 N·m into that rail. The LCA rear leg carries the clevis 58.8 mm from the ball joint: about 46 N·m of bending at ride (87 MPa, hand estimate). Tightest gaps: rocker hub 4.2 mm (limit 2), coil-over vs the rail 7.0 mm, rod vs UCA front leg 7.0 mm. 5 mm moves: pivot 3 of 6 directions broke a threshold, damper end 1, rod mount 0 (node distances left out)."
+ ],
+ "not_checked": [
+  "The +-36 mm travel limit is a design input (design_intent): a bump stop and a droop limiter that are not in the project. With them each damper keeps about 10 mm at each end (it uses about 36.5 of its 57 mm stroke, an estimate).",
+  "Damping: the damper moves 0.506 mm per mm of wheel instead of 0.80, so the same valving gives (0.506/0.80)^2 = 40 % of today's damping at the wheel. Damping is outside this tool.",
+  "Structure: no load cases, stress, fatigue or sizing of rockers, brackets, clevises, rods or wishbones. Leg-bending figures are hand estimates (simply supported leg, rod force at ride, 25.4x1.2 tube); bracket couples are upper bounds.",
+  "With no preload the springs come off their seats at -23.7 mm (front) and -30.0 mm (rear) of wheel travel, inside the +-36 mm range.",
+  "Envelopes: spring OD 55 mm, 220 mm eye to eye and 260 mm overall are from the coil-over drawing; the piggyback reservoir (OD 38 mm, 50 mm off the axis) is scaled from that drawing (estimate). Rod, rocker plates and bolts, rocker hub, wishbone and frame tube sizes are estimates. Bodywork, the steering wheel and dash, and the driver beyond the template sketches are not modelled.",
+  "Drivetrain: the chain, sprockets, differential and drive shafts are estimates (no CAD). The chain estimate itself passes through four rear-box tubes (front post -27.3 mm, top rail -25.0 mm, diagonal -14.2 mm, rear post -10.3 mm), so the real chain path differs from it; each rear here needs a check against the real drivetrain."
+ ]
+}

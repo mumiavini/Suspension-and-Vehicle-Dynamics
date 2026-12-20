@@ -1,0 +1,10399 @@
+{
+ "schema": 2,
+ "tool": "scripts/survey_chassis.py",
+ "created": "2026-12-08T08:33:00",
+ "units": "mm, the CAD model's own frame (nothing assumes ISO 8855)",
+ "title": "Xasis 35",
+ "path": "C:\\soft\\FSAE\\Suspension and Vehicle Dynamics\\Xasis 35\\Xasis 35.SLDPRT",
+ "part_box_mm": [
+  -364.184,
+  -692.5,
+  -1116.306,
+  364.194,
+  1362.438,
+  48.956
+ ],
+ "bodies": [
+  {
+   "name": "Aparar/Estender49[3]",
+   "box_mm": [
+    28.777,
+    -2.792,
+    -54.093,
+    230.825,
+    225.293,
+    -11.615
+   ]
+  },
+  {
+   "name": "2027 25X25_1,2MM_SIZE_B(1)[2]",
+   "box_mm": [
+    162.5,
+    -692.5,
+    -437.5,
+    187.5,
+    -667.5,
+    -62.5
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(1)[1]",
+   "box_mm": [
+    -128.9,
+    1234.36,
+    -133.603,
+    -78.9,
+    1259.76,
+    -108.203
+   ]
+  },
+  {
+   "name": "Aparar/Estender11[4]",
+   "box_mm": [
+    -253.455,
+    1.796,
+    -90.138,
+    -228.569,
+    9.765,
+    -86.994
+   ]
+  },
+  {
+   "name": "Aparar/Estender47[2]",
+   "box_mm": [
+    229.175,
+    734.96,
+    4.157,
+    233.38,
+    739.772,
+    4.874
+   ]
+  },
+  {
+   "name": "Aparar/Estender5[1]",
+   "box_mm": [
+    -292.7,
+    -669.903,
+    -429.065,
+    -164.849,
+    -199.336,
+    -245.278
+   ]
+  },
+  {
+   "name": "Aparar/Estender30[2]",
+   "box_mm": [
+    -226.8,
+    1157.257,
+    -56.578,
+    -226.648,
+    1157.925,
+    -56.135
+   ]
+  },
+  {
+   "name": "Aparar/Estender38[2]",
+   "box_mm": [
+    -109.1,
+    1238.744,
+    -130.502,
+    -83.7,
+    1329.967,
+    -47.409
+   ]
+  },
+  {
+   "name": "Aparar/Estender38[3]",
+   "box_mm": [
+    85.9,
+    1238.744,
+    -130.502,
+    111.3,
+    1329.967,
+    -47.409
+   ]
+  },
+  {
+   "name": "Aparar/Estender11[1]",
+   "box_mm": [
+    -239.73,
+    -0.555,
+    -31.738,
+    -214.337,
+    13.593,
+    -28.183
+   ]
+  },
+  {
+   "name": "Aparar/Estender57[2]",
+   "box_mm": [
+    188.472,
+    1312.386,
+    -259.064,
+    249.173,
+    1362.438,
+    -50.831
+   ]
+  },
+  {
+   "name": "Aparar/Estender16[2]",
+   "box_mm": [
+    -217.93,
+    730.967,
+    12.425,
+    -217.515,
+    738.24,
+    15.754
+   ]
+  },
+  {
+   "name": "2027 25X25_1,2MM_SIZE_B(1)[3]",
+   "box_mm": [
+    -187.5,
+    -692.5,
+    -87.5,
+    187.5,
+    -667.5,
+    -62.5
+   ]
+  },
+  {
+   "name": "Aparar/Estender47[4]",
+   "box_mm": [
+    -233.38,
+    734.96,
+    4.157,
+    -229.175,
+    739.772,
+    4.874
+   ]
+  },
+  {
+   "name": "Aparar/Estender36[2]",
+   "box_mm": [
+    -284.578,
+    963.868,
+    -358.238,
+    -184.694,
+    1225.427,
+    -251.241
+   ]
+  },
+  {
+   "name": "Aparar/Estender11[9]",
+   "box_mm": [
+    228.569,
+    1.796,
+    -90.138,
+    253.455,
+    9.765,
+    -86.994
+   ]
+  },
+  {
+   "name": "Aparar/Estender15[1]",
+   "box_mm": [
+    212.261,
+    724.797,
+    -31.908,
+    262.924,
+    755.273,
+    30.989
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(1)[5]",
+   "box_mm": [
+    85.9,
+    1238.744,
+    -130.502,
+    111.3,
+    1333.316,
+    -43.784
+   ]
+  },
+  {
+   "name": "2027 25X25_1,2MM_SIZE_B(1)[10]",
+   "box_mm": [
+    -252.976,
+    1156.72,
+    -67.119,
+    -184.048,
+    1337.5,
+    -39.647
+   ]
+  },
+  {
+   "name": "Aparar/Estender12[4]",
+   "box_mm": [
+    -243.952,
+    -224.777,
+    -56.335,
+    -216.048,
+    0.561,
+    -28.431
+   ]
+  },
+  {
+   "name": "Aparar/Estender6[2]",
+   "box_mm": [
+    -187.439,
+    -667.5,
+    -542.32,
+    -147.286,
+    -29.456,
+    -414.164
+   ]
+  },
+  {
+   "name": "2027 25X25_1,2MM_SIZE_B(1)[16]",
+   "box_mm": [
+    -203.191,
+    1312.5,
+    -65.883,
+    203.191,
+    1337.5,
+    -40.883
+   ]
+  },
+  {
+   "name": "2027 SIZE_B_1POL_1,9MM(3)[4]",
+   "box_mm": [
+    -135.69,
+    1218.27,
+    -399.393,
+    -85.69,
+    1243.67,
+    -373.993
+   ]
+  },
+  {
+   "name": "Aparar/Estender16[3]",
+   "box_mm": [
+    -242.485,
+    738.766,
+    18.471,
+    -242.07,
+    746.039,
+    21.8
+   ]
+  },
+  {
+   "name": "Aparar/Estender6[1]",
+   "box_mm": [
+    147.484,
+    -667.5,
+    -542.133,
+    187.439,
+    -29.958,
+    -414.164
+   ]
+  },
+  {
+   "name": "Aparar/Estender52[2]",
+   "box_mm": [
+    90.0,
+    -680.713,
+    -84.975,
+    110.0,
+    -233.63,
+    -33.072
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(1)[6]",
+   "box_mm": [
+    -109.1,
+    1238.744,
+    -130.502,
+    -83.7,
+    1333.316,
+    -43.784
+   ]
+  },
+  {
+   "name": "Aparar/Estender58[2]",
+   "box_mm": [
+    -290.312,
+    -197.063,
+    -261.059,
+    -221.185,
+    -6.788,
+    -51.631
+   ]
+  },
+  {
+   "name": "Aparar/Estender53[2]",
+   "box_mm": [
+    -218.488,
+    -213.63,
+    -51.933,
+    -0.0,
+    -111.463,
+    -32.833
+   ]
+  },
+  {
+   "name": "Aparar/Estender33[1]",
+   "box_mm": [
+    223.091,
+    1158.207,
+    -256.106,
+    255.94,
+    1361.063,
+    -50.346
+   ]
+  },
+  {
+   "name": "2027 SIZE_X_19,1X1,2MM(1)[2]",
+   "box_mm": [
+    55.618,
+    878.953,
+    -785.607,
+    115.623,
+    922.995,
+    -766.507
+   ]
+  },
+  {
+   "name": "2027 25X25_1,2MM_SIZE_B(1)[15]",
+   "box_mm": [
+    184.048,
+    1156.72,
+    -67.119,
+    252.976,
+    1337.5,
+    -39.647
+   ]
+  },
+  {
+   "name": "Aparar/Estender31[1]",
+   "box_mm": [
+    -227.302,
+    1155.341,
+    -57.556,
+    -226.359,
+    1158.895,
+    -54.914
+   ]
+  },
+  {
+   "name": "Aparar/Estender11[11]",
+   "box_mm": [
+    214.337,
+    -0.555,
+    -31.738,
+    239.73,
+    13.593,
+    -28.183
+   ]
+  },
+  {
+   "name": "Aparar/Estender7[1]",
+   "box_mm": [
+    -289.074,
+    -207.597,
+    -536.478,
+    -149.199,
+    -31.513,
+    -255.472
+   ]
+  },
+  {
+   "name": "Aparar/Estender24[2]",
+   "box_mm": [
+    -292.368,
+    1219.736,
+    -275.052,
+    -226.619,
+    1347.346,
+    -243.194
+   ]
+  },
+  {
+   "name": "Aparar/Estender19[4]",
+   "box_mm": [
+    -252.976,
+    738.002,
+    -67.119,
+    -216.197,
+    1161.28,
+    31.149
+   ]
+  },
+  {
+   "name": "Aparar/Estender37[2]",
+   "box_mm": [
+    81.638,
+    1221.35,
+    -394.984,
+    233.929,
+    1351.416,
+    -248.361
+   ]
+  },
+  {
+   "name": "Aparar/Estender30[1]",
+   "box_mm": [
+    -291.73,
+    1149.574,
+    -264.38,
+    -228.925,
+    1232.157,
+    -50.188
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(15)[14]",
+   "box_mm": [
+    179.369,
+    780.942,
+    -608.757,
+    264.269,
+    841.872,
+    -583.357
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(15)[8]",
+   "box_mm": [
+    -264.269,
+    780.942,
+    -608.757,
+    -179.369,
+    841.872,
+    -583.357
+   ]
+  },
+  {
+   "name": "Aparar/Estender4[1]",
+   "box_mm": [
+    167.59,
+    -682.289,
+    -259.336,
+    292.44,
+    -199.645,
+    -71.771
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(15)[4]",
+   "box_mm": [
+    -128.467,
+    817.077,
+    -1116.306,
+    128.362,
+    849.253,
+    -1027.989
+   ]
+  },
+  {
+   "name": "2027 SIZE_B_1POL_1,9MM(3)[6]",
+   "box_mm": [
+    81.1,
+    1234.36,
+    -133.603,
+    131.1,
+    1259.76,
+    -108.203
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(15)[11]",
+   "box_mm": [
+    -140.6,
+    828.303,
+    -608.757,
+    140.6,
+    853.703,
+    -583.357
+   ]
+  },
+  {
+   "name": "Ressalto-extrus\u00e3o2",
+   "box_mm": [
+    -175.0,
+    -558.0,
+    -475.0,
+    175.0,
+    0.0,
+    -125.0
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(16)[8]",
+   "box_mm": [
+    258.118,
+    -27.719,
+    -278.569,
+    288.775,
+    0.862,
+    -220.877
+   ]
+  },
+  {
+   "name": "Aparar/Estender35[1]",
+   "box_mm": [
+    235.816,
+    760.508,
+    -341.338,
+    352.482,
+    935.503,
+    -287.612
+   ]
+  },
+  {
+   "name": "2027 25X25_1,2MM_SIZE_B(1)[5]",
+   "box_mm": [
+    -162.5,
+    -692.5,
+    -412.5,
+    162.5,
+    -667.5,
+    -87.5
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(16)[5]",
+   "box_mm": [
+    -85.0,
+    -48.081,
+    -598.933,
+    85.0,
+    -22.681,
+    -573.533
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(5)[3]",
+   "box_mm": [
+    74.31,
+    1218.27,
+    -399.393,
+    124.31,
+    1243.67,
+    -373.993
+   ]
+  },
+  {
+   "name": "Aparar/Estender40[1]",
+   "box_mm": [
+    103.067,
+    827.149,
+    -1038.525,
+    248.686,
+    1361.063,
+    -252.66
+   ]
+  },
+  {
+   "name": "Aparar/Estender3[2]",
+   "box_mm": [
+    162.5,
+    -667.5,
+    -88.141,
+    243.952,
+    -222.483,
+    -28.431
+   ]
+  },
+  {
+   "name": "Aparar/Estender37[1]",
+   "box_mm": [
+    -234.393,
+    1221.35,
+    -394.984,
+    -92.714,
+    1351.784,
+    -247.774
+   ]
+  },
+  {
+   "name": "Aparar/Estender13[2]",
+   "box_mm": [
+    -292.234,
+    -235.103,
+    -257.264,
+    -220.17,
+    -190.616,
+    -38.492
+   ]
+  },
+  {
+   "name": "Ressalto-extrus\u00e3o3",
+   "box_mm": [
+    -70.0,
+    873.503,
+    -861.057,
+    70.0,
+    883.503,
+    -691.057
+   ]
+  },
+  {
+   "name": "Aparar/Estender15[3]",
+   "box_mm": [
+    -356.29,
+    729.951,
+    -277.205,
+    -234.213,
+    776.493,
+    -27.8
+   ]
+  },
+  {
+   "name": "Aparar/Estender54[1]",
+   "box_mm": [
+    -292.7,
+    -204.844,
+    -270.488,
+    -266.385,
+    -11.937,
+    -236.313
+   ]
+  },
+  {
+   "name": "Aparar/Estender11[8]",
+   "box_mm": [
+    227.691,
+    -15.832,
+    -91.026,
+    254.741,
+    1.921,
+    -86.922
+   ]
+  },
+  {
+   "name": "2027 SIZE_B_1POL_1,9MM(3)[3]",
+   "box_mm": [
+    74.31,
+    1218.27,
+    -399.393,
+    124.31,
+    1243.67,
+    -373.993
+   ]
+  },
+  {
+   "name": "Aparar/Estender11[5]",
+   "box_mm": [
+    -254.741,
+    -15.832,
+    -91.026,
+    -227.691,
+    1.921,
+    -86.922
+   ]
+  },
+  {
+   "name": "Aparar/Estender35[2]",
+   "box_mm": [
+    231.657,
+    934.33,
+    -341.204,
+    290.978,
+    1225.353,
+    -250.22
+   ]
+  },
+  {
+   "name": "Aparar/Estender12[2]",
+   "box_mm": [
+    216.048,
+    -224.777,
+    -56.335,
+    243.952,
+    0.561,
+    -28.431
+   ]
+  },
+  {
+   "name": "Aparar/Estender18[1]",
+   "box_mm": [
+    -354.344,
+    -19.432,
+    -478.928,
+    -179.519,
+    755.038,
+    -299.726
+   ]
+  },
+  {
+   "name": "2027 SIZE_X_19,1X1,2MM(1)[3]",
+   "box_mm": [
+    -55.618,
+    878.953,
+    -785.607,
+    55.618,
+    898.053,
+    -766.507
+   ]
+  },
+  {
+   "name": "Aparar/Estender41",
+   "box_mm": [
+    -218.589,
+    728.953,
+    7.563,
+    243.78,
+    748.053,
+    26.663
+   ]
+  },
+  {
+   "name": "Aparar/Estender26",
+   "box_mm": [
+    226.619,
+    1219.736,
+    -275.052,
+    292.368,
+    1347.346,
+    -243.194
+   ]
+  },
+  {
+   "name": "2027 SIZE_C_25,4X1,2MM(19)",
+   "box_mm": [
+    226.518,
+    1146.837,
+    -266.723,
+    292.482,
+    1235.163,
+    -49.043
+   ]
+  },
+  {
+   "name": "Aparar/Estender19[1]",
+   "box_mm": [
+    216.048,
+    -0.561,
+    -56.335,
+    243.952,
+    739.003,
+    31.149
+   ]
+  },
+  {
+   "name": "Aparar/Estender39[1]",
+   "box_mm": [
+    99.144,
+    913.338,
+    -786.815,
+    159.963,
+    999.203,
+    -765.298
+   ]
+  },
+  {
+   "name": "Aparar/Estender3[1]",
+   "box_mm": [
+    -243.952,
+    -682.283,
+    -88.871,
+    -162.5,
+    -222.483,
+    -28.431
+   ]
+  },
+  {
+   "name": "Ressalto-extrus\u00e3o1",
+   "box_mm": [
+    -275.0,
+    70.0,
+    -687.0,
+    275.0,
+    670.0,
+    0.0
+   ]
+  },
+  {
+   "name": "Aparar/Estender16[4]",
+   "box_mm": [
+    220.079,
+    -15.372,
+    -252.852,
+    289.187,
+    736.863,
+    20.613
+   ]
+  },
+  {
+   "name": "2027 25X25_1,2MM_SIZE_B(1)[1]",
+   "box_mm": [
+    -187.5,
+    -692.5,
+    -437.5,
+    187.5,
+    -667.5,
+    -412.5
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(1)[3]",
+   "box_mm": [
+    81.1,
+    1234.36,
+    -133.603,
+    131.1,
+    1259.76,
+    -108.203
+   ]
+  },
+  {
+   "name": "Aparar/Estender29[2]",
+   "box_mm": [
+    -362.836,
+    759.853,
+    -302.78,
+    -230.414,
+    1160.643,
+    -49.291
+   ]
+  },
+  {
+   "name": "Aparar/Estender15[4]",
+   "box_mm": [
+    -262.924,
+    724.797,
+    -31.908,
+    -212.261,
+    755.273,
+    30.989
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(15)[9]",
+   "box_mm": [
+    -191.205,
+    819.398,
+    -608.757,
+    -143.35,
+    853.703,
+    -583.357
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(5)[4]",
+   "box_mm": [
+    81.638,
+    1221.35,
+    -394.984,
+    245.676,
+    1356.018,
+    -244.012
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(15)[5]",
+   "box_mm": [
+    -358.224,
+    755.883,
+    -1038.79,
+    -104.252,
+    843.1,
+    -322.155
+   ]
+  },
+  {
+   "name": "Aparar/Estender57[1]",
+   "box_mm": [
+    -251.039,
+    1313.706,
+    -260.928,
+    -190.405,
+    1361.597,
+    -49.165
+   ]
+  },
+  {
+   "name": "Aparar/Estender24[1]",
+   "box_mm": [
+    -364.184,
+    762.661,
+    -311.921,
+    -267.632,
+    1226.264,
+    -249.714
+   ]
+  },
+  {
+   "name": "Aparar/Estender19[3]",
+   "box_mm": [
+    -243.952,
+    -0.561,
+    -56.335,
+    -216.048,
+    739.003,
+    31.149
+   ]
+  },
+  {
+   "name": "Aparar/Estender11[2]",
+   "box_mm": [
+    -239.667,
+    -11.989,
+    -31.924,
+    -214.432,
+    -0.428,
+    -28.579
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(15)[12]",
+   "box_mm": [
+    140.6,
+    828.303,
+    -608.757,
+    143.35,
+    853.703,
+    -583.357
+   ]
+  },
+  {
+   "name": "Aparar/Estender5[2]",
+   "box_mm": [
+    164.534,
+    -669.903,
+    -429.065,
+    292.7,
+    -199.336,
+    -245.278
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(16)[2]",
+   "box_mm": [
+    -288.775,
+    -27.719,
+    -278.569,
+    -258.118,
+    0.862,
+    -220.877
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(15)[2]",
+   "box_mm": [
+    332.657,
+    751.177,
+    -330.263,
+    362.738,
+    781.196,
+    -267.672
+   ]
+  },
+  {
+   "name": "Aparar/Estender13[1]",
+   "box_mm": [
+    220.17,
+    -235.103,
+    -257.264,
+    292.234,
+    -190.616,
+    -38.492
+   ]
+  },
+  {
+   "name": "Aparar/Estender11[7]",
+   "box_mm": [
+    227.779,
+    -24.487,
+    -227.04,
+    286.195,
+    9.722,
+    -87.032
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(16)[6]",
+   "box_mm": [
+    85.0,
+    -48.081,
+    -598.933,
+    170.46,
+    -19.523,
+    -532.353
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(1)[4]",
+   "box_mm": [
+    98.6,
+    1238.744,
+    -130.502,
+    210.012,
+    1335.719,
+    -42.137
+   ]
+  },
+  {
+   "name": "Aparar/Estender38[1]",
+   "box_mm": [
+    -201.713,
+    1238.744,
+    -130.502,
+    -96.4,
+    1328.552,
+    -47.968
+   ]
+  },
+  {
+   "name": "Aparar/Estender4[2]",
+   "box_mm": [
+    -292.877,
+    -682.289,
+    -259.74,
+    -167.59,
+    -199.645,
+    -71.771
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(16)[3]",
+   "box_mm": [
+    -281.534,
+    -44.877,
+    -542.31,
+    -147.044,
+    -2.364,
+    -268.611
+   ]
+  },
+  {
+   "name": "Aparar/Estender25[2]",
+   "box_mm": [
+    267.632,
+    762.651,
+    -312.443,
+    364.194,
+    1226.264,
+    -249.714
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(5)[1]",
+   "box_mm": [
+    -135.69,
+    1218.27,
+    -399.393,
+    -85.69,
+    1243.67,
+    -373.993
+   ]
+  },
+  {
+   "name": "Aparar/Estender58[1]",
+   "box_mm": [
+    221.112,
+    -197.385,
+    -254.665,
+    290.237,
+    -6.715,
+    -51.558
+   ]
+  },
+  {
+   "name": "Aparar/Estender47[1]",
+   "box_mm": [
+    26.223,
+    223.254,
+    -36.974,
+    230.825,
+    742.046,
+    30.068
+   ]
+  },
+  {
+   "name": "Aparar/Estender50",
+   "box_mm": [
+    -218.963,
+    -12.5,
+    -54.883,
+    244.157,
+    12.5,
+    -29.883
+   ]
+  },
+  {
+   "name": "2027 SIZE_B_1POL_1,9MM(3)[2]",
+   "box_mm": [
+    217.86,
+    922.555,
+    -341.529,
+    267.86,
+    947.955,
+    -316.129
+   ]
+  },
+  {
+   "name": "Aparar/Estender53[1]",
+   "box_mm": [
+    -218.317,
+    -213.63,
+    -51.933,
+    218.488,
+    -12.5,
+    -32.833
+   ]
+  },
+  {
+   "name": "Aparar/Estender36[1]",
+   "box_mm": [
+    -351.333,
+    759.885,
+    -358.519,
+    -187.707,
+    965.24,
+    -287.907
+   ]
+  },
+  {
+   "name": "Aparar/Estender33[2]",
+   "box_mm": [
+    -252.595,
+    1161.039,
+    -256.106,
+    -223.314,
+    1361.063,
+    -50.346
+   ]
+  },
+  {
+   "name": "Aparar/Estender51",
+   "box_mm": [
+    -218.651,
+    -233.63,
+    -52.383,
+    243.845,
+    -213.63,
+    -32.383
+   ]
+  },
+  {
+   "name": "Aparar/Estender32",
+   "box_mm": [
+    230.414,
+    761.673,
+    -301.436,
+    363.552,
+    1162.043,
+    -49.291
+   ]
+  },
+  {
+   "name": "Aparar/Estender11[6]",
+   "box_mm": [
+    -286.195,
+    -24.487,
+    -227.04,
+    -227.779,
+    9.722,
+    -87.032
+   ]
+  },
+  {
+   "name": "Aparar/Estender52[1]",
+   "box_mm": [
+    -110.0,
+    -680.713,
+    -84.975,
+    -90.0,
+    -233.63,
+    -33.072
+   ]
+  },
+  {
+   "name": "Aparar/Estender17[2]",
+   "box_mm": [
+    261.604,
+    -16.315,
+    -312.506,
+    362.507,
+    769.511,
+    -236.151
+   ]
+  },
+  {
+   "name": "Aparar/Estender11[3]",
+   "box_mm": [
+    -254.633,
+    -15.736,
+    -90.285,
+    -214.364,
+    13.521,
+    -28.571
+   ]
+  },
+  {
+   "name": "Aparar/Estender49[1]",
+   "box_mm": [
+    -230.825,
+    -2.792,
+    -54.093,
+    -28.757,
+    225.293,
+    -11.615
+   ]
+  },
+  {
+   "name": "Aparar/Estender16[5]",
+   "box_mm": [
+    217.515,
+    730.967,
+    12.425,
+    217.93,
+    738.24,
+    15.754
+   ]
+  },
+  {
+   "name": "Aparar/Estender16[6]",
+   "box_mm": [
+    242.07,
+    738.766,
+    18.471,
+    242.485,
+    746.039,
+    21.8
+   ]
+  },
+  {
+   "name": "Aparar/Estender11[12]",
+   "box_mm": [
+    214.432,
+    -11.989,
+    -31.924,
+    239.667,
+    -0.428,
+    -28.579
+   ]
+  },
+  {
+   "name": "Aparar/Estender40[2]",
+   "box_mm": [
+    -248.686,
+    827.279,
+    -1038.525,
+    -103.018,
+    1361.063,
+    -252.66
+   ]
+  },
+  {
+   "name": "Aparar/Estender53[3]",
+   "box_mm": [
+    -0.0,
+    -112.473,
+    -52.045,
+    218.317,
+    -12.5,
+    -32.735
+   ]
+  },
+  {
+   "name": "2027 SIZE_X_19,1X1,2MM(1)[4]",
+   "box_mm": [
+    -115.623,
+    878.953,
+    -785.607,
+    -55.618,
+    922.995,
+    -766.507
+   ]
+  },
+  {
+   "name": "Aparar/Estender38[4]",
+   "box_mm": [
+    98.6,
+    1238.744,
+    -130.502,
+    205.546,
+    1329.067,
+    -47.422
+   ]
+  },
+  {
+   "name": "Aparar/Estender47[3]",
+   "box_mm": [
+    -230.825,
+    223.254,
+    -36.974,
+    -26.142,
+    742.046,
+    30.068
+   ]
+  },
+  {
+   "name": "Aparar/Estender11[10]",
+   "box_mm": [
+    214.364,
+    -15.736,
+    -90.285,
+    254.633,
+    13.521,
+    -28.571
+   ]
+  },
+  {
+   "name": "Aparar/Estender15[2]",
+   "box_mm": [
+    234.213,
+    729.951,
+    -277.205,
+    356.29,
+    776.493,
+    -27.8
+   ]
+  },
+  {
+   "name": "Aparar/Estender16[1]",
+   "box_mm": [
+    -288.55,
+    -15.155,
+    -252.852,
+    -220.079,
+    736.863,
+    20.613
+   ]
+  },
+  {
+   "name": "Aparar/Estender42",
+   "box_mm": [
+    -218.988,
+    211.573,
+    -37.015,
+    218.988,
+    236.973,
+    -11.615
+   ]
+  },
+  {
+   "name": "Aparar/Estender18[2]",
+   "box_mm": [
+    179.506,
+    -19.387,
+    -478.912,
+    354.928,
+    755.666,
+    -299.126
+   ]
+  },
+  {
+   "name": "2027 SIZE_B_1POL_1,9MM(3)[5]",
+   "box_mm": [
+    -128.9,
+    1234.36,
+    -133.603,
+    -78.9,
+    1259.76,
+    -108.203
+   ]
+  },
+  {
+   "name": "Aparar/Estender34[1]",
+   "box_mm": [
+    138.764,
+    773.816,
+    -605.851,
+    288.073,
+    851.262,
+    -510.403
+   ]
+  },
+  {
+   "name": "Aparar/Estender7[2]",
+   "box_mm": [
+    148.673,
+    -207.597,
+    -535.561,
+    291.692,
+    -32.389,
+    -254.012
+   ]
+  },
+  {
+   "name": "Aparar/Estender39[2]",
+   "box_mm": [
+    -160.022,
+    913.338,
+    -786.829,
+    -99.144,
+    999.132,
+    -765.325
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(1)[2]",
+   "box_mm": [
+    -209.916,
+    1238.744,
+    -130.502,
+    -96.4,
+    1335.765,
+    -42.104
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(15)[13]",
+   "box_mm": [
+    143.35,
+    819.398,
+    -608.757,
+    191.205,
+    853.703,
+    -583.357
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(15)[6]",
+   "box_mm": [
+    -362.738,
+    751.177,
+    -330.263,
+    -332.657,
+    781.196,
+    -267.672
+   ]
+  },
+  {
+   "name": "2027 SIZE_B_1POL_1,9MM(3)[1]",
+   "box_mm": [
+    -223.99,
+    952.375,
+    -358.859,
+    -163.99,
+    977.775,
+    -333.459
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(15)[3]",
+   "box_mm": [
+    104.252,
+    755.883,
+    -1038.79,
+    358.224,
+    843.1,
+    -322.155
+   ]
+  },
+  {
+   "name": "Aparar/Estender54[2]",
+   "box_mm": [
+    266.366,
+    -204.844,
+    -270.488,
+    292.7,
+    -12.065,
+    -236.37
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(15)[10]",
+   "box_mm": [
+    -143.35,
+    828.303,
+    -608.757,
+    -140.6,
+    853.703,
+    -583.357
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(5)[2]",
+   "box_mm": [
+    -245.99,
+    1221.35,
+    -394.984,
+    -92.714,
+    1355.898,
+    -244.184
+   ]
+  },
+  {
+   "name": "Aparar/Estender19[2]",
+   "box_mm": [
+    216.197,
+    738.002,
+    -67.119,
+    252.976,
+    1161.28,
+    31.149
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(16)[7]",
+   "box_mm": [
+    147.044,
+    -44.877,
+    -542.31,
+    281.534,
+    -2.364,
+    -268.611
+   ]
+  },
+  {
+   "name": "2027 25X25_1,2MM_SIZE_B(1)[4]",
+   "box_mm": [
+    -187.5,
+    -692.5,
+    -437.5,
+    -162.5,
+    -667.5,
+    -62.5
+   ]
+  },
+  {
+   "name": "Aparar/Estender17[1]",
+   "box_mm": [
+    -362.409,
+    -16.357,
+    -312.093,
+    -261.563,
+    768.636,
+    -235.64
+   ]
+  },
+  {
+   "name": "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(16)[4]",
+   "box_mm": [
+    -170.46,
+    -48.081,
+    -598.933,
+    -85.0,
+    -19.523,
+    -532.353
+   ]
+  },
+  {
+   "name": "Aparar/Estender49[2]",
+   "box_mm": [
+    -231.096,
+    0.486,
+    -55.06,
+    -229.175,
+    2.792,
+    -54.883
+   ]
+  },
+  {
+   "name": "Aparar/Estender34[2]",
+   "box_mm": [
+    -288.073,
+    773.816,
+    -605.851,
+    -138.812,
+    850.055,
+    -510.966
+   ]
+  }
+ ],
+ "features": [
+  [
+   "Coment\u00e1rios",
+   "CommentsFolder"
+  ],
+  [
+   "Favoritos",
+   "FavoriteFolder"
+  ],
+  [
+   "Hist\u00f3rico",
+   "HistoryFolder"
+  ],
+  [
+   "Defini\u00e7\u00f5es preferenciais",
+   "SelectionSetFolder"
+  ],
+  [
+   "Sensores",
+   "SensorFolder"
+  ],
+  [
+   "Fich\u00e1rio do projeto",
+   "DocsFolder"
+  ],
+  [
+   "Anota\u00e7\u00f5es",
+   "DetailCabinet"
+  ],
+  [
+   "Corpos de superf\u00edcie",
+   "SurfaceBodyFolder"
+  ],
+  [
+   "Corpos s\u00f3lidos",
+   "SolidBodyFolder"
+  ],
+  [
+   "Item da lista de corte1",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte2",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte3",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte4",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte5",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte6",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte7",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte8",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte9",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte10",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte11",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte12",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte92",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte93",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte94",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte95",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte96",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte97",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte98",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte99",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte100",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte101",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte102",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte103",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte104",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte105",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte106",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte107",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte108",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte109",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte110",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte111",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte112",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte113",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte114",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte115",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte116",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte117",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte118",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte119",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte120",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte121",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte122",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte123",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte124",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte125",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte126",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte127",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte128",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte129",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte130",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte131",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte132",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte133",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte134",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte135",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte136",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte137",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte138",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte139",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte140",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte141",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte142",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte143",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte144",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte145",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte146",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte147",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte148",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte149",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte150",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte151",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte152",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte153",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte154",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte155",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte156",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte157",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte158",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte159",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte160",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte161",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte162",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte163",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte164",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte165",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte166",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte167",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte168",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte169",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte170",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte171",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte172",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte173",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte174",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte175",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte176",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte177",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte178",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte179",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte180",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte181",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte182",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte183",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte184",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte185",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte186",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte187",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte188",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte189",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte190",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte191",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte192",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte193",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte194",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte195",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte196",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte197",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte198",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte199",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte200",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte201",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte202",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte203",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte204",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte205",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte206",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte207",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte208",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte209",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte210",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte211",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte212",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte213",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte214",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte215",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte216",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte217",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte218",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte219",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte220",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte221",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte222",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte223",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte224",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte225",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte226",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte227",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte228",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte229",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte230",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte231",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte232",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte233",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte234",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte235",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte236",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte237",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte238",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte243",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte244",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte245",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte246",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte247",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte248",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte249",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte250",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte251",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte252",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte253",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte254",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte255",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte256",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte257",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte258",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte259",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte260",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte261",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte262",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte263",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte264",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte265",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte266",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte267",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte268",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte269",
+   "CutListFolder"
+  ],
+  [
+   "Item da lista de corte270",
+   "CutListFolder"
+  ],
+  [
+   "Luzes e c\u00e2meras",
+   "EnvFolder"
+  ],
+  [
+   "Marca\u00e7\u00f5es",
+   "InkMarkupFolder"
+  ],
+  [
+   "Equa\u00e7\u00f5es",
+   "EqnFolder"
+  ],
+  [
+   "AISI 1020",
+   "MaterialFolder"
+  ],
+  [
+   "Plano frontal",
+   "RefPlane"
+  ],
+  [
+   "Plano superior",
+   "RefPlane"
+  ],
+  [
+   "Plano direito",
+   "RefPlane"
+  ],
+  [
+   "Origem",
+   "OriginProfileFeature"
+  ],
+  [
+   "Soldagem",
+   "WeldmentFeature"
+  ],
+  [
+   "CH\u00c3O",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o8",
+   "ProfileFeature"
+  ],
+  [
+   "FH",
+   "RefPlane"
+  ],
+  [
+   "MH",
+   "RefPlane"
+  ],
+  [
+   "FBH",
+   "RefPlane"
+  ],
+  [
+   "RBH",
+   "RefPlane"
+  ],
+  [
+   "linha ref",
+   "ProfileFeature"
+  ],
+  [
+   "MH\u00b0",
+   "RefPlane"
+  ],
+  [
+   "front hoop",
+   "ProfileFeature"
+  ],
+  [
+   "front bulkhead",
+   "ProfileFeature"
+  ],
+  [
+   "Esbo\u00e7o6",
+   "ProfileFeature"
+  ],
+  [
+   "Ressalto-extrus\u00e3o1",
+   "Extrusion"
+  ],
+  [
+   "FH\u00b0",
+   "RefPlane"
+  ],
+  [
+   "PSD",
+   "3DProfileFeature"
+  ],
+  [
+   "MH esb",
+   "ProfileFeature"
+  ],
+  [
+   "PST",
+   "3DProfileFeature"
+  ],
+  [
+   "Plano5",
+   "RefPlane"
+  ],
+  [
+   "FRONTO HO",
+   "ProfileFeature"
+  ],
+  [
+   "Tri_Frente",
+   "3DProfileFeature"
+  ],
+  [
+   "Tri_Tras",
+   "3DProfileFeature"
+  ],
+  [
+   "Tri_Meio",
+   "3DProfileFeature"
+  ],
+  [
+   "Esbo\u00e7o9",
+   "ProfileFeature"
+  ],
+  [
+   "Esbo\u00e7o10",
+   "ProfileFeature"
+  ],
+  [
+   "Ressalto-extrus\u00e3o2",
+   "ICE"
+  ],
+  [
+   "cinto",
+   "3DProfileFeature"
+  ],
+  [
+   "assoalho frontal",
+   "3DProfileFeature"
+  ],
+  [
+   "3DSketch3",
+   "3DProfileFeature"
+  ],
+  [
+   "Plano6",
+   "RefPlane"
+  ],
+  [
+   "head restraint",
+   "ProfileFeature"
+  ],
+  [
+   "Plano7",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o12",
+   "ProfileFeature"
+  ],
+  [
+   "shoulder harness mountig bar",
+   "3DProfileFeature"
+  ],
+  [
+   "3DSketch5",
+   "3DProfileFeature"
+  ],
+  [
+   "3DSketch6",
+   "3DProfileFeature"
+  ],
+  [
+   "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(1)",
+   "WeldMemberFeat"
+  ],
+  [
+   "3DSketch7",
+   "3DProfileFeature"
+  ],
+  [
+   "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(5)",
+   "WeldMemberFeat"
+  ],
+  [
+   "3DSketch8",
+   "3DProfileFeature"
+  ],
+  [
+   "Plano26",
+   "RefPlane"
+  ],
+  [
+   "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(15)",
+   "WeldMemberFeat"
+  ],
+  [
+   "Size_a_1pol_2,65mm SIZE_A_1POL-2,65MM(16)",
+   "WeldMemberFeat"
+  ],
+  [
+   "Size_a_1pol_2,65mm SIZE_B_1POL-1,9MM(5)",
+   "WeldMemberFeat"
+  ],
+  [
+   "2027 25X25_1,2MM_SIZE_B(1)",
+   "WeldMemberFeat"
+  ],
+  [
+   "2027 SIZE_C_25,4X1,2MM(1)",
+   "WeldMemberFeat"
+  ],
+  [
+   "2027 SIZE_C_25,4X1,2MM(2)",
+   "WeldMemberFeat"
+  ],
+  [
+   "2027 SIZE_B_1POL_1,9MM(1)",
+   "WeldMemberFeat"
+  ],
+  [
+   "2027 SIZE_C_25,4X1,2MM(3)",
+   "WeldMemberFeat"
+  ],
+  [
+   "2027 SIZE_C_25,4X1,2MM(19)",
+   "WeldMemberFeat"
+  ],
+  [
+   "Size_o_20mm_2mm SIZE_O_20MM_2MM(1)",
+   "WeldMemberFeat"
+  ],
+  [
+   "Aparar/Estender1",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender2",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender3",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender4",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender5",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender6",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender7",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender8",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender9",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender10",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender11",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender12",
+   "WeldCornerFeat"
+  ],
+  [
+   "2027 SIZE_Z_15,9X1,5MM(1)",
+   "WeldMemberFeat"
+  ],
+  [
+   "2027 SIZE_X_19,1X1,2MM(1)",
+   "WeldMemberFeat"
+  ],
+  [
+   "2027 SIZE_B_1POL_1,9MM(3)",
+   "WeldMemberFeat"
+  ],
+  [
+   "Aparar/Estender13",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender14",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender15",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender16",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender17",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender18",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender19",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender20",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender21",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender22",
+   "WeldCornerFeat"
+  ],
+  [
+   "2027 SIZE_B_1POL_1,9MM(13)",
+   "WeldMemberFeat"
+  ],
+  [
+   "Aparar/Estender23",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender24",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender25",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender26",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender27",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender28",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender29",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender30",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender31",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender32",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender33",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender34",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender35",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender36",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender37",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender38",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender39",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender40",
+   "WeldCornerFeat"
+  ],
+  [
+   "2027 SIZE_B_1POL_1,9MM(14)",
+   "WeldMemberFeat"
+  ],
+  [
+   "2027 20X20_1,2MM_SIZE_W(1)",
+   "WeldMemberFeat"
+  ],
+  [
+   "2027 SIZE_C_25,4X1,2MM(12)",
+   "WeldMemberFeat"
+  ],
+  [
+   "2027 25X25_1,2MM_SIZE_B(3)",
+   "WeldMemberFeat"
+  ],
+  [
+   "2027 SIZE_X_19,1X1,2MM(7)",
+   "WeldMemberFeat"
+  ],
+  [
+   "Aparar/Estender41",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender42",
+   "WeldCornerFeat"
+  ],
+  [
+   "2027 SIZE_C_25,4X1,2MM(14)",
+   "WeldMemberFeat"
+  ],
+  [
+   "Aparar/Estender46",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender47",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender48",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender49",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender50",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender51",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender52",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender53",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender54",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender57",
+   "WeldCornerFeat"
+  ],
+  [
+   "Aparar/Estender58",
+   "WeldCornerFeat"
+  ],
+  [
+   "Ressalto-extrus\u00e3o3",
+   "ICE"
+  ],
+  [
+   "Plano46",
+   "RefPlane"
+  ],
+  [
+   "Plano47",
+   "RefPlane"
+  ],
+  [
+   "Plano48",
+   "RefPlane"
+  ],
+  [
+   "Plano49",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o148",
+   "ProfileFeature"
+  ],
+  [
+   "Plano50",
+   "RefPlane"
+  ],
+  [
+   "Plano51",
+   "RefPlane"
+  ],
+  [
+   "Plano53",
+   "RefPlane"
+  ],
+  [
+   "Plano54",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o164",
+   "ProfileFeature"
+  ],
+  [
+   "Notas",
+   "NotesAreaFtrFolder"
+  ],
+  [
+   "Notas1___EndTag___",
+   "NotesAreaFtrFolder"
+  ],
+  [
+   "Ambiente",
+   "AmbientLight"
+  ],
+  [
+   "Direcional1",
+   "DirectionLight"
+  ],
+  [
+   "Direcional2",
+   "DirectionLight"
+  ],
+  [
+   "Direcional3",
+   "DirectionLight"
+  ],
+  [
+   "Plano8",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o1",
+   "ProfileFeature"
+  ],
+  [
+   "Plano9",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o14",
+   "ProfileFeature"
+  ],
+  [
+   "Plano27",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o125",
+   "ProfileFeature"
+  ],
+  [
+   "Plano28",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o126",
+   "ProfileFeature"
+  ],
+  [
+   "Plano29",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o127",
+   "ProfileFeature"
+  ],
+  [
+   "Plano30",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o129",
+   "ProfileFeature"
+  ],
+  [
+   "Plano31",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o130",
+   "ProfileFeature"
+  ],
+  [
+   "Plano32",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o131",
+   "ProfileFeature"
+  ],
+  [
+   "Plano33",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o132",
+   "ProfileFeature"
+  ],
+  [
+   "Plano34",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o133",
+   "ProfileFeature"
+  ],
+  [
+   "Plano45",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o147",
+   "ProfileFeature"
+  ],
+  [
+   "Plano55",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o166",
+   "ProfileFeature"
+  ],
+  [
+   "Plano35",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o134",
+   "ProfileFeature"
+  ],
+  [
+   "Plano36",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o135",
+   "ProfileFeature"
+  ],
+  [
+   "Plano37",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o138",
+   "ProfileFeature"
+  ],
+  [
+   "Plano38",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o140",
+   "ProfileFeature"
+  ],
+  [
+   "Plano39",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o141",
+   "ProfileFeature"
+  ],
+  [
+   "Plano40",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o142",
+   "ProfileFeature"
+  ],
+  [
+   "Plano41",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o143",
+   "ProfileFeature"
+  ],
+  [
+   "Plano42",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o144",
+   "ProfileFeature"
+  ],
+  [
+   "Plano43",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o145",
+   "ProfileFeature"
+  ],
+  [
+   "Plano44",
+   "RefPlane"
+  ],
+  [
+   "Esbo\u00e7o146",
+   "ProfileFeature"
+  ]
+ ],
+ "sketches": [
+  {
+   "name": "Esbo\u00e7o8",
+   "type": "2d",
+   "lines": [
+    {
+     "a": [
+      -644.8309,
+      0.0,
+      75.0
+     ],
+     "b": [
+      603.2318,
+      0.0,
+      75.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      0.0,
+      528.1567,
+      75.0
+     ],
+     "b": [
+      0.0,
+      -481.6028,
+      75.0
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     -644.8309,
+     0.0,
+     75.0
+    ],
+    [
+     603.2318,
+     0.0,
+     75.0
+    ],
+    [
+     0.0,
+     528.1567,
+     75.0
+    ],
+    [
+     0.0,
+     -481.6028,
+     75.0
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "linha ref",
+   "type": "2d",
+   "lines": [
+    {
+     "a": [
+      -79.716,
+      740.0,
+      0.0
+     ],
+     "b": [
+      79.716,
+      740.0,
+      0.0
+     ],
+     "construction": true
+    }
+   ],
+   "arcs": [],
+   "points": [],
+   "other": {}
+  },
+  {
+   "name": "front hoop",
+   "type": "2d",
+   "lines": [
+    {
+     "a": [
+      200.0,
+      0.0,
+      -42.0
+     ],
+     "b": [
+      -200.0,
+      0.0,
+      -42.0
+     ],
+     "construction": true
+    }
+   ],
+   "arcs": [],
+   "points": [],
+   "other": {}
+  },
+  {
+   "name": "front bulkhead",
+   "type": "2d",
+   "lines": [
+    {
+     "a": [
+      -175.0,
+      -680.0,
+      -75.0
+     ],
+     "b": [
+      175.0,
+      -680.0,
+      -75.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -175.0,
+      -680.0,
+      -75.0
+     ],
+     "b": [
+      -175.0,
+      -680.0,
+      -425.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -175.0,
+      -680.0,
+      -425.0
+     ],
+     "b": [
+      175.0,
+      -680.0,
+      -425.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      175.0,
+      -680.0,
+      -75.0
+     ],
+     "b": [
+      175.0,
+      -680.0,
+      -425.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -175.0,
+      -680.0,
+      -75.0
+     ],
+     "b": [
+      175.0,
+      -680.0,
+      -425.0
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -175.0,
+      -680.0,
+      -425.0
+     ],
+     "b": [
+      175.0,
+      -680.0,
+      -75.0
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -175.0,
+      -680.0,
+      -425.0
+     ],
+     "b": [
+      175.0,
+      -680.0,
+      -75.0
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     0.0,
+     -680.0,
+     -250.0
+    ],
+    [
+     175.0,
+     -680.0,
+     -425.0
+    ],
+    [
+     -175.0,
+     -680.0,
+     -75.0
+    ],
+    [
+     -175.0,
+     -680.0,
+     -425.0
+    ],
+    [
+     175.0,
+     -680.0,
+     -75.0
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o6",
+   "type": "2d",
+   "lines": [
+    {
+     "a": [
+      -200.0,
+      70.0,
+      0.0
+     ],
+     "b": [
+      200.0,
+      70.0,
+      0.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      200.0,
+      70.0,
+      0.0
+     ],
+     "b": [
+      275.0,
+      570.0,
+      0.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      275.0,
+      570.0,
+      0.0
+     ],
+     "b": [
+      175.0,
+      670.0,
+      0.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      175.0,
+      670.0,
+      0.0
+     ],
+     "b": [
+      -175.0,
+      670.0,
+      0.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -175.0,
+      670.0,
+      0.0
+     ],
+     "b": [
+      -275.0,
+      570.0,
+      0.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -275.0,
+      570.0,
+      0.0
+     ],
+     "b": [
+      -200.0,
+      70.0,
+      0.0
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     -200.0,
+     70.0,
+     0.0
+    ],
+    [
+     200.0,
+     70.0,
+     0.0
+    ],
+    [
+     275.0,
+     570.0,
+     0.0
+    ],
+    [
+     175.0,
+     670.0,
+     0.0
+    ],
+    [
+     -175.0,
+     670.0,
+     0.0
+    ],
+    [
+     -275.0,
+     570.0,
+     0.0
+    ],
+    [
+     0.0,
+     670.0,
+     0.0
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "PSD",
+   "type": "3d",
+   "lines": [
+    {
+     "a": [
+      -280.0,
+      -0.0,
+      -42.383
+     ],
+     "b": [
+      -280.0,
+      -223.63,
+      -42.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -280.0,
+      -223.63,
+      -42.383
+     ],
+     "b": [
+      -280.0,
+      -223.63,
+      -257.883
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -280.0,
+      -223.63,
+      -257.883
+     ],
+     "b": [
+      -280.0,
+      -0.0,
+      -257.883
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      -223.63,
+      -257.883
+     ],
+     "b": [
+      -230.0,
+      -223.63,
+      -42.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      -223.63,
+      -42.383
+     ],
+     "b": [
+      -280.0,
+      -223.63,
+      -42.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      -0.0,
+      -257.883
+     ],
+     "b": [
+      -230.0,
+      -0.0,
+      -42.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      -223.63,
+      -42.383
+     ],
+     "b": [
+      -230.0,
+      -0.0,
+      -42.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -280.0,
+      -0.0,
+      -42.383
+     ],
+     "b": [
+      -280.0,
+      -0.0,
+      -257.883
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      -0.0,
+      -42.383
+     ],
+     "b": [
+      -280.0,
+      -0.0,
+      -42.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -280.0,
+      -0.0,
+      -257.883
+     ],
+     "b": [
+      -230.0,
+      -0.0,
+      -257.883
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      -0.0,
+      -257.883
+     ],
+     "b": [
+      -230.0,
+      -223.63,
+      -257.883
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -280.0,
+      -223.63,
+      -257.883
+     ],
+     "b": [
+      -230.0,
+      -223.63,
+      -257.883
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      -223.63,
+      -42.383
+     ],
+     "b": [
+      -280.0,
+      -202.09,
+      -257.883
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -280.0,
+      -202.09,
+      -257.883
+     ],
+     "b": [
+      -280.0,
+      -13.47,
+      -257.883
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -280.0,
+      -13.47,
+      -257.883
+     ],
+     "b": [
+      -280.0,
+      -13.47,
+      -249.433
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -280.0,
+      -13.47,
+      -249.433
+     ],
+     "b": [
+      -230.0,
+      -0.0,
+      -42.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -280.0,
+      -202.09,
+      -257.883
+     ],
+     "b": [
+      -280.0,
+      -13.47,
+      -249.433
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      280.0,
+      -13.47,
+      -257.883
+     ],
+     "b": [
+      280.0,
+      -13.47,
+      -249.433
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      280.0,
+      -202.09,
+      -257.883
+     ],
+     "b": [
+      280.0,
+      -13.47,
+      -257.883
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      280.0,
+      -223.63,
+      -257.883
+     ],
+     "b": [
+      230.0,
+      -223.63,
+      -257.883
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      230.0,
+      -0.0,
+      -257.883
+     ],
+     "b": [
+      230.0,
+      -223.63,
+      -257.883
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      280.0,
+      -0.0,
+      -257.883
+     ],
+     "b": [
+      230.0,
+      -0.0,
+      -257.883
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      230.0,
+      -0.0,
+      -42.383
+     ],
+     "b": [
+      280.0,
+      -0.0,
+      -42.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      280.0,
+      -0.0,
+      -42.383
+     ],
+     "b": [
+      280.0,
+      -0.0,
+      -257.883
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      230.0,
+      -0.0,
+      -257.883
+     ],
+     "b": [
+      230.0,
+      -0.0,
+      -42.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      230.0,
+      -223.63,
+      -42.383
+     ],
+     "b": [
+      280.0,
+      -223.63,
+      -42.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      230.0,
+      -223.63,
+      -257.883
+     ],
+     "b": [
+      230.0,
+      -223.63,
+      -42.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      280.0,
+      -223.63,
+      -257.883
+     ],
+     "b": [
+      280.0,
+      -0.0,
+      -257.883
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      280.0,
+      -223.63,
+      -42.383
+     ],
+     "b": [
+      280.0,
+      -223.63,
+      -257.883
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      280.0,
+      -0.0,
+      -42.383
+     ],
+     "b": [
+      280.0,
+      -223.63,
+      -42.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      280.0,
+      -202.09,
+      -257.883
+     ],
+     "b": [
+      280.0,
+      -13.47,
+      -249.433
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      280.0,
+      -13.47,
+      -249.433
+     ],
+     "b": [
+      230.0,
+      -0.0,
+      -42.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      230.0,
+      -223.63,
+      -42.383
+     ],
+     "b": [
+      280.0,
+      -202.09,
+      -257.883
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      230.0,
+      -223.63,
+      -42.383
+     ],
+     "b": [
+      230.0,
+      -0.0,
+      -42.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      -0.0,
+      -42.383
+     ],
+     "b": [
+      230.0,
+      -0.0,
+      -42.383
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     -280.0,
+     -0.0,
+     -42.383
+    ],
+    [
+     -280.0,
+     -223.63,
+     -42.383
+    ],
+    [
+     -280.0,
+     -202.09,
+     -257.883
+    ],
+    [
+     -280.0,
+     -223.63,
+     -257.883
+    ],
+    [
+     -280.0,
+     -0.0,
+     -257.883
+    ],
+    [
+     0.0,
+     0.0,
+     -42.383
+    ],
+    [
+     -230.0,
+     -0.0,
+     -42.383
+    ],
+    [
+     -280.0,
+     -13.47,
+     -257.883
+    ],
+    [
+     -230.0,
+     -223.63,
+     -42.383
+    ],
+    [
+     -280.0,
+     -0.0,
+     -257.883
+    ],
+    [
+     -230.0,
+     -0.0,
+     -257.883
+    ],
+    [
+     -280.0,
+     -13.47,
+     -249.433
+    ],
+    [
+     -230.0,
+     -223.63,
+     -257.883
+    ],
+    [
+     280.0,
+     -13.47,
+     -257.883
+    ],
+    [
+     280.0,
+     -13.47,
+     -249.433
+    ],
+    [
+     280.0,
+     -202.09,
+     -257.883
+    ],
+    [
+     280.0,
+     -223.63,
+     -257.883
+    ],
+    [
+     230.0,
+     -223.63,
+     -257.883
+    ],
+    [
+     230.0,
+     -0.0,
+     -257.883
+    ],
+    [
+     280.0,
+     -0.0,
+     -257.883
+    ],
+    [
+     230.0,
+     -0.0,
+     -42.383
+    ],
+    [
+     280.0,
+     -0.0,
+     -42.383
+    ],
+    [
+     230.0,
+     -223.63,
+     -42.383
+    ],
+    [
+     280.0,
+     -223.63,
+     -42.383
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "MH esb",
+   "type": "2d",
+   "lines": [
+    {
+     "a": [
+      -230.0,
+      738.5028,
+      17.1126
+     ],
+     "b": [
+      -344.4733,
+      763.8353,
+      -272.4383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      738.5028,
+      17.1126
+     ],
+     "b": [
+      230.0,
+      738.5028,
+      17.1126
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -0.0,
+      738.5028,
+      17.1126
+     ],
+     "b": [
+      0.0,
+      836.5531,
+      -1103.6064
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      230.0,
+      738.5028,
+      17.1126
+     ],
+     "b": [
+      344.4733,
+      763.8353,
+      -272.4383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      346.1425,
+      768.5396,
+      -326.2092
+     ],
+     "b": [
+      116.0,
+      830.4407,
+      -1033.742
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -116.0,
+      830.4407,
+      -1033.742
+     ],
+     "b": [
+      -346.1425,
+      768.5396,
+      -326.2092
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [
+    {
+     "center": [
+      0.0,
+      825.1357,
+      -973.1049
+     ],
+     "start": [
+      116.0,
+      830.4407,
+      -1033.742
+     ],
+     "end": [
+      -116.0,
+      830.4407,
+      -1033.742
+     ],
+     "radius_mm": 131.0
+    },
+    {
+     "center": [
+      -270.0382,
+      766.3903,
+      -301.6425
+     ],
+     "start": [
+      -344.4733,
+      763.8353,
+      -272.4383
+     ],
+     "end": [
+      -346.1425,
+      768.5396,
+      -326.2092
+     ],
+     "radius_mm": 80.0
+    },
+    {
+     "center": [
+      270.0382,
+      766.3903,
+      -301.6425
+     ],
+     "start": [
+      344.4733,
+      763.8353,
+      -272.4383
+     ],
+     "end": [
+      346.1425,
+      768.5396,
+      -326.2092
+     ],
+     "radius_mm": 80.0
+    }
+   ],
+   "points": [
+    [
+     -230.0,
+     738.5028,
+     17.1126
+    ],
+    [
+     0.0,
+     825.1357,
+     -973.1049
+    ],
+    [
+     -270.0382,
+     766.3903,
+     -301.6425
+    ],
+    [
+     230.0,
+     738.5028,
+     17.1126
+    ],
+    [
+     -0.0,
+     738.5028,
+     17.1126
+    ],
+    [
+     350.0,
+     766.1748,
+     -299.1792
+    ],
+    [
+     270.0382,
+     766.3903,
+     -301.6425
+    ],
+    [
+     116.0,
+     830.4407,
+     -1033.742
+    ],
+    [
+     -116.0,
+     830.4407,
+     -1033.742
+    ],
+    [
+     -350.0,
+     766.1748,
+     -299.1792
+    ],
+    [
+     0.0,
+     836.5531,
+     -1103.6064
+    ],
+    [
+     -0.0,
+     738.5028,
+     17.1126
+    ],
+    [
+     -344.4733,
+     763.8353,
+     -272.4383
+    ],
+    [
+     -346.1425,
+     768.5396,
+     -326.2092
+    ],
+    [
+     -354.9846,
+     766.1614,
+     -299.0257
+    ],
+    [
+     344.4733,
+     763.8353,
+     -272.4383
+    ],
+    [
+     346.1425,
+     768.5396,
+     -326.2092
+    ],
+    [
+     354.9846,
+     766.1614,
+     -299.0257
+    ],
+    [
+     0.0,
+     836.5531,
+     -1103.6064
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "PST",
+   "type": "3d",
+   "lines": [
+    {
+     "a": [
+      -239.0,
+      1159.0,
+      -53.383
+     ],
+     "b": [
+      -201.0,
+      1159.0,
+      -53.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -201.0,
+      1159.0,
+      -53.383
+     ],
+     "b": [
+      -201.0,
+      1325.0,
+      -53.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -239.0,
+      1159.0,
+      -53.383
+     ],
+     "b": [
+      -239.0,
+      1159.0,
+      -262.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -239.0,
+      1159.0,
+      -262.383
+     ],
+     "b": [
+      -280.0,
+      1159.0,
+      -262.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -280.0,
+      1159.0,
+      -262.383
+     ],
+     "b": [
+      -280.0,
+      1223.0,
+      -262.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -280.0,
+      1223.0,
+      -262.383
+     ],
+     "b": [
+      -280.0,
+      1345.0,
+      -262.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -280.0,
+      1345.0,
+      -262.383
+     ],
+     "b": [
+      -236.0,
+      1345.0,
+      -262.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -236.0,
+      1345.0,
+      -262.383
+     ],
+     "b": [
+      -236.0,
+      1345.0,
+      -254.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      236.0,
+      1345.0,
+      -254.383
+     ],
+     "b": [
+      201.0,
+      1325.0,
+      -53.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      280.0,
+      1223.0,
+      -262.383
+     ],
+     "b": [
+      236.0,
+      1345.0,
+      -254.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      280.0,
+      1223.0,
+      -262.383
+     ],
+     "b": [
+      239.0,
+      1159.0,
+      -53.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      239.0,
+      1159.0,
+      -53.383
+     ],
+     "b": [
+      201.0,
+      1325.0,
+      -53.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      -0.0,
+      -42.383
+     ],
+     "b": [
+      -230.0,
+      -0.0,
+      -53.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      -0.0,
+      -53.383
+     ],
+     "b": [
+      -239.0,
+      -0.0,
+      -53.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -280.0,
+      1223.0,
+      -262.383
+     ],
+     "b": [
+      -236.0,
+      1345.0,
+      -254.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -280.0,
+      -0.0,
+      -42.383
+     ],
+     "b": [
+      -280.0,
+      -223.63,
+      -42.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -280.0,
+      -0.0,
+      -42.383
+     ],
+     "b": [
+      -280.0,
+      -111.815,
+      -42.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -201.0,
+      1325.0,
+      -53.383
+     ],
+     "b": [
+      201.0,
+      1325.0,
+      -53.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -201.0,
+      1325.0,
+      -53.383
+     ],
+     "b": [
+      -234.6455,
+      1348.7556,
+      -254.1367
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -236.0,
+      1345.0,
+      -254.383
+     ],
+     "b": [
+      -234.6455,
+      1348.7556,
+      -254.1367
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      201.0,
+      1325.0,
+      -53.383
+     ],
+     "b": [
+      234.6455,
+      1348.7556,
+      -254.1367
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -280.0,
+      1223.0,
+      -262.383
+     ],
+     "b": [
+      -239.0,
+      1159.0,
+      -53.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -239.0,
+      -0.0,
+      -53.383
+     ],
+     "b": [
+      -239.0,
+      1159.0,
+      -53.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -236.0,
+      1345.0,
+      -254.383
+     ],
+     "b": [
+      -201.0,
+      1325.0,
+      -53.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -239.0,
+      1159.0,
+      -53.383
+     ],
+     "b": [
+      -201.0,
+      1325.0,
+      -53.383
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     -280.0,
+     1159.0,
+     -262.383
+    ],
+    [
+     -280.0,
+     -0.0,
+     -42.383
+    ],
+    [
+     -201.0,
+     1159.0,
+     -53.383
+    ],
+    [
+     -280.0,
+     1223.0,
+     -262.383
+    ],
+    [
+     -236.0,
+     1345.0,
+     -262.383
+    ],
+    [
+     -201.0,
+     1325.0,
+     -53.383
+    ],
+    [
+     -239.0,
+     1159.0,
+     -262.383
+    ],
+    [
+     -236.0,
+     1345.0,
+     -254.383
+    ],
+    [
+     -280.0,
+     1345.0,
+     -262.383
+    ],
+    [
+     -234.6455,
+     1348.7556,
+     -254.1367
+    ],
+    [
+     -280.0,
+     -223.63,
+     -42.383
+    ],
+    [
+     -239.0,
+     -0.0,
+     -53.383
+    ],
+    [
+     -280.0,
+     -111.815,
+     -42.383
+    ],
+    [
+     234.6455,
+     1348.7556,
+     -254.1367
+    ],
+    [
+     236.0,
+     1345.0,
+     -254.383
+    ],
+    [
+     201.0,
+     1325.0,
+     -53.383
+    ],
+    [
+     -280.0,
+     -13.47,
+     -249.433
+    ],
+    [
+     280.0,
+     1223.0,
+     -262.383
+    ],
+    [
+     -239.0,
+     1159.0,
+     -53.383
+    ],
+    [
+     239.0,
+     1159.0,
+     -53.383
+    ],
+    [
+     -230.0,
+     -0.0,
+     -42.383
+    ],
+    [
+     -230.0,
+     -0.0,
+     -53.383
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "FRONTO HO",
+   "type": "2d",
+   "lines": [
+    {
+     "a": [
+      -269.8262,
+      -15.0416,
+      -273.5902
+     ],
+     "b": [
+      -158.7517,
+      -32.1998,
+      -537.3317
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      269.8262,
+      -15.0416,
+      -273.5902
+     ],
+     "b": [
+      158.7517,
+      -32.1998,
+      -537.3317
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      273.8482,
+      -11.8127,
+      -223.9584
+     ],
+     "b": [
+      230.0,
+      -0.0,
+      -42.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      -0.0,
+      -42.383
+     ],
+     "b": [
+      230.0,
+      -0.0,
+      -42.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -273.8482,
+      -11.8127,
+      -223.9584
+     ],
+     "b": [
+      -230.0,
+      -0.0,
+      -42.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -85.0,
+      -35.3811,
+      -586.2333
+     ],
+     "b": [
+      85.0,
+      -35.3811,
+      -586.2333
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [
+    {
+     "center": [
+      85.0,
+      -30.1876,
+      -506.4021
+     ],
+     "start": [
+      158.7517,
+      -32.1998,
+      -537.3317
+     ],
+     "end": [
+      85.0,
+      -35.3811,
+      -586.2333
+     ],
+     "radius_mm": 80.0
+    },
+    {
+     "center": [
+      -85.0,
+      -30.1876,
+      -506.4021
+     ],
+     "start": [
+      -158.7517,
+      -32.1998,
+      -537.3317
+     ],
+     "end": [
+      -85.0,
+      -35.3811,
+      -586.2333
+     ],
+     "radius_mm": 80.0
+    },
+    {
+     "center": [
+      -196.0745,
+      -13.0294,
+      -242.6606
+     ],
+     "start": [
+      -273.8482,
+      -11.8127,
+      -223.9584
+     ],
+     "end": [
+      -269.8262,
+      -15.0416,
+      -273.5902
+     ],
+     "radius_mm": 80.0
+    },
+    {
+     "center": [
+      196.0745,
+      -13.0294,
+      -242.6606
+     ],
+     "start": [
+      273.8482,
+      -11.8127,
+      -223.9584
+     ],
+     "end": [
+      269.8262,
+      -15.0416,
+      -273.5902
+     ],
+     "radius_mm": 80.0
+    }
+   ],
+   "points": [
+    [
+     280.0,
+     -13.47,
+     -249.433
+    ],
+    [
+     230.0,
+     -0.0,
+     -42.383
+    ],
+    [
+     -230.0,
+     -0.0,
+     -42.383
+    ],
+    [
+     -280.0,
+     -13.47,
+     -249.433
+    ],
+    [
+     -85.0,
+     -30.1876,
+     -506.4021
+    ],
+    [
+     -273.8482,
+     -11.8127,
+     -223.9584
+    ],
+    [
+     85.0,
+     -30.1876,
+     -506.4021
+    ],
+    [
+     -0.0,
+     -35.3811,
+     -586.2333
+    ],
+    [
+     158.7517,
+     -32.1998,
+     -537.3317
+    ],
+    [
+     85.0,
+     -35.3811,
+     -586.2333
+    ],
+    [
+     -158.7517,
+     -32.1998,
+     -537.3317
+    ],
+    [
+     -85.0,
+     -35.3811,
+     -586.2333
+    ],
+    [
+     -269.8262,
+     -15.0416,
+     -273.5902
+    ],
+    [
+     -196.0745,
+     -13.0294,
+     -242.6606
+    ],
+    [
+     196.0745,
+     -13.0294,
+     -242.6606
+    ],
+    [
+     273.8482,
+     -11.8127,
+     -223.9584
+    ],
+    [
+     269.8262,
+     -15.0416,
+     -273.5902
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Tri_Frente",
+   "type": "3d",
+   "lines": [
+    {
+     "a": [
+      -230.0,
+      -223.63,
+      -42.383
+     ],
+     "b": [
+      -175.0,
+      -680.0,
+      -75.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      230.0,
+      -223.63,
+      -42.383
+     ],
+     "b": [
+      175.0,
+      -680.0,
+      -75.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      175.0,
+      -680.0,
+      -75.0
+     ],
+     "b": [
+      280.0,
+      -202.09,
+      -257.883
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -175.0,
+      -680.0,
+      -425.0
+     ],
+     "b": [
+      -161.3302,
+      -31.7425,
+      -530.3037
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -280.0,
+      -202.09,
+      -257.883
+     ],
+     "b": [
+      -161.3302,
+      -31.7425,
+      -530.3037
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -280.0,
+      -202.09,
+      -257.883
+     ],
+     "b": [
+      -175.0,
+      -680.0,
+      -425.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -175.0,
+      -680.0,
+      -75.0
+     ],
+     "b": [
+      -280.0,
+      -202.09,
+      -257.883
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      280.0,
+      -202.09,
+      -257.883
+     ],
+     "b": [
+      175.0,
+      -680.0,
+      -425.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      280.0,
+      -202.09,
+      -257.883
+     ],
+     "b": [
+      161.3302,
+      -31.7425,
+      -530.3037
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      175.0,
+      -680.0,
+      -425.0
+     ],
+     "b": [
+      161.3302,
+      -31.7425,
+      -530.3037
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      230.0,
+      -223.63,
+      -42.383
+     ],
+     "b": [
+      175.0,
+      -680.0,
+      -75.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      230.0,
+      -0.0,
+      -42.383
+     ],
+     "b": [
+      280.0,
+      -202.09,
+      -257.883
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -280.0,
+      -202.09,
+      -257.883
+     ],
+     "b": [
+      -230.0,
+      -0.0,
+      -42.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      161.3302,
+      -31.7425,
+      -530.3037
+     ],
+     "b": [
+      -175.0,
+      -680.0,
+      -425.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -161.3302,
+      -31.7425,
+      -530.3037
+     ],
+     "b": [
+      175.0,
+      -680.0,
+      -425.0
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     -230.0,
+     -223.63,
+     -42.383
+    ],
+    [
+     -175.0,
+     -680.0,
+     -75.0
+    ],
+    [
+     230.0,
+     -223.63,
+     -42.383
+    ],
+    [
+     175.0,
+     -680.0,
+     -75.0
+    ],
+    [
+     280.0,
+     -202.09,
+     -257.883
+    ],
+    [
+     175.0,
+     -680.0,
+     -425.0
+    ],
+    [
+     -280.0,
+     -202.09,
+     -257.883
+    ],
+    [
+     -175.0,
+     -680.0,
+     -425.0
+    ],
+    [
+     -161.3302,
+     -31.7425,
+     -530.3037
+    ],
+    [
+     -85.0,
+     -110.0188,
+     -501.2085
+    ],
+    [
+     161.3302,
+     -31.7425,
+     -530.3037
+    ],
+    [
+     230.0,
+     -0.0,
+     -42.383
+    ],
+    [
+     -230.0,
+     -0.0,
+     -42.383
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Tri_Tras",
+   "type": "3d",
+   "lines": [
+    {
+     "a": [
+      -230.0,
+      738.5028,
+      17.1126
+     ],
+     "b": [
+      -239.0,
+      1159.0,
+      -53.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -280.0,
+      1223.0,
+      -262.383
+     ],
+     "b": [
+      -350.0,
+      766.1748,
+      -299.1792
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -350.0,
+      766.1748,
+      -299.1792
+     ],
+     "b": [
+      -239.0,
+      1159.0,
+      -53.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -239.0,
+      1159.0,
+      -53.383
+     ],
+     "b": [
+      -236.0,
+      1345.0,
+      -254.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      239.0,
+      1159.0,
+      -53.383
+     ],
+     "b": [
+      236.0,
+      1345.0,
+      -254.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      350.0,
+      766.1748,
+      -299.1792
+     ],
+     "b": [
+      239.0,
+      1159.0,
+      -53.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      280.0,
+      1223.0,
+      -262.383
+     ],
+     "b": [
+      350.0,
+      766.1748,
+      -299.1792
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      230.0,
+      738.5028,
+      17.1126
+     ],
+     "b": [
+      239.0,
+      1159.0,
+      -53.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      116.0,
+      830.4407,
+      -1033.742
+     ],
+     "b": [
+      236.0,
+      1345.0,
+      -254.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -236.0,
+      1345.0,
+      -254.383
+     ],
+     "b": [
+      -116.0,
+      830.4407,
+      -1033.742
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     -230.0,
+     738.5028,
+     17.1126
+    ],
+    [
+     -239.0,
+     1159.0,
+     -53.383
+    ],
+    [
+     -280.0,
+     1223.0,
+     -262.383
+    ],
+    [
+     -350.0,
+     766.1748,
+     -299.1792
+    ],
+    [
+     -236.0,
+     1345.0,
+     -254.383
+    ],
+    [
+     239.0,
+     1159.0,
+     -53.383
+    ],
+    [
+     236.0,
+     1345.0,
+     -254.383
+    ],
+    [
+     350.0,
+     766.1748,
+     -299.1792
+    ],
+    [
+     280.0,
+     1223.0,
+     -262.383
+    ],
+    [
+     230.0,
+     738.5028,
+     17.1126
+    ],
+    [
+     116.0,
+     830.4407,
+     -1033.742
+    ],
+    [
+     -116.0,
+     830.4407,
+     -1033.742
+    ],
+    [
+     -270.0382,
+     686.6947,
+     -308.615
+    ],
+    [
+     -350.0,
+     766.1748,
+     -299.1792
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Tri_Meio",
+   "type": "3d",
+   "lines": [
+    {
+     "a": [
+      -230.0,
+      -0.0,
+      -42.383
+     ],
+     "b": [
+      -230.0,
+      738.5028,
+      17.1126
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -275.8142,
+      -13.448,
+      -249.0952
+     ],
+     "b": [
+      -350.0,
+      766.1748,
+      -299.1792
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -185.9605,
+      -27.9967,
+      -472.7257
+     ],
+     "b": [
+      -350.0,
+      766.1748,
+      -299.1792
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -275.8142,
+      -13.448,
+      -249.0952
+     ],
+     "b": [
+      -230.0,
+      738.5028,
+      17.1126
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      275.8142,
+      -13.448,
+      -249.0952
+     ],
+     "b": [
+      230.0,
+      738.5028,
+      17.1126
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      185.9605,
+      -27.9967,
+      -472.7257
+     ],
+     "b": [
+      350.0,
+      766.1748,
+      -299.1792
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      275.8142,
+      -13.448,
+      -249.0952
+     ],
+     "b": [
+      350.0,
+      766.1748,
+      -299.1792
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      230.0,
+      -0.0,
+      -42.383
+     ],
+     "b": [
+      230.0,
+      738.5028,
+      17.1126
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     -230.0,
+     -0.0,
+     -42.383
+    ],
+    [
+     -230.0,
+     738.5028,
+     17.1126
+    ],
+    [
+     -275.8142,
+     -13.448,
+     -249.0952
+    ],
+    [
+     -350.0,
+     766.1748,
+     -299.1792
+    ],
+    [
+     -185.9605,
+     -27.9967,
+     -472.7257
+    ],
+    [
+     275.8142,
+     -13.448,
+     -249.0952
+    ],
+    [
+     -196.0745,
+     -92.8607,
+     -237.4671
+    ],
+    [
+     230.0,
+     738.5028,
+     17.1126
+    ],
+    [
+     185.9605,
+     -27.9967,
+     -472.7257
+    ],
+    [
+     350.0,
+     766.1748,
+     -299.1792
+    ],
+    [
+     230.0,
+     -0.0,
+     -42.383
+    ],
+    [
+     -275.8142,
+     -13.448,
+     -249.0952
+    ],
+    [
+     -270.0382,
+     686.6947,
+     -308.615
+    ],
+    [
+     -350.0,
+     766.1748,
+     -299.1792
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o9",
+   "type": "2d",
+   "lines": [
+    {
+     "a": [
+      0.0,
+      708.5028,
+      -776.0571
+     ],
+     "b": [
+      0.0,
+      708.5028,
+      -496.0571
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      0.0,
+      406.8287,
+      -109.9319
+     ],
+     "b": [
+      0.0,
+      708.5028,
+      -496.0571
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      0.0,
+      406.8287,
+      -109.9319
+     ],
+     "b": [
+      0.0,
+      -508.1713,
+      -109.9319
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      0.0,
+      406.8287,
+      -109.9319
+     ],
+     "b": [
+      0.0,
+      -494.2704,
+      -268.82
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      0.0,
+      406.8287,
+      -109.9319
+     ],
+     "b": [
+      0.0,
+      -494.2704,
+      48.9562
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      0.0,
+      -41.8618,
+      -597.1553
+     ],
+     "b": [
+      0.0,
+      830.0723,
+      -1114.5285
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      0.0,
+      574.998,
+      -963.1769
+     ],
+     "b": [
+      0.0,
+      615.9745,
+      -894.1186
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      0.0,
+      847.4494,
+      -1110.1303
+     ],
+     "b": [
+      0.0,
+      1355.8963,
+      -260.9068
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      0.0,
+      958.4524,
+      -924.7296
+     ],
+     "b": [
+      0.0,
+      837.6281,
+      -852.3897
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      0.0,
+      576.0028,
+      -596.0571
+     ],
+     "b": [
+      0.0,
+      841.0028,
+      -596.0571
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      0.0,
+      708.5028,
+      -776.0571
+     ],
+     "b": [
+      0.0,
+      873.5028,
+      -776.0571
+     ],
+     "construction": true
+    }
+   ],
+   "arcs": [
+    {
+     "center": [
+      0.0,
+      708.5028,
+      -776.0571
+     ],
+     "start": [
+      0.0,
+      752.3586,
+      -919.5029
+     ],
+     "end": [
+      0.0,
+      752.3586,
+      -919.5029
+     ],
+     "radius_mm": 150.0
+    },
+    {
+     "center": [
+      0.0,
+      708.5028,
+      -496.0571
+     ],
+     "start": [
+      0.0,
+      737.74,
+      -591.6876
+     ],
+     "end": [
+      0.0,
+      737.74,
+      -591.6876
+     ],
+     "radius_mm": 100.0
+    },
+    {
+     "center": [
+      0.0,
+      406.8287,
+      -109.9319
+     ],
+     "start": [
+      0.0,
+      436.0659,
+      -205.5623
+     ],
+     "end": [
+      0.0,
+      436.0659,
+      -205.5623
+     ],
+     "radius_mm": 100.0
+    },
+    {
+     "center": [
+      0.0,
+      406.8287,
+      -109.9319
+     ],
+     "start": [
+      0.0,
+      -494.2704,
+      48.9562
+     ],
+     "end": [
+      0.0,
+      -494.2704,
+      -268.82
+     ],
+     "radius_mm": 915.0
+    },
+    {
+     "center": [
+      0.0,
+      -35.3811,
+      -586.2333
+     ],
+     "start": [
+      0.0,
+      -31.668,
+      -598.3784
+     ],
+     "end": [
+      0.0,
+      -31.668,
+      -598.3784
+     ],
+     "radius_mm": 12.7
+    },
+    {
+     "center": [
+      0.0,
+      836.5531,
+      -1103.6064
+     ],
+     "start": [
+      0.0,
+      840.2662,
+      -1115.7515
+     ],
+     "end": [
+      0.0,
+      840.2662,
+      -1115.7515
+     ],
+     "radius_mm": 12.7
+    },
+    {
+     "center": [
+      0.0,
+      1345.0,
+      -254.383
+     ],
+     "start": [
+      0.0,
+      1348.7131,
+      -266.5281
+     ],
+     "end": [
+      0.0,
+      1348.7131,
+      -266.5281
+     ],
+     "radius_mm": 12.7
+    }
+   ],
+   "points": [
+    [
+     0.0,
+     708.5028,
+     -776.0571
+    ],
+    [
+     0.0,
+     708.5028,
+     -496.0571
+    ],
+    [
+     0.0,
+     406.8287,
+     -109.9319
+    ],
+    [
+     0.0,
+     836.5531,
+     -1103.6064
+    ],
+    [
+     0.0,
+     -35.3811,
+     -586.2333
+    ],
+    [
+     0.0,
+     -508.1713,
+     -109.9319
+    ],
+    [
+     0.0,
+     -494.2704,
+     -268.82
+    ],
+    [
+     0.0,
+     -494.2704,
+     48.9562
+    ],
+    [
+     0.0,
+     -35.3811,
+     -586.2333
+    ],
+    [
+     0.0,
+     836.5531,
+     -1103.6064
+    ],
+    [
+     0.0,
+     1345.0,
+     -254.383
+    ],
+    [
+     0.0,
+     -41.8618,
+     -597.1553
+    ],
+    [
+     0.0,
+     830.0723,
+     -1114.5285
+    ],
+    [
+     0.0,
+     1345.0,
+     -254.383
+    ],
+    [
+     0.0,
+     847.4494,
+     -1110.1303
+    ],
+    [
+     0.0,
+     1355.8963,
+     -260.9068
+    ],
+    [
+     0.0,
+     958.4524,
+     -924.7296
+    ],
+    [
+     0.0,
+     837.6281,
+     -852.3897
+    ],
+    [
+     0.0,
+     576.0028,
+     -596.0571
+    ],
+    [
+     0.0,
+     574.998,
+     -963.1769
+    ],
+    [
+     0.0,
+     615.9745,
+     -894.1186
+    ],
+    [
+     0.0,
+     841.0028,
+     -596.0571
+    ],
+    [
+     0.0,
+     708.5028,
+     -596.0571
+    ],
+    [
+     0.0,
+     873.5028,
+     -776.0571
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o10",
+   "type": "2d",
+   "lines": [
+    {
+     "a": [
+      -175.0,
+      0.0,
+      -425.0
+     ],
+     "b": [
+      -125.0,
+      0.0,
+      -475.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -125.0,
+      0.0,
+      -125.0
+     ],
+     "b": [
+      -50.0,
+      0.0,
+      -125.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -175.0,
+      0.0,
+      -175.0
+     ],
+     "b": [
+      -175.0,
+      0.0,
+      -425.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -125.0,
+      0.0,
+      -475.0
+     ],
+     "b": [
+      -50.0,
+      0.0,
+      -475.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      175.0,
+      0.0,
+      -175.0
+     ],
+     "b": [
+      175.0,
+      0.0,
+      -425.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -175.0,
+      0.0,
+      -125.0
+     ],
+     "b": [
+      175.0,
+      0.0,
+      -475.0
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -175.0,
+      0.0,
+      -475.0
+     ],
+     "b": [
+      175.0,
+      0.0,
+      -125.0
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      125.0,
+      0.0,
+      -475.0
+     ],
+     "b": [
+      175.0,
+      0.0,
+      -425.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      125.0,
+      0.0,
+      -125.0
+     ],
+     "b": [
+      175.0,
+      0.0,
+      -175.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -175.0,
+      0.0,
+      -175.0
+     ],
+     "b": [
+      -125.0,
+      0.0,
+      -125.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      50.0,
+      0.0,
+      -125.0
+     ],
+     "b": [
+      125.0,
+      0.0,
+      -125.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      50.0,
+      0.0,
+      -475.0
+     ],
+     "b": [
+      125.0,
+      0.0,
+      -475.0
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [
+    {
+     "center": [
+      0.0,
+      0.0,
+      -475.0
+     ],
+     "start": [
+      -50.0,
+      0.0,
+      -475.0
+     ],
+     "end": [
+      50.0,
+      0.0,
+      -475.0
+     ],
+     "radius_mm": 50.0
+    },
+    {
+     "center": [
+      0.0,
+      0.0,
+      -125.0
+     ],
+     "start": [
+      50.0,
+      0.0,
+      -125.0
+     ],
+     "end": [
+      -50.0,
+      0.0,
+      -125.0
+     ],
+     "radius_mm": 50.0
+    }
+   ],
+   "points": [
+    [
+     0.0,
+     0.0,
+     -300.0
+    ],
+    [
+     0.0,
+     0.0,
+     -300.0
+    ],
+    [
+     175.0,
+     0.0,
+     -475.0
+    ],
+    [
+     -175.0,
+     0.0,
+     -125.0
+    ],
+    [
+     -175.0,
+     0.0,
+     -475.0
+    ],
+    [
+     175.0,
+     0.0,
+     -125.0
+    ],
+    [
+     -175.0,
+     0.0,
+     -425.0
+    ],
+    [
+     -125.0,
+     0.0,
+     -475.0
+    ],
+    [
+     125.0,
+     0.0,
+     -475.0
+    ],
+    [
+     175.0,
+     0.0,
+     -425.0
+    ],
+    [
+     125.0,
+     0.0,
+     -125.0
+    ],
+    [
+     175.0,
+     0.0,
+     -175.0
+    ],
+    [
+     -125.0,
+     0.0,
+     -125.0
+    ],
+    [
+     -175.0,
+     0.0,
+     -175.0
+    ],
+    [
+     0.0,
+     0.0,
+     -125.0
+    ],
+    [
+     0.0,
+     0.0,
+     -475.0
+    ],
+    [
+     -50.0,
+     0.0,
+     -125.0
+    ],
+    [
+     50.0,
+     0.0,
+     -475.0
+    ],
+    [
+     -50.0,
+     0.0,
+     -475.0
+    ],
+    [
+     50.0,
+     0.0,
+     -125.0
+    ],
+    [
+     0.0,
+     0.0,
+     -250.0
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "cinto",
+   "type": "3d",
+   "lines": [
+    {
+     "a": [
+      -230.0,
+      437.3277,
+      -7.1508
+     ],
+     "b": [
+      0.0,
+      325.0556,
+      -167.4919
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      0.0,
+      325.0556,
+      -167.4919
+     ],
+     "b": [
+      230.0,
+      437.3277,
+      -7.1508
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      0.0,
+      325.0556,
+      -167.4919
+     ],
+     "b": [
+      -0.0,
+      224.2734,
+      -24.315
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      230.0,
+      224.2734,
+      -24.315
+     ],
+     "b": [
+      -230.0,
+      224.2734,
+      -24.315
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      437.3277,
+      -7.1508
+     ],
+     "b": [
+      -230.0,
+      325.0556,
+      -7.1508
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      437.3277,
+      -7.1508
+     ],
+     "b": [
+      -230.0,
+      437.3277,
+      -151.0514
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      437.3277,
+      -7.1508
+     ],
+     "b": [
+      -230.0,
+      325.0556,
+      -119.4229
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      437.3277,
+      -7.1508
+     ],
+     "b": [
+      -230.0,
+      370.2258,
+      -151.0514
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      437.3277,
+      -7.1508
+     ],
+     "b": [
+      -230.0,
+      325.0556,
+      -167.4919
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      325.0556,
+      -167.4919
+     ],
+     "b": [
+      0.0,
+      325.0556,
+      -167.4919
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      325.0556,
+      -7.1508
+     ],
+     "b": [
+      -230.0,
+      325.0556,
+      -167.4919
+     ],
+     "construction": true
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     -230.0,
+     437.3277,
+     -7.1508
+    ],
+    [
+     0.0,
+     325.0556,
+     -167.4919
+    ],
+    [
+     230.0,
+     437.3277,
+     -7.1508
+    ],
+    [
+     -0.0,
+     224.2734,
+     -24.315
+    ],
+    [
+     -230.0,
+     325.0556,
+     -7.1508
+    ],
+    [
+     230.0,
+     224.2734,
+     -24.315
+    ],
+    [
+     100.0,
+     406.8287,
+     -109.9319
+    ],
+    [
+     -230.0,
+     224.2734,
+     -24.315
+    ],
+    [
+     -230.0,
+     437.3277,
+     -151.0514
+    ],
+    [
+     -230.0,
+     325.0556,
+     -119.4229
+    ],
+    [
+     -230.0,
+     370.2258,
+     -151.0514
+    ],
+    [
+     -230.0,
+     325.0556,
+     -167.4919
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "assoalho frontal",
+   "type": "3d",
+   "lines": [
+    {
+     "a": [
+      -230.0,
+      -223.63,
+      -42.383
+     ],
+     "b": [
+      230.0,
+      -223.63,
+      -42.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -100.0,
+      -223.63,
+      -42.383
+     ],
+     "b": [
+      -100.0,
+      -680.0,
+      -75.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      100.0,
+      -223.63,
+      -42.383
+     ],
+     "b": [
+      100.0,
+      -680.0,
+      -75.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      -223.63,
+      -42.383
+     ],
+     "b": [
+      230.0,
+      -0.0,
+      -42.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      230.0,
+      -223.63,
+      -42.383
+     ],
+     "b": [
+      -230.0,
+      -0.0,
+      -42.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -100.0,
+      -680.0,
+      -75.0
+     ],
+     "b": [
+      100.0,
+      -680.0,
+      -75.0
+     ],
+     "construction": true
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     -230.0,
+     -223.63,
+     -42.383
+    ],
+    [
+     230.0,
+     -223.63,
+     -42.383
+    ],
+    [
+     0.0,
+     -680.0,
+     -75.0
+    ],
+    [
+     -100.0,
+     -223.63,
+     -42.383
+    ],
+    [
+     -100.0,
+     -680.0,
+     -75.0
+    ],
+    [
+     100.0,
+     -223.63,
+     -42.383
+    ],
+    [
+     100.0,
+     -680.0,
+     -75.0
+    ],
+    [
+     230.0,
+     -0.0,
+     -42.383
+    ],
+    [
+     -230.0,
+     -0.0,
+     -42.383
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "3DSketch3",
+   "type": "3d",
+   "lines": [
+    {
+     "a": [
+      230.0,
+      -0.0,
+      -42.383
+     ],
+     "b": [
+      35.0,
+      224.2734,
+      -24.315
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -35.0,
+      224.2734,
+      -24.315
+     ],
+     "b": [
+      -230.0,
+      -0.0,
+      -42.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -35.0,
+      224.2734,
+      -24.315
+     ],
+     "b": [
+      35.0,
+      224.2734,
+      -24.315
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -35.0,
+      224.2734,
+      -24.315
+     ],
+     "b": [
+      -230.0,
+      738.5028,
+      17.1126
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      35.0,
+      224.2734,
+      -24.315
+     ],
+     "b": [
+      230.0,
+      738.5028,
+      17.1126
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     230.0,
+     -0.0,
+     -42.383
+    ],
+    [
+     35.0,
+     224.2734,
+     -24.315
+    ],
+    [
+     -35.0,
+     224.2734,
+     -24.315
+    ],
+    [
+     -230.0,
+     -0.0,
+     -42.383
+    ],
+    [
+     -0.0,
+     224.2734,
+     -24.315
+    ],
+    [
+     -230.0,
+     738.5028,
+     17.1126
+    ],
+    [
+     230.0,
+     738.5028,
+     17.1126
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "head restraint",
+   "type": "2d",
+   "lines": [
+    {
+     "a": [
+      -70.0,
+      873.5028,
+      -861.0571
+     ],
+     "b": [
+      70.0,
+      873.5028,
+      -861.0571
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -70.0,
+      873.5028,
+      -861.0571
+     ],
+     "b": [
+      -70.0,
+      873.5028,
+      -691.0571
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -70.0,
+      873.5028,
+      -691.0571
+     ],
+     "b": [
+      70.0,
+      873.5028,
+      -691.0571
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      70.0,
+      873.5028,
+      -861.0571
+     ],
+     "b": [
+      70.0,
+      873.5028,
+      -691.0571
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -70.0,
+      873.5028,
+      -861.0571
+     ],
+     "b": [
+      70.0,
+      873.5028,
+      -691.0571
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -70.0,
+      873.5028,
+      -691.0571
+     ],
+     "b": [
+      70.0,
+      873.5028,
+      -861.0571
+     ],
+     "construction": true
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     0.0,
+     873.5028,
+     -776.0571
+    ],
+    [
+     70.0,
+     873.5028,
+     -691.0571
+    ],
+    [
+     -70.0,
+     873.5028,
+     -861.0571
+    ],
+    [
+     -70.0,
+     873.5028,
+     -691.0571
+    ],
+    [
+     70.0,
+     873.5028,
+     -861.0571
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o12",
+   "type": "2d",
+   "lines": [
+    {
+     "a": [
+      -140.6,
+      841.0028,
+      -596.0571
+     ],
+     "b": [
+      140.6,
+      841.0028,
+      -596.0571
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -102.5,
+      841.0028,
+      -596.0571
+     ],
+     "b": [
+      -102.5,
+      841.0028,
+      -611.0571
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      102.5,
+      841.0028,
+      -596.0571
+     ],
+     "b": [
+      102.5,
+      841.0028,
+      -611.0571
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -102.5,
+      841.0028,
+      -611.0571
+     ],
+     "b": [
+      102.5,
+      841.0028,
+      -611.0571
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -102.5,
+      841.0028,
+      -611.0571
+     ],
+     "b": [
+      -140.6,
+      841.0028,
+      -611.0571
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -140.6,
+      841.0028,
+      -611.0571
+     ],
+     "b": [
+      -140.6,
+      841.0028,
+      -596.0571
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      102.5,
+      841.0028,
+      -611.0571
+     ],
+     "b": [
+      140.6,
+      841.0028,
+      -611.0571
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      140.6,
+      841.0028,
+      -611.0571
+     ],
+     "b": [
+      140.6,
+      841.0028,
+      -596.0571
+     ],
+     "construction": true
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     -140.6,
+     841.0028,
+     -596.0571
+    ],
+    [
+     140.6,
+     841.0028,
+     -596.0571
+    ],
+    [
+     -102.5,
+     841.0028,
+     -596.0571
+    ],
+    [
+     -102.5,
+     841.0028,
+     -611.0571
+    ],
+    [
+     102.5,
+     841.0028,
+     -596.0571
+    ],
+    [
+     102.5,
+     841.0028,
+     -611.0571
+    ],
+    [
+     0.0,
+     841.0028,
+     -611.0571
+    ],
+    [
+     -140.6,
+     841.0028,
+     -611.0571
+    ],
+    [
+     140.6,
+     841.0028,
+     -611.0571
+    ],
+    [
+     140.6,
+     841.0028,
+     -596.0571
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "shoulder harness mountig bar",
+   "type": "3d",
+   "lines": [
+    {
+     "a": [
+      -140.6,
+      841.0028,
+      -596.0571
+     ],
+     "b": [
+      140.6,
+      841.0028,
+      -596.0571
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -140.6,
+      841.0028,
+      -596.0571
+     ],
+     "b": [
+      -258.3678,
+      841.0028,
+      -596.0571
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -258.3678,
+      841.0028,
+      -596.0571
+     ],
+     "b": [
+      -258.3678,
+      792.1482,
+      -596.0571
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -258.3678,
+      792.1482,
+      -596.0571
+     ],
+     "b": [
+      -185.2869,
+      830.6351,
+      -596.0571
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -143.3499,
+      841.0028,
+      -596.0571
+     ],
+     "b": [
+      -140.6,
+      841.0028,
+      -596.0571
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      258.3678,
+      792.1482,
+      -596.0571
+     ],
+     "b": [
+      185.2869,
+      830.6351,
+      -596.0571
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      143.3499,
+      841.0028,
+      -596.0571
+     ],
+     "b": [
+      140.6,
+      841.0028,
+      -596.0571
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -283.1137,
+      785.4924,
+      -519.9803
+     ],
+     "b": [
+      -143.3499,
+      841.0028,
+      -596.0571
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -258.3678,
+      792.1482,
+      -596.0571
+     ],
+     "b": [
+      -283.1137,
+      785.4924,
+      -519.9803
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -258.3678,
+      841.0028,
+      -596.0571
+     ],
+     "b": [
+      -283.1137,
+      785.4924,
+      -519.9803
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      283.1137,
+      785.4924,
+      -519.9803
+     ],
+     "b": [
+      143.3499,
+      841.0028,
+      -596.0571
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      0.0,
+      325.0556,
+      -167.4919
+     ],
+     "b": [
+      -102.5,
+      841.0028,
+      -596.0571
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -102.5,
+      841.0028,
+      -596.0571
+     ],
+     "b": [
+      -102.5,
+      687.2164,
+      -596.0571
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      0.0,
+      325.0556,
+      -167.4919
+     ],
+     "b": [
+      -93.7638,
+      614.0743,
+      -559.5301
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      0.0,
+      325.0556,
+      -167.4919
+     ],
+     "b": [
+      93.7638,
+      614.0743,
+      -559.5301
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      102.5,
+      841.0028,
+      -596.0571
+     ],
+     "b": [
+      102.5,
+      687.2164,
+      -596.0571
+     ],
+     "construction": true
+    }
+   ],
+   "arcs": [
+    {
+     "center": [
+      -143.3499,
+      751.0028,
+      -596.0571
+     ],
+     "start": [
+      -185.2869,
+      830.6351,
+      -596.0571
+     ],
+     "end": [
+      -143.3499,
+      841.0028,
+      -596.0571
+     ],
+     "radius_mm": 90.0
+    },
+    {
+     "center": [
+      143.3499,
+      751.0028,
+      -596.0571
+     ],
+     "start": [
+      143.3499,
+      841.0028,
+      -596.0571
+     ],
+     "end": [
+      185.2869,
+      830.6351,
+      -596.0571
+     ],
+     "radius_mm": 90.0
+    },
+    {
+     "center": [
+      -81.5651,
+      687.2164,
+      -508.5258
+     ],
+     "start": [
+      -102.5,
+      687.2164,
+      -596.0571
+     ],
+     "end": [
+      -93.7638,
+      614.0743,
+      -559.5301
+     ],
+     "radius_mm": 90.0
+    },
+    {
+     "center": [
+      81.5651,
+      687.2164,
+      -508.5258
+     ],
+     "start": [
+      93.7638,
+      614.0743,
+      -559.5301
+     ],
+     "end": [
+      102.5,
+      687.2164,
+      -596.0571
+     ],
+     "radius_mm": 90.0
+    }
+   ],
+   "points": [
+    [
+     -140.6,
+     841.0028,
+     -596.0571
+    ],
+    [
+     140.6,
+     841.0028,
+     -596.0571
+    ],
+    [
+     -258.3678,
+     841.0028,
+     -596.0571
+    ],
+    [
+     -258.3678,
+     792.1482,
+     -596.0571
+    ],
+    [
+     -185.2869,
+     830.6351,
+     -596.0571
+    ],
+    [
+     -143.3499,
+     751.0028,
+     -596.0571
+    ],
+    [
+     -143.3499,
+     841.0028,
+     -596.0571
+    ],
+    [
+     -165.6,
+     841.0028,
+     -596.0571
+    ],
+    [
+     -143.3499,
+     751.0028,
+     -686.0571
+    ],
+    [
+     258.3678,
+     792.1482,
+     -596.0571
+    ],
+    [
+     185.2869,
+     830.6351,
+     -596.0571
+    ],
+    [
+     143.3499,
+     751.0028,
+     -596.0571
+    ],
+    [
+     143.3499,
+     841.0028,
+     -596.0571
+    ],
+    [
+     143.3499,
+     751.0028,
+     -686.0571
+    ],
+    [
+     283.1137,
+     785.4924,
+     -519.9803
+    ],
+    [
+     -283.1137,
+     785.4924,
+     -519.9803
+    ],
+    [
+     -143.3499,
+     841.0028,
+     -596.0571
+    ],
+    [
+     0.0,
+     325.0556,
+     -167.4919
+    ],
+    [
+     -102.5,
+     841.0028,
+     -596.0571
+    ],
+    [
+     -102.5,
+     687.2164,
+     -596.0571
+    ],
+    [
+     -93.7638,
+     614.0743,
+     -559.5301
+    ],
+    [
+     -102.5,
+     641.0028,
+     -596.0571
+    ],
+    [
+     -81.5651,
+     687.2164,
+     -508.5258
+    ],
+    [
+     -169.0964,
+     687.2164,
+     -487.591
+    ],
+    [
+     93.7638,
+     614.0743,
+     -559.5301
+    ],
+    [
+     81.5651,
+     687.2164,
+     -508.5258
+    ],
+    [
+     102.5,
+     687.2164,
+     -596.0571
+    ],
+    [
+     169.0964,
+     687.2164,
+     -487.591
+    ],
+    [
+     102.5,
+     841.0028,
+     -596.0571
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "3DSketch5",
+   "type": "3d",
+   "lines": [
+    {
+     "a": [
+      -55.6179,
+      888.5028,
+      -776.0571
+     ],
+     "b": [
+      55.6179,
+      888.5028,
+      -776.0571
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      0.0,
+      888.5028,
+      -776.0571
+     ],
+     "b": [
+      0.0,
+      873.5028,
+      -776.0571
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -90.0,
+      888.5028,
+      -776.0571
+     ],
+     "b": [
+      -155.6764,
+      888.5028,
+      -776.0571
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -155.6764,
+      888.5028,
+      -776.0571
+     ],
+     "b": [
+      -155.6764,
+      1000.573,
+      -776.0571
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -107.3838,
+      918.1665,
+      -776.0571
+     ],
+     "b": [
+      -155.6764,
+      1000.573,
+      -776.0571
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      107.3838,
+      918.1665,
+      -776.0571
+     ],
+     "b": [
+      155.6764,
+      1000.573,
+      -776.0571
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -90.0,
+      888.5028,
+      -776.0571
+     ],
+     "b": [
+      -90.0,
+      873.5028,
+      -776.0571
+     ],
+     "construction": true
+    }
+   ],
+   "arcs": [
+    {
+     "center": [
+      -55.6179,
+      948.5028,
+      -776.0571
+     ],
+     "start": [
+      -55.6179,
+      888.5028,
+      -776.0571
+     ],
+     "end": [
+      -107.3838,
+      918.1665,
+      -776.0571
+     ],
+     "radius_mm": 60.0
+    },
+    {
+     "center": [
+      55.6179,
+      948.5028,
+      -776.0571
+     ],
+     "start": [
+      55.6179,
+      888.5028,
+      -776.0571
+     ],
+     "end": [
+      107.3838,
+      918.1665,
+      -776.0571
+     ],
+     "radius_mm": 60.0
+    }
+   ],
+   "points": [
+    [
+     -90.0,
+     888.5028,
+     -776.0571
+    ],
+    [
+     55.6179,
+     948.5028,
+     -776.0571
+    ],
+    [
+     0.0,
+     888.5028,
+     -776.0571
+    ],
+    [
+     0.0,
+     873.5028,
+     -776.0571
+    ],
+    [
+     -155.6764,
+     1000.573,
+     -776.0571
+    ],
+    [
+     155.6764,
+     1000.573,
+     -776.0571
+    ],
+    [
+     -155.6764,
+     888.5028,
+     -776.0571
+    ],
+    [
+     -90.0,
+     873.5028,
+     -776.0571
+    ],
+    [
+     -55.6179,
+     888.5028,
+     -776.0571
+    ],
+    [
+     -107.3838,
+     918.1665,
+     -776.0571
+    ],
+    [
+     -90.0,
+     888.5028,
+     -776.0571
+    ],
+    [
+     -55.6179,
+     948.5028,
+     -776.0571
+    ],
+    [
+     -55.6179,
+     948.5028,
+     -836.0571
+    ],
+    [
+     55.6179,
+     888.5028,
+     -776.0571
+    ],
+    [
+     107.3838,
+     918.1665,
+     -776.0571
+    ],
+    [
+     90.0,
+     888.5028,
+     -776.0571
+    ],
+    [
+     55.6179,
+     948.5028,
+     -716.0571
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "3DSketch6",
+   "type": "3d",
+   "lines": [
+    {
+     "a": [
+      -201.0,
+      1325.0,
+      -53.383
+     ],
+     "b": [
+      -78.9,
+      1325.0,
+      -53.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -78.9,
+      1325.0,
+      -53.383
+     ],
+     "b": [
+      -78.9,
+      1325.0,
+      -120.903
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -78.9,
+      1325.0,
+      -120.903
+     ],
+     "b": [
+      -78.9,
+      1247.06,
+      -120.903
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -78.9,
+      1247.06,
+      -120.903
+     ],
+     "b": [
+      81.1,
+      1247.06,
+      -120.903
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -78.9,
+      1247.06,
+      -120.903
+     ],
+     "b": [
+      -128.9,
+      1247.06,
+      -120.903
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -201.0,
+      1325.0,
+      -53.383
+     ],
+     "b": [
+      -96.4,
+      1247.06,
+      -120.903
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      81.1,
+      1247.06,
+      -120.903
+     ],
+     "b": [
+      131.1,
+      1247.06,
+      -120.903
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      201.0,
+      1325.0,
+      -53.383
+     ],
+     "b": [
+      98.6,
+      1247.06,
+      -120.903
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -96.4,
+      1247.06,
+      -120.903
+     ],
+     "b": [
+      -96.4,
+      1325.0,
+      -53.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      98.6,
+      1247.06,
+      -120.903
+     ],
+     "b": [
+      98.6,
+      1325.0,
+      -53.383
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     -201.0,
+     1325.0,
+     -53.383
+    ],
+    [
+     -78.9,
+     1325.0,
+     -53.383
+    ],
+    [
+     -78.9,
+     1325.0,
+     -120.903
+    ],
+    [
+     -78.9,
+     1247.06,
+     -120.903
+    ],
+    [
+     -128.9,
+     1247.06,
+     -120.903
+    ],
+    [
+     81.1,
+     1247.06,
+     -120.903
+    ],
+    [
+     -96.4,
+     1247.06,
+     -120.903
+    ],
+    [
+     131.1,
+     1247.06,
+     -120.903
+    ],
+    [
+     201.0,
+     1325.0,
+     -53.383
+    ],
+    [
+     98.6,
+     1247.06,
+     -120.903
+    ],
+    [
+     98.6,
+     1325.0,
+     -53.383
+    ],
+    [
+     -96.4,
+     1325.0,
+     -53.383
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "3DSketch7",
+   "type": "3d",
+   "lines": [
+    {
+     "a": [
+      -236.0,
+      1345.0,
+      -254.383
+     ],
+     "b": [
+      -236.0,
+      1345.0,
+      -386.693
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -236.0,
+      1345.0,
+      -386.693
+     ],
+     "b": [
+      -85.69,
+      1345.0,
+      -386.693
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -85.69,
+      1345.0,
+      -386.693
+     ],
+     "b": [
+      -85.69,
+      1230.97,
+      -386.693
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -85.69,
+      1230.97,
+      -386.693
+     ],
+     "b": [
+      74.31,
+      1230.97,
+      -386.693
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -85.69,
+      1230.97,
+      -386.693
+     ],
+     "b": [
+      -135.69,
+      1230.97,
+      -386.693
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      74.31,
+      1230.97,
+      -386.693
+     ],
+     "b": [
+      124.31,
+      1230.97,
+      -386.693
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -236.0,
+      1345.0,
+      -254.383
+     ],
+     "b": [
+      -98.89,
+      1230.97,
+      -386.693
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      87.51,
+      1230.97,
+      -386.693
+     ],
+     "b": [
+      236.0,
+      1345.0,
+      -254.383
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     -236.0,
+     1345.0,
+     -254.383
+    ],
+    [
+     -236.0,
+     1345.0,
+     -386.693
+    ],
+    [
+     -85.69,
+     1345.0,
+     -386.693
+    ],
+    [
+     -85.69,
+     1230.97,
+     -386.693
+    ],
+    [
+     -135.69,
+     1230.97,
+     -386.693
+    ],
+    [
+     124.31,
+     1230.97,
+     -386.693
+    ],
+    [
+     -98.89,
+     1230.97,
+     -386.693
+    ],
+    [
+     74.31,
+     1230.97,
+     -386.693
+    ],
+    [
+     87.51,
+     1230.97,
+     -386.693
+    ],
+    [
+     236.0,
+     1345.0,
+     -254.383
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "3DSketch8",
+   "type": "3d",
+   "lines": [
+    {
+     "a": [
+      -350.0,
+      766.1748,
+      -299.1792
+     ],
+     "b": [
+      -163.99,
+      766.1748,
+      -299.1792
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -163.99,
+      766.1748,
+      -299.1792
+     ],
+     "b": [
+      -163.99,
+      766.1748,
+      -346.1592
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -163.99,
+      766.1748,
+      -346.1592
+     ],
+     "b": [
+      -163.99,
+      965.0748,
+      -346.1592
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -163.99,
+      965.0748,
+      -346.1592
+     ],
+     "b": [
+      -223.99,
+      965.0748,
+      -346.1592
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -350.0,
+      766.1748,
+      -299.1792
+     ],
+     "b": [
+      -193.99,
+      965.0748,
+      -346.1592
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -193.99,
+      965.0748,
+      -346.1592
+     ],
+     "b": [
+      -280.0,
+      1223.0,
+      -262.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -163.99,
+      965.0748,
+      -346.1592
+     ],
+     "b": [
+      -163.99,
+      965.0748,
+      -328.8292
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -163.99,
+      965.0748,
+      -328.8292
+     ],
+     "b": [
+      -163.99,
+      935.2548,
+      -328.8292
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -163.99,
+      935.2548,
+      -328.8292
+     ],
+     "b": [
+      217.86,
+      935.2548,
+      -328.8292
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      217.86,
+      935.2548,
+      -328.8292
+     ],
+     "b": [
+      267.86,
+      935.2548,
+      -328.8292
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      350.0,
+      766.1748,
+      -299.1792
+     ],
+     "b": [
+      242.86,
+      935.2548,
+      -328.8292
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      242.86,
+      935.2548,
+      -328.8292
+     ],
+     "b": [
+      280.0,
+      1223.0,
+      -262.383
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     -350.0,
+     766.1748,
+     -299.1792
+    ],
+    [
+     -163.99,
+     766.1748,
+     -299.1792
+    ],
+    [
+     -163.99,
+     766.1748,
+     -346.1592
+    ],
+    [
+     -163.99,
+     965.0748,
+     -346.1592
+    ],
+    [
+     -193.99,
+     965.0748,
+     -346.1592
+    ],
+    [
+     -280.0,
+     1223.0,
+     -262.383
+    ],
+    [
+     -163.99,
+     965.0748,
+     -328.8292
+    ],
+    [
+     -223.99,
+     965.0748,
+     -346.1592
+    ],
+    [
+     350.0,
+     766.1748,
+     -299.1792
+    ],
+    [
+     217.86,
+     935.2548,
+     -328.8292
+    ],
+    [
+     242.86,
+     935.2548,
+     -328.8292
+    ],
+    [
+     280.0,
+     1223.0,
+     -262.383
+    ],
+    [
+     -163.99,
+     935.2548,
+     -328.8292
+    ],
+    [
+     267.86,
+     935.2548,
+     -328.8292
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o148",
+   "type": "2d",
+   "lines": [
+    {
+     "a": [
+      -219.1447,
+      527.3277,
+      -13.8975
+     ],
+     "b": [
+      243.9521,
+      527.3277,
+      -13.8975
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     -219.1447,
+     527.3277,
+     -13.8975
+    ],
+    [
+     243.9521,
+     527.3277,
+     -13.8975
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o164",
+   "type": "2d",
+   "lines": [
+    {
+     "a": [
+      269.8262,
+      -5.0627,
+      -274.2394
+     ],
+     "b": [
+      158.7517,
+      -22.2208,
+      -537.9808
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -269.8262,
+      -5.0627,
+      -274.2394
+     ],
+     "b": [
+      -158.7517,
+      -22.2208,
+      -537.9808
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -85.0,
+      -25.4022,
+      -586.8825
+     ],
+     "b": [
+      85.0,
+      -25.4022,
+      -586.8825
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -173.6462,
+      -17.7417,
+      -469.1314
+     ],
+     "b": [
+      -146.767,
+      -21.8939,
+      -532.9548
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -85.0,
+      -24.5583,
+      -573.9099
+     ],
+     "b": [
+      85.0,
+      -24.5583,
+      -573.9099
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      173.6462,
+      -17.7417,
+      -469.1314
+     ],
+     "b": [
+      146.767,
+      -21.8939,
+      -532.9548
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -173.6462,
+      -17.7417,
+      -469.1314
+     ],
+     "b": [
+      -138.6462,
+      -17.7417,
+      -469.1314
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -138.6462,
+      -17.7417,
+      -469.1314
+     ],
+     "b": [
+      -105.0,
+      -19.6893,
+      -499.0682
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -105.0,
+      -19.6893,
+      -499.0682
+     ],
+     "b": [
+      105.0,
+      -19.6893,
+      -499.0682
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      105.0,
+      -19.6893,
+      -499.0682
+     ],
+     "b": [
+      138.6462,
+      -17.7417,
+      -469.1314
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      138.6462,
+      -17.7417,
+      -469.1314
+     ],
+     "b": [
+      173.6462,
+      -17.7417,
+      -469.1314
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      0.0,
+      -24.5583,
+      -573.9099
+     ],
+     "b": [
+      -0.0,
+      -19.6893,
+      -499.0682
+     ],
+     "construction": true
+    }
+   ],
+   "arcs": [
+    {
+     "center": [
+      85.0,
+      -20.2087,
+      -507.0513
+     ],
+     "start": [
+      85.0,
+      -25.4022,
+      -586.8825
+     ],
+     "end": [
+      158.7517,
+      -22.2208,
+      -537.9808
+     ],
+     "radius_mm": 80.0
+    },
+    {
+     "center": [
+      -85.0,
+      -20.2087,
+      -507.0513
+     ],
+     "start": [
+      -158.7517,
+      -22.2208,
+      -537.9808
+     ],
+     "end": [
+      -85.0,
+      -25.4022,
+      -586.8825
+     ],
+     "radius_mm": 80.0
+    },
+    {
+     "center": [
+      -85.0,
+      -20.2087,
+      -507.0513
+     ],
+     "start": [
+      -146.767,
+      -21.8939,
+      -532.9548
+     ],
+     "end": [
+      -85.0,
+      -24.5583,
+      -573.9099
+     ],
+     "radius_mm": 67.0
+    },
+    {
+     "center": [
+      85.0,
+      -20.2087,
+      -507.0513
+     ],
+     "start": [
+      85.0,
+      -24.5583,
+      -573.9099
+     ],
+     "end": [
+      146.767,
+      -21.8939,
+      -532.9548
+     ],
+     "radius_mm": 67.0
+    }
+   ],
+   "points": [
+    [
+     269.8262,
+     -5.0627,
+     -274.2394
+    ],
+    [
+     158.7517,
+     -22.2208,
+     -537.9808
+    ],
+    [
+     85.0,
+     -20.2087,
+     -507.0513
+    ],
+    [
+     85.0,
+     -25.4022,
+     -586.8825
+    ],
+    [
+     -269.8262,
+     -5.0627,
+     -274.2394
+    ],
+    [
+     -158.7517,
+     -22.2208,
+     -537.9808
+    ],
+    [
+     -85.0,
+     -25.4022,
+     -586.8825
+    ],
+    [
+     -85.0,
+     -20.2087,
+     -507.0513
+    ],
+    [
+     -146.767,
+     -21.8939,
+     -532.9548
+    ],
+    [
+     -85.0,
+     -20.2087,
+     -507.0513
+    ],
+    [
+     -85.0,
+     -24.5583,
+     -573.9099
+    ],
+    [
+     85.0,
+     -24.5583,
+     -573.9099
+    ],
+    [
+     85.0,
+     -20.2087,
+     -507.0513
+    ],
+    [
+     146.767,
+     -21.8939,
+     -532.9548
+    ],
+    [
+     -173.6462,
+     -17.7417,
+     -469.1314
+    ],
+    [
+     -138.6462,
+     -17.7417,
+     -469.1314
+    ],
+    [
+     -105.0,
+     -19.6893,
+     -499.0682
+    ],
+    [
+     105.0,
+     -19.6893,
+     -499.0682
+    ],
+    [
+     0.0,
+     -24.5583,
+     -573.9099
+    ],
+    [
+     138.6462,
+     -17.7417,
+     -469.1314
+    ],
+    [
+     173.6462,
+     -17.7417,
+     -469.1314
+    ],
+    [
+     -0.0,
+     -19.6893,
+     -499.0682
+    ],
+    [
+     -0.0,
+     -19.6893,
+     -499.0682
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o1",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      -78.9,
+      1247.06,
+      -120.903
+     ],
+     "start": [
+      -78.9,
+      1250.7731,
+      -108.7579
+     ],
+     "end": [
+      -78.9,
+      1250.7731,
+      -108.7579
+     ],
+     "radius_mm": 12.7
+    },
+    {
+     "center": [
+      -78.9,
+      1247.06,
+      -120.903
+     ],
+     "start": [
+      -78.9,
+      1249.9983,
+      -111.2921
+     ],
+     "end": [
+      -78.9,
+      1249.9983,
+      -111.2921
+     ],
+     "radius_mm": 10.05
+    }
+   ],
+   "points": [
+    [
+     -78.9,
+     1247.06,
+     -120.903
+    ],
+    [
+     -78.9,
+     1247.06,
+     -120.903
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o14",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      -85.69,
+      1230.97,
+      -386.693
+     ],
+     "start": [
+      -85.69,
+      1234.6831,
+      -374.5479
+     ],
+     "end": [
+      -85.69,
+      1234.6831,
+      -374.5479
+     ],
+     "radius_mm": 12.7
+    },
+    {
+     "center": [
+      -85.69,
+      1230.97,
+      -386.693
+     ],
+     "start": [
+      -85.69,
+      1233.9083,
+      -377.0821
+     ],
+     "end": [
+      -85.69,
+      1233.9083,
+      -377.0821
+     ],
+     "radius_mm": 10.05
+    }
+   ],
+   "points": [
+    [
+     -85.69,
+     1230.97,
+     -386.693
+    ],
+    [
+     -85.69,
+     1230.97,
+     -386.693
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o125",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      230.0,
+      738.5028,
+      17.1126
+     ],
+     "start": [
+      218.6998,
+      742.5897,
+      13.0026
+     ],
+     "end": [
+      218.6998,
+      742.5897,
+      13.0026
+     ],
+     "radius_mm": 12.7
+    },
+    {
+     "center": [
+      230.0,
+      738.5028,
+      17.1126
+     ],
+     "start": [
+      221.0577,
+      741.7369,
+      13.8602
+     ],
+     "end": [
+      221.0577,
+      741.7369,
+      13.8602
+     ],
+     "radius_mm": 10.05
+    }
+   ],
+   "points": [
+    [
+     230.0,
+     738.5028,
+     17.1126
+    ],
+    [
+     230.0,
+     738.5028,
+     17.1126
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o126",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      273.8482,
+      -11.8127,
+      -223.9584
+     ],
+     "start": [
+      262.0411,
+      -15.7027,
+      -226.5566
+     ],
+     "end": [
+      262.0411,
+      -15.7027,
+      -226.5566
+     ],
+     "radius_mm": 12.7
+    },
+    {
+     "center": [
+      273.8482,
+      -11.8127,
+      -223.9584
+     ],
+     "start": [
+      264.5048,
+      -14.891,
+      -226.0145
+     ],
+     "end": [
+      264.5048,
+      -14.891,
+      -226.0145
+     ],
+     "radius_mm": 10.05
+    }
+   ],
+   "points": [
+    [
+     273.8482,
+     -11.8127,
+     -223.9584
+    ],
+    [
+     273.8482,
+     -11.8127,
+     -223.9584
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o127",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      350.0,
+      766.1748,
+      -299.1792
+     ],
+     "start": [
+      356.8554,
+      766.2092,
+      -288.4884
+     ],
+     "end": [
+      356.8554,
+      766.2092,
+      -288.4884
+     ],
+     "radius_mm": 12.7
+    },
+    {
+     "center": [
+      350.0,
+      766.1748,
+      -299.1792
+     ],
+     "start": [
+      355.8298,
+      766.2041,
+      -290.0879
+     ],
+     "end": [
+      355.8298,
+      766.2041,
+      -290.0879
+     ],
+     "radius_mm": 10.8
+    }
+   ],
+   "points": [
+    [
+     350.0,
+     766.1748,
+     -299.1792
+    ],
+    [
+     350.0,
+     766.1748,
+     -299.1792
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o129",
+   "type": "2d",
+   "lines": [
+    {
+     "a": [
+      -175.0,
+      -691.3,
+      -413.7
+     ],
+     "b": [
+      -175.0,
+      -668.7,
+      -413.7
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -175.0,
+      -692.5,
+      -412.5
+     ],
+     "b": [
+      -175.0,
+      -692.5,
+      -437.5
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -175.0,
+      -692.5,
+      -412.5
+     ],
+     "b": [
+      -175.0,
+      -667.5,
+      -412.5
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -175.0,
+      -667.5,
+      -412.5
+     ],
+     "b": [
+      -175.0,
+      -667.5,
+      -437.5
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -175.0,
+      -692.5,
+      -437.5
+     ],
+     "b": [
+      -175.0,
+      -667.5,
+      -437.5
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -175.0,
+      -692.5,
+      -412.5
+     ],
+     "b": [
+      -175.0,
+      -667.5,
+      -437.5
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -175.0,
+      -667.5,
+      -412.5
+     ],
+     "b": [
+      -175.0,
+      -692.5,
+      -437.5
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -175.0,
+      -668.7,
+      -413.7
+     ],
+     "b": [
+      -175.0,
+      -668.7,
+      -436.3
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -175.0,
+      -691.3,
+      -436.3
+     ],
+     "b": [
+      -175.0,
+      -668.7,
+      -436.3
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -175.0,
+      -691.3,
+      -413.7
+     ],
+     "b": [
+      -175.0,
+      -691.3,
+      -436.3
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     -175.0,
+     -680.0,
+     -425.0
+    ],
+    [
+     -175.0,
+     -667.5,
+     -437.5
+    ],
+    [
+     -175.0,
+     -692.5,
+     -412.5
+    ],
+    [
+     -175.0,
+     -667.5,
+     -412.5
+    ],
+    [
+     -175.0,
+     -692.5,
+     -437.5
+    ],
+    [
+     -175.0,
+     -691.3,
+     -413.7
+    ],
+    [
+     -175.0,
+     -668.7,
+     -413.7
+    ],
+    [
+     -175.0,
+     -668.7,
+     -436.3
+    ],
+    [
+     -175.0,
+     -691.3,
+     -436.3
+    ],
+    [
+     -175.0,
+     -680.0,
+     -425.0
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o130",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      -283.1137,
+      785.4924,
+      -519.9803
+     ],
+     "start": [
+      -288.0431,
+      782.424,
+      -531.2752
+     ],
+     "end": [
+      -288.0431,
+      782.424,
+      -531.2752
+     ],
+     "radius_mm": 12.7
+    },
+    {
+     "center": [
+      -283.1137,
+      785.4924,
+      -519.9803
+     ],
+     "start": [
+      -287.5773,
+      782.7139,
+      -530.208
+     ],
+     "end": [
+      -287.5773,
+      782.7139,
+      -530.208
+     ],
+     "radius_mm": 11.5
+    }
+   ],
+   "points": [
+    [
+     -283.1137,
+     785.4924,
+     -519.9803
+    ],
+    [
+     -283.1137,
+     785.4924,
+     -519.9803
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o131",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      239.0,
+      1159.0,
+      -53.383
+     ],
+     "start": [
+      251.2434,
+      1156.6161,
+      -55.7717
+     ],
+     "end": [
+      251.2434,
+      1156.6161,
+      -55.7717
+     ],
+     "radius_mm": 12.7
+    },
+    {
+     "center": [
+      239.0,
+      1159.0,
+      -53.383
+     ],
+     "start": [
+      250.0866,
+      1156.8414,
+      -55.546
+     ],
+     "end": [
+      250.0866,
+      1156.8414,
+      -55.546
+     ],
+     "radius_mm": 11.5
+    }
+   ],
+   "points": [
+    [
+     239.0,
+     1159.0,
+     -53.383
+    ],
+    [
+     239.0,
+     1159.0,
+     -53.383
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o132",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      280.0,
+      1223.0,
+      -262.383
+     ],
+     "start": [
+      292.4444,
+      1224.7599,
+      -260.558
+     ],
+     "end": [
+      292.4444,
+      1224.7599,
+      -260.558
+     ],
+     "radius_mm": 12.7
+    },
+    {
+     "center": [
+      280.0,
+      1223.0,
+      -262.383
+     ],
+     "start": [
+      290.5826,
+      1224.4966,
+      -260.8311
+     ],
+     "end": [
+      290.5826,
+      1224.4966,
+      -260.8311
+     ],
+     "radius_mm": 10.8
+    }
+   ],
+   "points": [
+    [
+     280.0,
+     1223.0,
+     -262.383
+    ],
+    [
+     280.0,
+     1223.0,
+     -262.383
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o133",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      -280.0,
+      1223.0,
+      -262.383
+     ],
+     "start": [
+      -267.9662,
+      1226.8868,
+      -263.5535
+     ],
+     "end": [
+      -267.9662,
+      1226.8868,
+      -263.5535
+     ],
+     "radius_mm": 12.7
+    },
+    {
+     "center": [
+      -280.0,
+      1223.0,
+      -262.383
+     ],
+     "start": [
+      -269.1032,
+      1226.5195,
+      -263.4429
+     ],
+     "end": [
+      -269.1032,
+      1226.5195,
+      -263.4429
+     ],
+     "radius_mm": 11.5
+    }
+   ],
+   "points": [
+    [
+     -280.0,
+     1223.0,
+     -262.383
+    ],
+    [
+     -280.0,
+     1223.0,
+     -262.383
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o147",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      280.0,
+      1223.0,
+      -262.383
+     ],
+     "start": [
+      291.8307,
+      1226.2224,
+      -259.0754
+     ],
+     "end": [
+      291.8307,
+      1226.2224,
+      -259.0754
+     ],
+     "radius_mm": 12.7
+    },
+    {
+     "center": [
+      280.0,
+      1223.0,
+      -262.383
+     ],
+     "start": [
+      290.7128,
+      1225.9179,
+      -259.3879
+     ],
+     "end": [
+      290.7128,
+      1225.9179,
+      -259.3879
+     ],
+     "radius_mm": 11.5
+    }
+   ],
+   "points": [
+    [
+     280.0,
+     1223.0,
+     -262.383
+    ],
+    [
+     280.0,
+     1223.0,
+     -262.383
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o166",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      230.0,
+      -0.0,
+      -42.383
+     ],
+     "start": [
+      239.7866,
+      2.0203,
+      -42.0069
+     ],
+     "end": [
+      239.7866,
+      2.0203,
+      -42.0069
+     ],
+     "radius_mm": 10.0
+    },
+    {
+     "center": [
+      230.0,
+      -0.0,
+      -42.383
+     ],
+     "start": [
+      237.8293,
+      1.6162,
+      -42.0821
+     ],
+     "end": [
+      237.8293,
+      1.6162,
+      -42.0821
+     ],
+     "radius_mm": 8.0
+    }
+   ],
+   "points": [
+    [
+     230.0,
+     -0.0,
+     -42.383
+    ],
+    [
+     230.0,
+     -0.0,
+     -42.383
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o134",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      -185.9605,
+      -27.9967,
+      -472.7257
+     ],
+     "start": [
+      -178.2397,
+      -26.2442,
+      -473.4477
+     ],
+     "end": [
+      -178.2397,
+      -26.2442,
+      -473.4477
+     ],
+     "radius_mm": 7.95
+    },
+    {
+     "center": [
+      -185.9605,
+      -27.9967,
+      -472.7257
+     ],
+     "start": [
+      -179.6965,
+      -26.5748,
+      -473.3115
+     ],
+     "end": [
+      -179.6965,
+      -26.5748,
+      -473.3115
+     ],
+     "radius_mm": 6.45
+    }
+   ],
+   "points": [
+    [
+     -185.9605,
+     -27.9967,
+     -472.7257
+    ],
+    [
+     -185.9605,
+     -27.9967,
+     -472.7257
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o135",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      -107.3838,
+      918.1665,
+      -776.0571
+     ],
+     "start": [
+      -99.3677,
+      922.8641,
+      -773.8486
+     ],
+     "end": [
+      -99.3677,
+      922.8641,
+      -773.8486
+     ],
+     "radius_mm": 9.55
+    },
+    {
+     "center": [
+      -107.3838,
+      918.1665,
+      -776.0571
+     ],
+     "start": [
+      -100.375,
+      922.2739,
+      -774.1261
+     ],
+     "end": [
+      -100.375,
+      922.2739,
+      -774.1261
+     ],
+     "radius_mm": 8.35
+    }
+   ],
+   "points": [
+    [
+     -107.3838,
+     918.1665,
+     -776.0571
+    ],
+    [
+     -107.3838,
+     918.1665,
+     -776.0571
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o138",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      -163.99,
+      965.0748,
+      -346.1592
+     ],
+     "start": [
+      -163.99,
+      968.7879,
+      -334.0142
+     ],
+     "end": [
+      -163.99,
+      968.7879,
+      -334.0142
+     ],
+     "radius_mm": 12.7
+    },
+    {
+     "center": [
+      -163.99,
+      965.0748,
+      -346.1592
+     ],
+     "start": [
+      -163.99,
+      968.2324,
+      -335.8311
+     ],
+     "end": [
+      -163.99,
+      968.2324,
+      -335.8311
+     ],
+     "radius_mm": 10.8
+    }
+   ],
+   "points": [
+    [
+     -163.99,
+     965.0748,
+     -346.1592
+    ],
+    [
+     -163.99,
+     965.0748,
+     -346.1592
+    ],
+    [
+     -163.99,
+     965.0748,
+     -346.1592
+    ],
+    [
+     -163.99,
+     965.0748,
+     -346.1592
+    ],
+    [
+     -163.99,
+     965.0748,
+     -346.1592
+    ],
+    [
+     -163.99,
+     965.0748,
+     -346.1592
+    ],
+    [
+     -163.99,
+     965.0748,
+     -346.1592
+    ],
+    [
+     -163.99,
+     965.0748,
+     -346.1592
+    ],
+    [
+     -163.99,
+     965.0748,
+     -346.1592
+    ],
+    [
+     -163.99,
+     965.0748,
+     -346.1592
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o140",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      -280.0,
+      1223.0,
+      -262.383
+     ],
+     "start": [
+      -270.2788,
+      1219.9923,
+      -269.9819
+     ],
+     "end": [
+      -270.2788,
+      1219.9923,
+      -269.9819
+     ],
+     "radius_mm": 12.7
+    },
+    {
+     "center": [
+      -280.0,
+      1223.0,
+      -262.383
+     ],
+     "start": [
+      -271.7332,
+      1220.4423,
+      -268.845
+     ],
+     "end": [
+      -271.7332,
+      1220.4423,
+      -268.845
+     ],
+     "radius_mm": 10.8
+    }
+   ],
+   "points": [
+    [
+     -280.0,
+     1223.0,
+     -262.383
+    ],
+    [
+     -280.0,
+     1223.0,
+     -262.383
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o141",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      230.0,
+      224.2734,
+      -24.315
+     ],
+     "start": [
+      230.0,
+      227.9865,
+      -12.1699
+     ],
+     "end": [
+      230.0,
+      227.9865,
+      -12.1699
+     ],
+     "radius_mm": 12.7
+    },
+    {
+     "center": [
+      230.0,
+      224.2734,
+      -24.315
+     ],
+     "start": [
+      230.0,
+      227.431,
+      -13.9869
+     ],
+     "end": [
+      230.0,
+      227.431,
+      -13.9869
+     ],
+     "radius_mm": 10.8
+    }
+   ],
+   "points": [
+    [
+     230.0,
+     224.2734,
+     -24.315
+    ],
+    [
+     230.0,
+     224.2734,
+     -24.315
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o142",
+   "type": "2d",
+   "lines": [
+    {
+     "a": [
+      -230.0,
+      -214.83,
+      -33.583
+     ],
+     "b": [
+      -230.0,
+      -232.43,
+      -33.583
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      -213.63,
+      -52.383
+     ],
+     "b": [
+      -230.0,
+      -213.63,
+      -32.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      -213.63,
+      -52.383
+     ],
+     "b": [
+      -230.0,
+      -233.63,
+      -52.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      -233.63,
+      -52.383
+     ],
+     "b": [
+      -230.0,
+      -233.63,
+      -32.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      -213.63,
+      -32.383
+     ],
+     "b": [
+      -230.0,
+      -233.63,
+      -32.383
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      -213.63,
+      -52.383
+     ],
+     "b": [
+      -230.0,
+      -233.63,
+      -32.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      -233.63,
+      -52.383
+     ],
+     "b": [
+      -230.0,
+      -213.63,
+      -32.383
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      -232.43,
+      -51.183
+     ],
+     "b": [
+      -230.0,
+      -232.43,
+      -33.583
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      -214.83,
+      -51.183
+     ],
+     "b": [
+      -230.0,
+      -232.43,
+      -51.183
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      -214.83,
+      -51.183
+     ],
+     "b": [
+      -230.0,
+      -214.83,
+      -33.583
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     -230.0,
+     -223.63,
+     -42.383
+    ],
+    [
+     -230.0,
+     -233.63,
+     -32.383
+    ],
+    [
+     -230.0,
+     -213.63,
+     -52.383
+    ],
+    [
+     -230.0,
+     -233.63,
+     -52.383
+    ],
+    [
+     -230.0,
+     -213.63,
+     -32.383
+    ],
+    [
+     -230.0,
+     -214.83,
+     -33.583
+    ],
+    [
+     -230.0,
+     -232.43,
+     -33.583
+    ],
+    [
+     -230.0,
+     -232.43,
+     -51.183
+    ],
+    [
+     -230.0,
+     -214.83,
+     -51.183
+    ],
+    [
+     -230.0,
+     -223.63,
+     -42.383
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o143",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      230.0,
+      -0.0,
+      -42.383
+     ],
+     "start": [
+      238.9607,
+      7.3756,
+      -37.2257
+     ],
+     "end": [
+      238.9607,
+      7.3756,
+      -37.2257
+     ],
+     "radius_mm": 12.7
+    },
+    {
+     "center": [
+      230.0,
+      -0.0,
+      -42.383
+     ],
+     "start": [
+      238.114,
+      6.6787,
+      -37.713
+     ],
+     "end": [
+      238.114,
+      6.6787,
+      -37.713
+     ],
+     "radius_mm": 11.5
+    }
+   ],
+   "points": [
+    [
+     230.0,
+     -0.0,
+     -42.383
+    ],
+    [
+     230.0,
+     -0.0,
+     -42.383
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o144",
+   "type": "2d",
+   "lines": [
+    {
+     "a": [
+      -230.0,
+      -11.3,
+      -31.083
+     ],
+     "b": [
+      -230.0,
+      11.3,
+      -31.083
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      -12.5,
+      -29.883
+     ],
+     "b": [
+      -230.0,
+      -12.5,
+      -54.883
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      -12.5,
+      -29.883
+     ],
+     "b": [
+      -230.0,
+      12.5,
+      -29.883
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      12.5,
+      -29.883
+     ],
+     "b": [
+      -230.0,
+      12.5,
+      -54.883
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      -12.5,
+      -54.883
+     ],
+     "b": [
+      -230.0,
+      12.5,
+      -54.883
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      -12.5,
+      -29.883
+     ],
+     "b": [
+      -230.0,
+      12.5,
+      -54.883
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      12.5,
+      -29.883
+     ],
+     "b": [
+      -230.0,
+      -12.5,
+      -54.883
+     ],
+     "construction": true
+    },
+    {
+     "a": [
+      -230.0,
+      11.3,
+      -31.083
+     ],
+     "b": [
+      -230.0,
+      11.3,
+      -53.683
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      -11.3,
+      -53.683
+     ],
+     "b": [
+      -230.0,
+      11.3,
+      -53.683
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -230.0,
+      -11.3,
+      -31.083
+     ],
+     "b": [
+      -230.0,
+      -11.3,
+      -53.683
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     -230.0,
+     -0.0,
+     -42.383
+    ],
+    [
+     -230.0,
+     12.5,
+     -54.883
+    ],
+    [
+     -230.0,
+     -12.5,
+     -29.883
+    ],
+    [
+     -230.0,
+     12.5,
+     -29.883
+    ],
+    [
+     -230.0,
+     -12.5,
+     -54.883
+    ],
+    [
+     -230.0,
+     -11.3,
+     -31.083
+    ],
+    [
+     -230.0,
+     11.3,
+     -31.083
+    ],
+    [
+     -230.0,
+     11.3,
+     -53.683
+    ],
+    [
+     -230.0,
+     -11.3,
+     -53.683
+    ],
+    [
+     -230.0,
+     -0.0,
+     -42.383
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o145",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      230.0,
+      -223.63,
+      -42.383
+     ],
+     "start": [
+      232.8438,
+      -217.7805,
+      -35.3903
+     ],
+     "end": [
+      232.8438,
+      -217.7805,
+      -35.3903
+     ],
+     "radius_mm": 9.55
+    },
+    {
+     "center": [
+      230.0,
+      -223.63,
+      -42.383
+     ],
+     "start": [
+      232.4864,
+      -218.5155,
+      -36.2689
+     ],
+     "end": [
+      232.4864,
+      -218.5155,
+      -36.2689
+     ],
+     "radius_mm": 8.35
+    }
+   ],
+   "points": [
+    [
+     230.0,
+     -223.63,
+     -42.383
+    ],
+    [
+     230.0,
+     -223.63,
+     -42.383
+    ]
+   ],
+   "other": {}
+  },
+  {
+   "name": "Esbo\u00e7o146",
+   "type": "2d",
+   "lines": [],
+   "arcs": [
+    {
+     "center": [
+      35.0,
+      224.2734,
+      -24.315
+     ],
+     "start": [
+      44.5943,
+      221.26,
+      -32.0712
+     ],
+     "end": [
+      44.5943,
+      221.26,
+      -32.0712
+     ],
+     "radius_mm": 12.7
+    },
+    {
+     "center": [
+      35.0,
+      224.2734,
+      -24.315
+     ],
+     "start": [
+      43.6878,
+      221.5447,
+      -31.3383
+     ],
+     "end": [
+      43.6878,
+      221.5447,
+      -31.3383
+     ],
+     "radius_mm": 11.5
+    }
+   ],
+   "points": [
+    [
+     35.0,
+     224.2734,
+     -24.315
+    ],
+    [
+     35.0,
+     224.2734,
+     -24.315
+    ]
+   ],
+   "other": {}
+  }
+ ],
+ "ref_points": [],
+ "ref_axes": [],
+ "coord_systems": [],
+ "errors": []
+}

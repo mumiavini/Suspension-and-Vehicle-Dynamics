@@ -1,0 +1,15 @@
+{
+  "source": "relatorio_pontos_suspensao.pdf, sections 4 and 5 (left side); the right side is the PDF's own mirror rule, x -> -x (section 6)",
+  "frame": "PDF frame: X lateral, + to the car's left; Y longitudinal, + to the rear; Z up from the PDF's Z = 0. Units mm.",
+  "to_chassis": "Xasis 35.SLDPRT frame: (x, y, z)_chassis = (-x, y, -z)_pdf, same origin (a 180 deg turn about Y). See README.md.",
+  "arms": {
+    "FL_UCA": {"tip": [539, -109, 306], "pivot_1": [263, -218, 256], "pivot_2": [263, -17, 247]},
+    "FL_LCA": {"tip": [584, -131, 55], "pivot_1": [212, -3, 43], "pivot_2": [212, -238, 43]},
+    "RL_UCA": {"tip": [521, 1421, 305], "pivot_1": [218, 1342, 255], "pivot_2": [262, 1220, 263]},
+    "RL_LCA": {"tip": [561, 1421, 55], "pivot_1": [183, 1322, 54], "pivot_2": [221, 1156, 54]}
+  },
+  "wheel_centres": {
+    "FL": [620, -121, 171],
+    "RL": [596, 1420, 171]
+  }
+}

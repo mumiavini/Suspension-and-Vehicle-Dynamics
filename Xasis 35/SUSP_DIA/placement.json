@@ -1,0 +1,417 @@
+{
+ "source": "Mont_SuspDia.zip (Downloads, 2026-12-08): Mont_SuspDia.SLDASM, front suspension by the team",
+ "frame": "each pose is relative to Xasis 35.SLDPRT's own frame, read from Mont_SuspDia.SLDASM (same chassis frame as ours: identical PSD/PST sketches and box). rotation_rows = images of the component's X, Y, Z axes; translation in mm.",
+ "components": [
+  {
+   "name": "Amortecedores_Dia-1",
+   "file": "Amortecedores_Dia.SLDASM",
+   "rotation_rows": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ],
+   "translation_mm": [
+    -197.2188,
+    -208.6142,
+    1158.4998
+   ]
+  },
+  {
+   "name": "balancim-1",
+   "file": "balancim.SLDPRT",
+   "rotation_rows": [
+    [
+     -0.999410299,
+     0.0,
+     -0.034337354
+    ],
+    [
+     0.034337354,
+     0.0,
+     -0.999410299
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   "translation_mm": [
+    -247.5623,
+    -122.565,
+    -102.7607
+   ]
+  },
+  {
+   "name": "aba_balkancim-1",
+   "file": "aba_balkancim.SLDPRT",
+   "rotation_rows": [
+    [
+     0.992297983,
+     0.0,
+     -0.123873776
+    ],
+    [
+     -0.123873776,
+     0.0,
+     -0.992297983
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "translation_mm": [
+    -230.0,
+    -92.325,
+    -42.383
+   ]
+  },
+  {
+   "name": "aba_balkancim-2",
+   "file": "aba_balkancim.SLDPRT",
+   "rotation_rows": [
+    [
+     0.992297983,
+     0.0,
+     -0.123873776
+    ],
+    [
+     -0.123873776,
+     0.0,
+     -0.992297983
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "translation_mm": [
+    -230.0,
+    -129.325,
+    -42.383
+   ]
+  },
+  {
+   "name": "balancim-2",
+   "file": "balancim.SLDPRT",
+   "rotation_rows": [
+    [
+     -0.999410299,
+     0.0,
+     -0.034337354
+    ],
+    [
+     0.034337354,
+     0.0,
+     -0.999410299
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   "translation_mm": [
+    -247.5623,
+    -92.325,
+    -102.7607
+   ]
+  },
+  {
+   "name": "aba_balkancim-4",
+   "file": "aba_balkancim.SLDPRT",
+   "rotation_rows": [
+    [
+     -0.992297983,
+     0.0,
+     -0.123873776
+    ],
+    [
+     0.123873776,
+     0.0,
+     -0.992297983
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   "translation_mm": [
+    230.0,
+    -127.325,
+    -42.383
+   ]
+  },
+  {
+   "name": "aba_balkancim-3",
+   "file": "aba_balkancim.SLDPRT",
+   "rotation_rows": [
+    [
+     -0.992297983,
+     0.0,
+     -0.123873776
+    ],
+    [
+     0.123873776,
+     0.0,
+     -0.992297983
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   "translation_mm": [
+    230.0,
+    -90.325,
+    -42.383
+   ]
+  },
+  {
+   "name": "balancim-4",
+   "file": "balancim.SLDPRT",
+   "rotation_rows": [
+    [
+     0.999410299,
+     0.0,
+     -0.034337354
+    ],
+    [
+     -0.034337354,
+     0.0,
+     -0.999410299
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "translation_mm": [
+    247.5623,
+    -97.085,
+    -102.7607
+   ]
+  },
+  {
+   "name": "balancim-3",
+   "file": "balancim.SLDPRT",
+   "rotation_rows": [
+    [
+     0.999410299,
+     0.0,
+     -0.034337354
+    ],
+    [
+     -0.034337354,
+     0.0,
+     -0.999410299
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "translation_mm": [
+    247.5623,
+    -127.325,
+    -102.7607
+   ]
+  }
+ ],
+ "check_children": [
+  {
+   "name": "Amortecedor-1",
+   "rotation_rows": [
+    [
+     -0.125863636,
+     0.0,
+     -0.992047552
+    ],
+    [
+     -0.992047552,
+     0.0,
+     0.125863636
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "translation_mm": [
+    249.0105,
+    -110.565,
+    -102.933
+   ]
+  },
+  {
+   "name": "lateral suporte amortecedor-1",
+   "rotation_rows": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "translation_mm": [
+    0.0,
+    -97.865,
+    -69.433
+   ]
+  },
+  {
+   "name": "Suporte amortecedor-1",
+   "rotation_rows": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   ],
+   "translation_mm": [
+    -36.0,
+    -110.565,
+    -54.933
+   ]
+  },
+  {
+   "name": "Suporte amortecedor-1/base suporte amorteceor-1",
+   "rotation_rows": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     1.0
+    ]
+   ],
+   "translation_mm": [
+    0.0,
+    -110.565,
+    -54.933
+   ]
+  },
+  {
+   "name": "Suporte amortecedor-1/suporte amortecedor traseiro 3-1",
+   "rotation_rows": [
+    [
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "translation_mm": [
+    1.5,
+    -110.565,
+    -62.1954
+   ]
+  },
+  {
+   "name": "Suporte amortecedor-1/lateral suporte amortecedor-1",
+   "rotation_rows": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    [
+     0.0,
+     1.0,
+     0.0
+    ]
+   ],
+   "translation_mm": [
+    0.0,
+    -126.265,
+    -69.433
+   ]
+  },
+  {
+   "name": "Amortecedor-2",
+   "rotation_rows": [
+    [
+     0.125863636,
+     0.0,
+     -0.992047552
+    ],
+    [
+     0.992047552,
+     0.0,
+     0.125863636
+    ],
+    [
+     0.0,
+     -1.0,
+     0.0
+    ]
+   ],
+   "translation_mm": [
+    -249.0105,
+    -110.565,
+    -102.933
+   ]
+  }
+ ]
+}

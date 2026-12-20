@@ -1,0 +1,583 @@
+{
+ "schema": 2,
+ "tool": "scripts/survey_chassis.py",
+ "created": "2026-12-08T08:37:31",
+ "units": "mm, the CAD model's own frame (nothing assumes ISO 8855)",
+ "title": "pdf_report_suspension_points",
+ "path": "C:\\soft\\FSAE\\Suspension and Vehicle Dynamics\\Xasis 35\\pdf_report_suspension_points.SLDPRT",
+ "part_box_mm": [
+  -620.0,
+  -238.0,
+  43.0,
+  620.0,
+  1421.0,
+  306.0
+ ],
+ "bodies": [],
+ "features": [
+  [
+   "Coment\u00e1rios",
+   "CommentsFolder"
+  ],
+  [
+   "Favoritos",
+   "FavoriteFolder"
+  ],
+  [
+   "Hist\u00f3rico",
+   "HistoryFolder"
+  ],
+  [
+   "Defini\u00e7\u00f5es preferenciais",
+   "SelectionSetFolder"
+  ],
+  [
+   "Sensores",
+   "SensorFolder"
+  ],
+  [
+   "Fich\u00e1rio do projeto",
+   "DocsFolder"
+  ],
+  [
+   "Anota\u00e7\u00f5es",
+   "DetailCabinet"
+  ],
+  [
+   "Corpos de superf\u00edcie",
+   "SurfaceBodyFolder"
+  ],
+  [
+   "Corpos s\u00f3lidos",
+   "SolidBodyFolder"
+  ],
+  [
+   "Luzes e c\u00e2meras",
+   "EnvFolder"
+  ],
+  [
+   "Marca\u00e7\u00f5es",
+   "InkMarkupFolder"
+  ],
+  [
+   "Equa\u00e7\u00f5es",
+   "EqnFolder"
+  ],
+  [
+   "Material <n\u00e3o especificado>",
+   "MaterialFolder"
+  ],
+  [
+   "Plano frontal",
+   "RefPlane"
+  ],
+  [
+   "Plano superior",
+   "RefPlane"
+  ],
+  [
+   "Plano direito",
+   "RefPlane"
+  ],
+  [
+   "Origem",
+   "OriginProfileFeature"
+  ],
+  [
+   "Suspension points (PDF report)",
+   "3DProfileFeature"
+  ],
+  [
+   "Notas",
+   "NotesAreaFtrFolder"
+  ],
+  [
+   "Notas1___EndTag___",
+   "NotesAreaFtrFolder"
+  ],
+  [
+   "Ambiente",
+   "AmbientLight"
+  ],
+  [
+   "Direcional1",
+   "DirectionLight"
+  ],
+  [
+   "Direcional2",
+   "DirectionLight"
+  ],
+  [
+   "Direcional3",
+   "DirectionLight"
+  ]
+ ],
+ "sketches": [
+  {
+   "name": "Suspension points (PDF report)",
+   "type": "3d",
+   "lines": [
+    {
+     "a": [
+      539.0,
+      -109.0,
+      306.0
+     ],
+     "b": [
+      263.0,
+      -218.0,
+      256.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      539.0,
+      -109.0,
+      306.0
+     ],
+     "b": [
+      263.0,
+      -17.0,
+      247.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      263.0,
+      -218.0,
+      256.0
+     ],
+     "b": [
+      263.0,
+      -17.0,
+      247.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      584.0,
+      -131.0,
+      55.0
+     ],
+     "b": [
+      212.0,
+      -3.0,
+      43.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      584.0,
+      -131.0,
+      55.0
+     ],
+     "b": [
+      212.0,
+      -238.0,
+      43.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      212.0,
+      -3.0,
+      43.0
+     ],
+     "b": [
+      212.0,
+      -238.0,
+      43.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      521.0,
+      1421.0,
+      305.0
+     ],
+     "b": [
+      218.0,
+      1342.0,
+      255.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      521.0,
+      1421.0,
+      305.0
+     ],
+     "b": [
+      262.0,
+      1220.0,
+      263.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      218.0,
+      1342.0,
+      255.0
+     ],
+     "b": [
+      262.0,
+      1220.0,
+      263.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      561.0,
+      1421.0,
+      55.0
+     ],
+     "b": [
+      183.0,
+      1322.0,
+      54.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      561.0,
+      1421.0,
+      55.0
+     ],
+     "b": [
+      221.0,
+      1156.0,
+      54.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      183.0,
+      1322.0,
+      54.0
+     ],
+     "b": [
+      221.0,
+      1156.0,
+      54.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -539.0,
+      -109.0,
+      306.0
+     ],
+     "b": [
+      -263.0,
+      -218.0,
+      256.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -539.0,
+      -109.0,
+      306.0
+     ],
+     "b": [
+      -263.0,
+      -17.0,
+      247.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -263.0,
+      -218.0,
+      256.0
+     ],
+     "b": [
+      -263.0,
+      -17.0,
+      247.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -584.0,
+      -131.0,
+      55.0
+     ],
+     "b": [
+      -212.0,
+      -3.0,
+      43.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -584.0,
+      -131.0,
+      55.0
+     ],
+     "b": [
+      -212.0,
+      -238.0,
+      43.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -212.0,
+      -3.0,
+      43.0
+     ],
+     "b": [
+      -212.0,
+      -238.0,
+      43.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -521.0,
+      1421.0,
+      305.0
+     ],
+     "b": [
+      -218.0,
+      1342.0,
+      255.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -521.0,
+      1421.0,
+      305.0
+     ],
+     "b": [
+      -262.0,
+      1220.0,
+      263.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -218.0,
+      1342.0,
+      255.0
+     ],
+     "b": [
+      -262.0,
+      1220.0,
+      263.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -561.0,
+      1421.0,
+      55.0
+     ],
+     "b": [
+      -183.0,
+      1322.0,
+      54.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -561.0,
+      1421.0,
+      55.0
+     ],
+     "b": [
+      -221.0,
+      1156.0,
+      54.0
+     ],
+     "construction": false
+    },
+    {
+     "a": [
+      -183.0,
+      1322.0,
+      54.0
+     ],
+     "b": [
+      -221.0,
+      1156.0,
+      54.0
+     ],
+     "construction": false
+    }
+   ],
+   "arcs": [],
+   "points": [
+    [
+     539.0,
+     -109.0,
+     306.0
+    ],
+    [
+     263.0,
+     -218.0,
+     256.0
+    ],
+    [
+     263.0,
+     -17.0,
+     247.0
+    ],
+    [
+     584.0,
+     -131.0,
+     55.0
+    ],
+    [
+     212.0,
+     -3.0,
+     43.0
+    ],
+    [
+     212.0,
+     -238.0,
+     43.0
+    ],
+    [
+     521.0,
+     1421.0,
+     305.0
+    ],
+    [
+     218.0,
+     1342.0,
+     255.0
+    ],
+    [
+     262.0,
+     1220.0,
+     263.0
+    ],
+    [
+     561.0,
+     1421.0,
+     55.0
+    ],
+    [
+     183.0,
+     1322.0,
+     54.0
+    ],
+    [
+     221.0,
+     1156.0,
+     54.0
+    ],
+    [
+     -539.0,
+     -109.0,
+     306.0
+    ],
+    [
+     -263.0,
+     -218.0,
+     256.0
+    ],
+    [
+     -263.0,
+     -17.0,
+     247.0
+    ],
+    [
+     -584.0,
+     -131.0,
+     55.0
+    ],
+    [
+     -212.0,
+     -3.0,
+     43.0
+    ],
+    [
+     -212.0,
+     -238.0,
+     43.0
+    ],
+    [
+     -521.0,
+     1421.0,
+     305.0
+    ],
+    [
+     -218.0,
+     1342.0,
+     255.0
+    ],
+    [
+     -262.0,
+     1220.0,
+     263.0
+    ],
+    [
+     -561.0,
+     1421.0,
+     55.0
+    ],
+    [
+     -183.0,
+     1322.0,
+     54.0
+    ],
+    [
+     -221.0,
+     1156.0,
+     54.0
+    ],
+    [
+     620.0,
+     -121.0,
+     171.0
+    ],
+    [
+     596.0,
+     1420.0,
+     171.0
+    ],
+    [
+     -620.0,
+     -121.0,
+     171.0
+    ],
+    [
+     -596.0,
+     1420.0,
+     171.0
+    ]
+   ],
+   "other": {}
+  }
+ ],
+ "ref_points": [],
+ "ref_axes": [],
+ "coord_systems": [],
+ "errors": []
+}

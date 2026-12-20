@@ -1,0 +1,270 @@
+{
+ "rack_eye_half_mm": 120.5,
+ "target_ackermann_pct": 100.0,
+ "steering_2027": {
+  "tro_height_along_kingpin_mm": 40.0,
+  "steer_arm_length_mm": 80.0,
+  "steer_arm_angle_deg": -12.0,
+  "rack_x_mm": 30.0,
+  "rack_z_mm": 157.3915
+ },
+ "windows": {
+  "rack_x": [
+   -80.0,
+   80.0
+  ],
+  "rack_z": [
+   50.0,
+   180.0
+  ]
+ },
+ "candidates": {
+  "ahead/2027_angle": {
+   "rack_x_mm": -57.093500000000006,
+   "rack_z_mm": 155.637,
+   "steer_arm_angle_deg": -12.0,
+   "tri_iso": [
+    57.0935,
+    120.5,
+    155.6371
+   ],
+   "tro_iso": [
+    84.524,
+    592.1523,
+    185.3823
+   ],
+   "tie_rod_mm": 473.38,
+   "ackermann_grid": {},
+   "kpis": {
+    "front.scrub_L": {
+     "label": "Scrub radius (L)",
+     "value": 18.124523947739135,
+     "unit": "mm",
+     "band": [
+      5.0,
+      25.0
+     ]
+    },
+    "front.trail_L": {
+     "label": "Mechanical trail (L)",
+     "value": 21.972908366533865,
+     "unit": "mm",
+     "band": [
+      10.0,
+      35.0
+     ]
+    },
+    "front.uca_lca_ratio": {
+     "label": "UCA / LCA (front view)",
+     "value": 0.7455750428574072,
+     "unit": "-",
+     "band": [
+      0.55,
+      0.98
+     ]
+    },
+    "front.tie_rod_len": {
+     "label": "Tie rod / toe link",
+     "value": 473.38473204379943,
+     "unit": "mm",
+     "band": null
+    },
+    "steering.arm_L": {
+     "label": "Steering arm length (L)",
+     "value": 80.00000000000001,
+     "unit": "mm",
+     "band": null
+    },
+    "steering.tie_rod": {
+     "label": "Front tie rod length",
+     "value": 473.38473204379943,
+     "unit": "mm",
+     "band": [
+      150.0,
+      350.0
+     ]
+    },
+    "steering.rack_z": {
+     "label": "Rack height (tie-rod inboard z)",
+     "value": 155.63713283209486,
+     "unit": "mm",
+     "band": [
+      50.0,
+      180.0
+     ]
+    },
+    "steering.rack_x": {
+     "label": "Rack station (inboard x, rearward +)",
+     "value": -57.093500000000006,
+     "unit": "mm",
+     "band": [
+      -80.0,
+      80.0
+     ]
+    },
+    "front.bump_steer": {
+     "label": "Bump steer, linear (per side)",
+     "value": -1.8299655145498658e-05,
+     "unit": "deg/mm",
+     "band": [
+      -0.005,
+      0.005
+     ]
+    },
+    "front.bump_steer_peak": {
+     "label": "Bump steer, peak |toe| (per side)",
+     "value": 0.1803882091597251,
+     "unit": "deg",
+     "band": [
+      0.0,
+      0.3
+     ]
+    },
+    "front.toe_full_bump": {
+     "label": "Toe change at +25 mm (per side)",
+     "value": -0.1803882091597251,
+     "unit": "deg",
+     "band": null
+    },
+    "steering.rack_per_deg": {
+     "label": "Rack travel per wheel degree",
+     "value": 1.3656597003473787,
+     "unit": "mm/deg",
+     "band": null
+    },
+    "steering.ratio": {
+     "label": "Steering ratio, on-centre (SW : road wheel)",
+     "value": 4.890408567562843,
+     "unit": ":1",
+     "band": [
+      3.0,
+      7.0
+     ]
+    },
+    "steering.rack_per_rev": {
+     "label": "Rack travel per pinion revolution",
+     "value": 100.53096491487338,
+     "unit": "mm/rev",
+     "band": null
+    },
+    "steering.max_steer_inner": {
+     "label": "Max steer, inner wheel",
+     "value": 31.089920202849463,
+     "unit": "deg",
+     "band": null
+    },
+    "steering.max_steer_outer": {
+     "label": "Max steer, outer wheel",
+     "value": 27.299466554566244,
+     "unit": "deg",
+     "band": null
+    },
+    "steering.turn_radius_outer": {
+     "label": "Outer front wheel path radius at lock",
+     "value": 3.3599243319323464,
+     "unit": "m",
+     "band": null
+    },
+    "steering.turn_radius_outermost": {
+     "label": "Outermost point path radius at lock",
+     "value": 3.4641462006356156,
+     "unit": "m",
+     "band": [
+      0.0,
+      4.5
+     ]
+    },
+    "steering.sw_lock": {
+     "label": "Steering-wheel angle lock-to-centre",
+     "value": 136.0774763435705,
+     "unit": "deg",
+     "band": null
+    },
+    "steering.ratio_overall": {
+     "label": "Steering ratio, overall (SW lock : mean wheel lock)",
+     "value": 4.661034612640047,
+     "unit": ":1",
+     "band": null
+    },
+    "steering.effort_kp_moment": {
+     "label": "Kingpin moment per wheel",
+     "value": 19.804081717144935,
+     "unit": "N·m",
+     "band": null
+    },
+    "steering.effort_rack_force": {
+     "label": "Rack force (both wheels), on-centre",
+     "value": 506.1970141028111,
+     "unit": "N",
+     "band": null
+    },
+    "steering.effort_sw_torque": {
+     "label": "Steering-wheel torque, on-centre",
+     "value": 8.099152225644978,
+     "unit": "N·m",
+     "band": [
+      0.0,
+      10.0
+     ]
+    },
+    "steering.effort_rim_force": {
+     "label": "Rim force, on-centre",
+     "value": 57.851087326035554,
+     "unit": "N",
+     "band": null
+    },
+    "steering.effort_sw_torque_max": {
+     "label": "Steering-wheel torque, max over the stroke",
+     "value": 9.266074703266233,
+     "unit": "N·m",
+     "band": [
+      0.0,
+      10.0
+     ]
+    },
+    "steering.ackermann": {
+     "label": "Ackermann at 10° outer",
+     "value": 26.50464356243658,
+     "unit": "%",
+     "band": [
+      60.0,
+      120.0
+     ]
+    },
+    "steering.ackermann_inner_error": {
+     "label": "Inner wheel vs that construction at 10° outer",
+     "value": -1.1991352689872432,
+     "unit": "deg",
+     "band": null
+    },
+    "steering.rod_end": {
+     "label": "Worst tie-rod swing (bump × steer)",
+     "value": 4.9299626037729025,
+     "unit": "deg",
+     "band": [
+      0.0,
+      12.0
+     ]
+    },
+    "steering.rod_end_inner": {
+     "label": "Tie rod rod end, inner: misalignment (max)",
+     "value": 7.857196089817332,
+     "unit": "deg",
+     "band": [
+      0.0,
+      12.0
+     ]
+    },
+    "steering.rod_end_outer": {
+     "label": "Tie rod rod end, outer: misalignment (max)",
+     "value": 7.699852738199873,
+     "unit": "deg",
+     "band": [
+      0.0,
+      12.0
+     ]
+    }
+   }
+  }
+ }
+}

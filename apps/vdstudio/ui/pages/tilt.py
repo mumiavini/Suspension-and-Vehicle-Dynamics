@@ -10,17 +10,20 @@ import pyqtgraph as pg
 from PySide6 import QtCore, QtWidgets
 
 from ...engine.geometry import CarGeometry
-from ...engine.tilt import TiltInputs, TiltResult, tilt_table
+from ...engine.tilt import SpringSag, TiltInputs, TiltResult, spring_sag, tilt_table
 from .. import fields, theme
 from ..widgets import ParamForm, SimpleTable, banner, pen, plot, scroll
 from .base import Page
 
 SCOPE = ("Quasi-static. Tips about the line through the two downhill contact patches, taken "
          "at the CG station. Body roll uses the roll gradient (design_intent) on the sin θ "
-         "lateral load and moves the sprung CG d·φ downhill. NOT modelled (no wheel rates, no "
-         "tyre data): the springs extending under the cos θ normal load and the tyres' side "
-         "deflection -- set them below to see their effect. One uphill wheel lifting is not "
-         "the tip: the car stands on three wheels until the tip angle.")
+         "lateral load and moves the sprung CG d·φ downhill. The springs extend under the "
+         "cos θ normal load and lift the body sag·(1 − cos θ) (fitted springs at the rocker's "
+         "ride motion ratio, linear); a corner at its droop limit is held, and heave and roll "
+         "are then solved together. NOT modelled (no tyre data): the tyres' radial and side "
+         "deflection and jacking from the roll centres -- set them below to see their effect. "
+         "One uphill wheel lifting is not the tip: the car stands on three wheels until the "
+         "tip angle.")
 CORNERS = ("FL", "FR", "RL", "RR")
 
 
@@ -32,6 +35,7 @@ class TiltPage(Page):
 
     def __init__(self, ctrl) -> None:
         super().__init__(ctrl)
+        self._sag = SpringSag(error="no geometry yet")
         split = QtWidgets.QSplitter(QtCore.Qt.Horizontal)
         self.root.addWidget(split, 1)
 
@@ -47,9 +51,9 @@ class TiltPage(Page):
                 ("roll_stiffness_front_share", "Roll stiffness, front share", 0, 1, 0.05, 0.5,
                  "-", "Springs + anti-roll bars, front / total (design_intent). Decides which "
                       "uphill wheel lifts first; not the tip angle."),
-                ("cg_rise_mm", "CG rise on the table", 0, 100, 1, 0, "mm",
-                 "The normal load drops to cos θ, so the springs extend and the body rises. "
-                 "Needs the wheel rates to compute."),
+                ("cg_rise_mm", "Extra CG rise on the table", 0, 100, 1, 0, "mm",
+                 "On top of the springs' rise (computed): the tyres growing as they unload, "
+                 "jacking from the roll centres. Needs tyre data to compute."),
                 ("lateral_shift_mm", "Extra CG shift downhill", 0, 100, 1, 0, "mm",
                  "Tyre side deflection, lateral compliance. Needs tyre data to compute.")):
             sb = QtWidgets.QDoubleSpinBox()
@@ -65,6 +69,28 @@ class TiltPage(Page):
             lab_w.setToolTip(tip)
             form.addRow(lab_w, sb)
             self.inp[key] = sb
+        # droop limit per axle: wheel droop from ride where the uphill corner stops (a
+        # limiter); the minimum is the "none" sentinel = the damper's full extension only
+        self.droop: dict[str, QtWidgets.QDoubleSpinBox] = {}
+        for ax in ("front", "rear"):
+            sb = QtWidgets.QDoubleSpinBox()
+            sb.setRange(-1.0, 80.0)
+            sb.setSingleStep(1.0)
+            sb.setDecimals(1)
+            sb.setValue(-1.0)
+            sb.setSuffix(" mm")
+            sb.setSpecialValueText("none (damper full extension)")
+            sb.setKeyboardTracking(False)
+            tip = ("Wheel droop from ride height at which the uphill corner stops (a droop "
+                   "limiter). Once there, that side cannot rise, and the body rolls less "
+                   "(heave and roll are solved together). Must be how the car races. Needs the "
+                   "springs (a rocker drawn).")
+            sb.setToolTip(tip)
+            sb.valueChanged.connect(lambda _v: self._run())
+            lab_w = QtWidgets.QLabel(f"Droop limit, {ax}")
+            lab_w.setToolTip(tip)
+            form.addRow(lab_w, sb)
+            self.droop[ax] = sb
         ll.addWidget(box)
         self.verdict = QtWidgets.QLabel("")
         self.verdict.setWordWrap(True)
@@ -119,10 +145,19 @@ class TiltPage(Page):
         ks = self.ctrl.static
         return {"front": ks.value("front.rc_static"), "rear": ks.value("rear.rc_static")}
 
+    def _droop_limit(self) -> tuple[float, float] | None:
+        """The page's droop limits; None when neither is set or there are no springs."""
+        v = [self.droop[ax].value() for ax in ("front", "rear")]
+        if not self._sag.ok or all(x < 0 for x in v):
+            return None
+        return tuple(math.inf if x < 0 else x for x in v)  # type: ignore[return-value]
+
     def _inputs(self, **over) -> TiltInputs:
         veh = self.ctrl.project.vehicle
         kw = {"angle_deg": veh.tilt_test_angle_deg,
               "roll_gradient_deg_per_g": veh.target_roll_gradient_deg_per_g,
+              "springs": self._sag if self._sag.ok else None,
+              "droop_limit_mm": self._droop_limit(),
               **{k: sb.value() for k, sb in self.inp.items()}}
         kw.update(over)
         return TiltInputs(**kw)
@@ -133,13 +168,20 @@ class TiltPage(Page):
         if geo is None:
             return
         rc = self._rc()
+        self._sag = spring_sag(geo)
         try:
             r = tilt_table(geo, rc, self._inputs())
         except (ValueError, RuntimeError) as exc:
             self._clear(f"Failed: {html.escape(str(exc))}")
             return
-        self.warn.setVisible(bool(r.notes))
-        self.warn.label.setText("<br>".join(html.escape(n) for n in r.notes))
+        notes = list(r.notes)
+        if not self._sag.ok:
+            notes.insert(0, f"Springs not included ({self._sag.error}): the body is rigid in "
+                            "heave, so the tip angle is overstated.")
+            if any(sb.value() >= 0 for sb in self.droop.values()):
+                notes.insert(1, "Droop limit ignored: it needs the springs.")
+        self.warn.setVisible(bool(notes))
+        self.warn.label.setText("<br>".join(html.escape(n) for n in notes))
         self._show(r)
         self._draw_view(geo, r)
         self._draw_fz(geo, rc, r)
@@ -171,13 +213,24 @@ class TiltPage(Page):
         lift = ("none below 89°" if r.first_lift is None else
                 f"{r.first_lift[0]} at {r.first_lift[1]:.2f}°")
         self.summary.set_rows([
-            ["Tip angle (with body roll)", f"{r.tip_angle_deg:.2f}°"],
+            ["Tip angle (body roll + springs)", f"{r.tip_angle_deg:.2f}°"],
             ["Tip angle, rigid car", f"{r.tip_angle_rigid_deg:.2f}°"],
             [f"Margin to {ang:g}°", f"{m:+.2f}°"],
             ["First uphill wheel lift", lift],
             [f"Body roll at {ang:g}°", f"{r.roll_deg:.2f}°"],
             [f"CG shift downhill at {ang:g}°", f"{r.cg_shift_mm:.1f} mm"],
-            ["CG height used", f"{r.cg_height_mm:.1f} mm"],
+            [f"CG rise from the springs at {ang:g}°",
+             f"{r.spring_rise_mm:.1f} mm" if self._sag.ok else "not included"],
+            ["Wheel rates used (ride MR)",
+             f"F {self._sag.wheel_rate_n_mm['front']:.1f} / R "
+             f"{self._sag.wheel_rate_n_mm['rear']:.1f} N/mm" if self._sag.ok else "—"],
+            [f"Body heave at {ang:g}°",
+             f"F {r.heave_mm['front']:+.1f} / R {r.heave_mm['rear']:+.1f} mm"
+             + ("" if not any(r.topped_out.values()) else
+                " (held: " + ", ".join(a for a, h in r.topped_out.items() if h) + ")")],
+            [f"Uphill wheel droop at {ang:g}° (heave + roll)",
+             f"F {r.uphill_droop_mm['front']:.1f} / R {r.uphill_droop_mm['rear']:.1f} mm"],
+            [f"CG height at {ang:g}°", f"{r.cg_height_mm:.1f} mm"],
             [f"CG height that tips exactly at {ang:g}°", f"{r.max_cg_height_mm:.1f} mm"],
             ["Tipping line from the centreline (CG station)", f"{r.tip_line_mm:.1f} mm"],
             ["Roll arm d / sprung fraction", f"{r.roll_arm_mm:.1f} mm / "
@@ -272,7 +325,7 @@ class TiltPage(Page):
             ys = [tilt_table(geo, rc, self._inputs(cg_height_mm=float(h), cg_rise_mm=rise))
                   .tip_angle_deg for h in hs]
             p.plot(hs, ys, pen=pen(i, 2.5 if rise == rise_now else 1.5),
-                   name=f"CG rise {rise:g} mm" + (" (on page)" if rise == rise_now else ""))
+                   name=f"extra rise {rise:g} mm" + (" (on page)" if rise == rise_now else ""))
         p.addItem(pg.InfiniteLine(r.inputs.angle_deg, angle=0,
                                   pen=pg.mkPen(t.bad, style=QtCore.Qt.DashLine)))
         p.addItem(pg.InfiniteLine(h0, angle=90, pen=pg.mkPen(t.text_muted),

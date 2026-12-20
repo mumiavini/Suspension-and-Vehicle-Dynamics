@@ -5,6 +5,9 @@ writes `<model>_survey.json` and an isometric `.png` here: the model's sketches,
 reference geometry and bounding boxes in its own frame, in mm. Analysed by
 anyone, without SolidWorks. See `docs/VD_STUDIO.md`, "Checking the chassis CAD".
 
+The new chassis, `Xasis 35`, and its suspension points report live in
+`Xasis 35/` (see its README). Everything below was built on `Xasis 33.3`.
+
 ## Concepts X, Y and Z (layouts to compare, not the team project)
 
 The three layouts of `projects/rocker_concepts/concept_xyz.md`, each with its
@@ -39,6 +42,23 @@ Regenerate with, for example,
 `uv run python scripts/export_suspension_solids.py --project projects/FSAE_2027_rocker_concept_Y.vdproj.json --name suspension_Y_solids --reservoir front=1,120 rear=-1,0`
 and `scripts/export_suspension_assembly.py` with the same `--project` and
 `--reservoir`, plus `--name suspension_Y_assembly --asm-name SUSP_Y`.
+
+## Concept W (front on top of the box, like the Schanzer SR 26)
+
+`suspension_W_assembly_Xasis_33.3.bas` (top assembly and default folder
+`SUSP_W`) and `suspension_W_solids_*.bas`, from
+`projects/FSAE_2027_rocker_concept_W.vdproj.json` (report:
+`projects/rocker_concepts/concept_w.md`). Front W: steep pushrod from the LCA
+to rockers at the top of the box sides, coil-overs straight across the car on top,
+eyes facing each other on a bracket off the front hoop's top bar; rear R1 as
+concept X. Run and open it like the X, Y, Z macros above. Regenerate with
+`--project projects/FSAE_2027_rocker_concept_W.vdproj.json --reservoir front=1,0 rear=1,0`
+and `--name suspension_W_solids`, or `--name suspension_W_assembly --asm-name SUSP_W`.
+
+Concept W2 is W with the pushrod on the UCA instead of the LCA (a short rod from the
+top of the UCA up to the rocker): `suspension_W2_assembly_Xasis_33.3.bas` (folder
+`SUSP_W2`) and `suspension_W2_solids_*.bas`, same `--reservoir front=1,0 rear=1,0`,
+from `projects/FSAE_2027_rocker_concept_W2.vdproj.json`.
 
 ## Suspension solids for SolidWorks (concept GH: front of G, rear of H)
 

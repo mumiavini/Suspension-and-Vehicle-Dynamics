@@ -1,0 +1,119 @@
+{
+ "frame": "Xasis 35 chassis CAD frame (X+ right, Y+ rearward, Z+ down), mm; left corners, the right ones mirror X",
+ "rule": "everything from CAD (designer, 2026-12-20)",
+ "team_sketch_translation_mm": [
+  0.0,
+  9.1935,
+  1.1976
+ ],
+ "loaded_radius_mm": 252.6,
+ "static_camber_deg": -1.5,
+ "corners": {
+  "FL": {
+   "points": {
+    "UCA_OUT": [
+     -539.0,
+     -99.8065,
+     -304.8024
+    ],
+    "UCA_IN_FRONT": [
+     -280.0,
+     -202.09,
+     -257.883
+    ],
+    "UCA_IN_REAR": [
+     -280.0,
+     -13.47,
+     -249.433
+    ],
+    "LCA_OUT": [
+     -584.0,
+     -121.8065,
+     -53.8024
+    ],
+    "LCA_IN_FRONT": [
+     -230.0,
+     -223.63,
+     -42.383
+    ],
+    "LCA_IN_REAR": [
+     -230.0,
+     -0.0,
+     -42.383
+    ],
+    "WHEEL_CENTER": [
+     -620.0,
+     -111.8065,
+     -169.8024
+    ]
+   },
+   "sources": {
+    "UCA_OUT": "cad: team assembly (PDF point, Mont_SuspDia sketch susp)",
+    "UCA_IN_FRONT": "cad: chassis pickup node (PSD / PST)",
+    "UCA_IN_REAR": "cad: chassis pickup node (PSD / PST)",
+    "LCA_OUT": "cad: team assembly (PDF point, Mont_SuspDia sketch susp)",
+    "LCA_IN_FRONT": "cad: chassis pickup node (PSD / PST)",
+    "LCA_IN_REAR": "cad: chassis pickup node (PSD / PST)",
+    "WHEEL_CENTER": "cad: team assembly (PDF wheel centre)"
+   }
+  },
+  "RL": {
+   "points": {
+    "UCA_OUT": [
+     -521.0,
+     1430.1935,
+     -303.8024
+    ],
+    "UCA_IN_FRONT": [
+     -280.0,
+     1223.0,
+     -262.383
+    ],
+    "UCA_IN_REAR": [
+     -234.6455,
+     1348.7556,
+     -254.1367
+    ],
+    "LCA_OUT": [
+     -561.0,
+     1430.1935,
+     -53.8024
+    ],
+    "LCA_IN_FRONT": [
+     -239.0,
+     1159.0,
+     -53.383
+    ],
+    "LCA_IN_REAR": [
+     -201.0,
+     1325.0,
+     -53.383
+    ],
+    "WHEEL_CENTER": [
+     -596.0,
+     1429.1935,
+     -169.8024
+    ]
+   },
+   "sources": {
+    "UCA_OUT": "cad: team assembly (PDF point, Mont_SuspDia sketch susp)",
+    "UCA_IN_FRONT": "cad: chassis pickup node (PSD / PST)",
+    "UCA_IN_REAR": "cad: chassis pickup node (PSD / PST)",
+    "LCA_OUT": "cad: team assembly (PDF point, Mont_SuspDia sketch susp)",
+    "LCA_IN_FRONT": "cad: chassis pickup node (PSD / PST)",
+    "LCA_IN_REAR": "cad: chassis pickup node (PSD / PST)",
+    "WHEEL_CENTER": "cad: team assembly (PDF wheel centre)"
+   }
+  }
+ },
+ "notes": [
+  "FL UCA pivot_1: node PSD [-280.0, -202.09, -257.88] 18.5 mm from the team-placed PDF pivot (next node 22.8 mm)",
+  "FL UCA pivot_2: node PSD [-280.0, -13.47, -249.43] 18.3 mm from the team-placed PDF pivot (next node 21.6 mm)",
+  "FL LCA pivot_1: node PSD [-230.0, -0.0, -42.38] 19.0 mm from the team-placed PDF pivot (next node 22.3 mm)",
+  "FL LCA pivot_2: node PSD [-230.0, -223.63, -42.38] 18.7 mm from the team-placed PDF pivot (next node 68.2 mm)",
+  "RL UCA pivot_1: node PST [-234.65, 1348.76, -254.14] 16.8 mm from the team-placed PDF pivot (next node 19.0 mm)",
+  "RL UCA pivot_2: node PST [-280.0, 1223.0, -262.38] 19.0 mm from the team-placed PDF pivot (next node 72.5 mm)",
+  "RL LCA pivot_1: node PST [-201.0, 1325.0, -53.38] 19.0 mm from the team-placed PDF pivot (next node 173.1 mm)",
+  "RL LCA pivot_2: node PST [-239.0, 1159.0, -53.38] 19.0 mm from the team-placed PDF pivot (next node 20.9 mm)"
+ ]
+}
