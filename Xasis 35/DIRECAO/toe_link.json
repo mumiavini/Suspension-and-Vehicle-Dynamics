@@ -5,25 +5,25 @@
   -29.4627,
   54.6
  ],
- "z_null_mm": 170.6613,
- "z_built_mm": 171.0,
+ "z_null_mm": 177.7193,
+ "z_built_mm": 178.0,
  "iso_left": {
   "inboard": [
-   -1442.4,
-   183.0,
-   171.0
+   -1436.8065,
+   201.0,
+   178.0
   ],
   "outboard": [
-   -1596.5472,
+   -1597.1472,
    523.685,
-   183.3018
+   189.9018
   ]
  },
- "link_length_mm": 374.14,
- "plan_view_sweep_deg": 24.34,
+ "link_length_mm": 360.52,
+ "plan_view_sweep_deg": 26.42,
  "outboard_behind_axle_mm": 56.15,
- "inboard_above_lca_rear_mm": 42.0,
- "clearance_to_lca_rear_leg_centreline_mm": 42.0,
+ "inboard_above_lca_rear_mm": 41.82,
+ "clearance_to_lca_rear_leg_centreline_mm": 41.82,
  "kpis": {
   "rear.toe_L": {
    "label": "Toe per side (L)",
@@ -39,13 +39,13 @@
   },
   "rear.tie_rod_len": {
    "label": "Tie rod / toe link",
-   "value": 374.13760650560994,
+   "value": 360.52238413290496,
    "unit": "mm",
    "band": null
   },
   "rear.toe_link_rod_end_inner": {
    "label": "Toe link rod end, inner: misalignment (max)",
-   "value": 5.544503399100118,
+   "value": 5.683622069216808,
    "unit": "deg",
    "band": [
     0.0,
@@ -54,7 +54,7 @@
   },
   "rear.toe_link_rod_end_outer": {
    "label": "Toe link rod end, outer: misalignment (max)",
-   "value": 4.69785676652596,
+   "value": 4.797770816812473,
    "unit": "deg",
    "band": [
     0.0,
@@ -63,7 +63,7 @@
   },
   "rear.bump_steer": {
    "label": "Bump steer, linear (per side)",
-   "value": 0.0007971987744068319,
+   "value": 0.0006834296684996953,
    "unit": "deg/mm",
    "band": [
     -0.005,
@@ -72,7 +72,7 @@
   },
   "rear.bump_steer_peak": {
    "label": "Bump steer, peak |toe| (per side)",
-   "value": 0.04161531559208037,
+   "value": 0.04029125530735046,
    "unit": "deg",
    "band": [
     0.0,
@@ -81,13 +81,13 @@
   },
   "rear.toe_full_bump": {
    "label": "Toe change at +25 mm (per side)",
-   "value": 0.04161531559208037,
+   "value": 0.04029125530735046,
    "unit": "deg",
    "band": null
   },
   "rear.toe_full_droop": {
    "label": "Toe change at −25 mm (per side)",
-   "value": 0.0021118076886753137,
+   "value": 0.006460720355072223,
    "unit": "deg",
    "band": null
   }
@@ -110,38 +110,38 @@
  "chassis": {
   "tli": {
    "RL": [
-    -183.0,
-    1322.0,
-    -96.0
+    -201.0,
+    1325.0,
+    -95.2024
    ],
    "RR": [
-    183.0,
-    1322.0,
-    -96.0
+    201.0,
+    1325.0,
+    -95.2024
    ]
   },
   "tlo": {
    "RL": [
     -523.685,
-    1476.1472,
-    -108.3018
+    1485.3407,
+    -107.1042
    ],
    "RR": [
     523.685,
-    1476.1472,
-    -108.3018
+    1485.3407,
+    -107.1042
    ]
   },
   "arm_base": {
    "RL": [
     -551.7532,
-    1421.0,
-    -112.7927
+    1430.1935,
+    -111.5951
    ],
    "RR": [
     551.7532,
-    1421.0,
-    -112.7927
+    1430.1935,
+    -111.5951
    ]
   }
  }

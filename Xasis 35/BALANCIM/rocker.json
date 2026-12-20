@@ -5,24 +5,24 @@
   "mount_s_mm": 50.0,
   "rod_arm_mm": 75.0,
   "damper_clock_deg": 5.0,
-  "damper_arm_mm": 62.74,
-  "arms_apart_deg": 142.7,
-  "eye_to_eye_on_plate_mm": 130.55,
-  "rod_mm": 310.98,
+  "damper_arm_mm": 63.21,
+  "arms_apart_deg": 142.9,
+  "eye_to_eye_on_plate_mm": 131.08,
+  "rod_mm": 310.45,
   "mr_droop_ride_bump": [
-   0.5309,
+   0.5345,
    0.506,
-   0.4612
+   0.4588
   ],
-  "mr_change_pct": -13.8,
-  "damper_ride_mm": 191.21,
-  "droop_margin_mm": 10.08,
-  "bump_margin_mm": 10.72,
+  "mr_change_pct": -15.0,
+  "damper_ride_mm": 191.18,
+  "droop_margin_mm": 10.05,
+  "bump_margin_mm": 10.74,
   "rod_angle_max_deg": 13.4,
-  "damper_angle_max_deg": 22.9,
-  "psi_abs_max_deg": 17.2,
-  "rod_per_damper_ride": 0.833,
-  "damper_end_moved_mm": 17.54,
+  "damper_angle_max_deg": 22.7,
+  "psi_abs_max_deg": 17.1,
+  "rod_per_damper_ride": 0.84,
+  "damper_end_moved_mm": 17.39,
   "rocker_axis": [
    1.0,
    0.0028,
@@ -32,9 +32,9 @@
  "corners": {
   "FL": {
    "rod_mount": [
-    -493.8709,
-    -110.9219,
-    -271.5985
+    -493.871,
+    -110.9224,
+    -270.8125
    ],
    "rocker_pivot": [
     -253.4232,
@@ -42,26 +42,26 @@
     -60.6071
    ],
    "rocker_rod": [
-    -314.7285,
-    -109.2938,
-    -17.4056
+    -314.6655,
+    -109.2921,
+    -17.3162
    ],
    "rocker_damper": [
-    -234.5563,
-    -110.3776,
-    -120.4354
+    -234.2799,
+    -110.3836,
+    -120.8468
    ],
    "damper_chassis": [
-    -47.8836,
-    -110.5494,
-    -79.0409
+    -47.7245,
+    -110.5498,
+    -79.045
    ]
   },
   "FR": {
    "rod_mount": [
-    493.8709,
-    -110.9219,
-    -271.5985
+    493.871,
+    -110.9224,
+    -270.8125
    ],
    "rocker_pivot": [
     253.4232,
@@ -69,19 +69,19 @@
     -60.6071
    ],
    "rocker_rod": [
-    314.7285,
-    -109.2938,
-    -17.4056
+    314.6655,
+    -109.2921,
+    -17.3162
    ],
    "rocker_damper": [
-    234.5563,
-    -110.3776,
-    -120.4354
+    234.2799,
+    -110.3836,
+    -120.8468
    ],
    "damper_chassis": [
-    47.8836,
-    -110.5494,
-    -79.0409
+    47.7245,
+    -110.5498,
+    -79.045
    ]
   }
  },

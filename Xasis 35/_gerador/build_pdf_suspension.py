@@ -55,6 +55,8 @@ from win32com.client import VARIANT
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FOLDER = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+import x35geo  # noqa: E402
 POINTS = os.path.join(FOLDER, "pdf_points.json")
 CHASSIS = os.path.join(FOLDER, "Xasis 35.SLDPRT")
 PART = os.path.join(FOLDER, "SUSP_PDF.SLDPRT")
@@ -137,15 +139,16 @@ def to_chassis(p):
 
 
 def load_points():
-    """{arm id: {tip, pivot_1, pivot_2}} and {corner: wheel centre}, all four corners, chassis frame."""
-    d = json.load(open(POINTS, encoding="utf-8"))
+    """{arm id: {tip, pivot_1, pivot_2}} and {corner: wheel centre}, all four corners, chassis frame.
+    Since 2026-12-20 from ``x35geo`` (the hardpoints from CAD: chassis pickup nodes, the PDF's
+    ball joints and wheel centres as the team placed them); pivot_1 = front, pivot_2 = rear."""
     arms, wheels = {}, {}
-    for aid, pts in d["arms"].items():
-        for side, sx in (("L", 1), ("R", -1)):  # the PDF's mirror rule: x -> -x
-            arms[aid[0] + side + aid[2:]] = {k: to_chassis((sx * v[0], v[1], v[2])) for k, v in pts.items()}
-    for cid, wc_ in d["wheel_centres"].items():
-        for side, sx in (("L", 1), ("R", -1)):
-            wheels[cid[0] + side] = to_chassis((sx * wc_[0], wc_[1], wc_[2]))
+    for cid in ("FL", "FR", "RL", "RR"):
+        for arm in ("UCA", "LCA"):
+            arms[f"{cid}_{arm}"] = {k: tuple(float(v) for v in x35geo.P(cid, n)) for k, n in
+                                    (("tip", f"{arm}_OUT"), ("pivot_1", f"{arm}_IN_FRONT"),
+                                     ("pivot_2", f"{arm}_IN_REAR"))}
+        wheels[cid] = tuple(float(v) for v in x35geo.P(cid, "WHEEL_CENTER"))
     return arms, wheels
 
 
@@ -256,8 +259,7 @@ class Build:
         U = arms[f"{cid}_UCA"]["tip"]
         L = arms[f"{cid}_LCA"]["tip"]
         W = wc_
-        out = -1.0 if W[0] < 0 else 1.0                    # outboard along chassis X
-        a = (out, 0.0, 0.0)
+        a = tuple(float(v) for v in x35geo.outboard(cid))  # spindle: outboard, with the static camber
         k = [u - l for u, l in zip(U, L)]
         kl = math.sqrt(sum(v * v for v in k))
         k = [v / kl for v in k]                            # kingpin direction, lower -> upper
@@ -360,10 +362,10 @@ class Build:
         return c
 
     def add_wheel(self, cid, centre_mm, title):
-        """Wheel with P_CENTER on the wheel centre, part +Y (hub face) outboard, 0 camber / toe."""
-        out = -1.0 if centre_mm[0] < 0 else 1.0           # chassis X+ is the car's right
-        y = [out, 0.0, 0.0]                                # part +Y -> outboard
-        z = [0.0, 0.0, -1.0]                               # part +Z -> up (chassis Z+ is down)
+        """Wheel with P_CENTER on the wheel centre, part +Y (hub face) outboard, with the static
+        camber (x35geo), 0 toe."""
+        y = [float(v) for v in x35geo.outboard(cid)]       # part +Y -> outboard (cambered)
+        z = [float(v) for v in x35geo.wheel_up(cid)]       # part +Z -> up in the wheel plane
         x = [y[1] * z[2] - y[2] * z[1], y[2] * z[0] - y[0] * z[2], y[0] * z[1] - y[1] * z[0]]  # y x z
         c = [v * MM for v in centre_mm]
         origin = [cv - WHEEL_CENTER_Y_MM * MM * yv for cv, yv in zip(c, y)]  # local (0, yc, 0) -> c

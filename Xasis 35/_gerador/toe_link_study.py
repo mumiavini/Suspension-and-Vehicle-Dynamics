@@ -17,8 +17,9 @@ upright: it is expressed in the 2027 upright's own frame (lower ball joint; king
 wheel centre) and rebuilt in the PDF upright's frame. The inboard point goes on the PDF's
 LCA_IN_REAR in X and Y, and its Z is solved for zero linear bump steer exactly as in 2027.
 
-Geometry: ``projects/FSAE_2027_pdf_report_points.vdproj.json`` (the PDF points in ISO 8855,
-x = -Y_pdf - 120.4, y = X_pdf, z = Z_pdf + 75; ground at z = 0). Solver: VD Studio's engine
+Geometry (2026-12-20): ``x35geo`` -- the hardpoints from CAD (inboard pivots on the chassis
+nodes, so the inboard toe-link point sits on the chassis LCA rear node), ISO 8855, ground at z = 0
+with the 252.6 mm loaded radius. Solver: VD Studio's engine
 (DWSolver). Writes ``..\DIRECAO\toe_link.json`` in the chassis frame and prints the checks.
 
 Usage:  python toe_link_study.py
@@ -34,12 +35,15 @@ from scipy.optimize import brentq
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import x35geo  # noqa: E402
 
 from apps.vdstudio.engine import geometry as G  # noqa: E402
 from apps.vdstudio.engine import kpis as K  # noqa: E402
 from apps.vdstudio.engine.project import load_project  # noqa: E402
 
-PROJECT = REPO / "projects" / "FSAE_2027_pdf_report_points.vdproj.json"
+PROJECT = x35geo.PROJECT
 TEAM_2027 = REPO / "projects" / "FSAE_2027.vdproj.json"
 OUT = REPO / "Xasis 35" / "DIRECAO" / "toe_link.json"
 Z_BRACKET = (140.0, 200.0)          # geometry_summary.toe_link_z_for_zero_bump_steer
@@ -140,9 +144,10 @@ def main():
                            "bump_steer_peak": k27["rear.bump_steer_peak"]["value"]},
     }
 
-    # chassis frame for the CAD: ISO -> chassis (x, y, z) -> (-y, -x - 120.4, 75 - z)
+    # chassis frame for the CAD
     def ch(p, sy=1.0):
-        return [round(-sy * p[1], 4), round(-p[0] - 120.4, 4), round(75.0 - p[2], 4)]
+        q = x35geo.iso_to_ch(np.asarray(p, float) * np.array([1.0, sy, 1.0]))
+        return [round(float(v), 4) for v in q]
 
     e1 = Fn[0]
     base_pt = n["LCA_OUT"] + ((tlo - n["LCA_OUT"]) @ e1) * e1   # arm root: on the kingpin, level with the point

@@ -1,48 +1,48 @@
 {
- "source": "rack_study.py, station 'ahead', 2027 arm angle (see README)",
- "frame": "Xasis 35 chassis frame, mm (ISO -> chassis: (x, y, z) -> (-y, -x - 120.4, 75 - z))",
- "rack_x_mm_rearward_of_axle": -48.5,
- "rack_z_mm_above_ground": 148.968,
+ "source": "rack_study.py --write (station 'ahead', 2027 arm angle) on the x35geo CAD geometry",
+ "frame": "Xasis 35 chassis frame, mm",
+ "rack_x_mm_rearward_of_axle": -57.093500000000006,
+ "rack_z_mm_above_ground": 155.637,
  "steer_arm_angle_deg": -12.0,
  "rack_centre": [
   0.0,
-  -169.5,
-  -89.9682
+  -168.9,
+  -88.8395
  ],
  "tri": {
   "FL": [
    -120.5,
-   -169.5,
-   -73.9682
+   -168.9,
+   -72.8395
   ],
   "FR": [
    120.5,
-   -169.5,
-   -73.9682
+   -168.9,
+   -72.8395
   ]
  },
  "tro": {
   "FL": [
    -592.1523,
-   -205.524,
-   -103.7823
+   -196.3305,
+   -102.5847
   ],
   "FR": [
    592.1523,
-   -205.524,
-   -103.7823
+   -196.3305,
+   -102.5847
   ]
  },
  "arm_base": {
   "FL": [
    -576.9674,
-   -127.5618,
-   -94.2265
+   -118.3683,
+   -93.0289
   ],
   "FR": [
    576.9674,
-   -127.5618,
-   -94.2265
+   -118.3683,
+   -93.0289
   ]
  },
  "rack_rows": [
@@ -77,6 +77,39 @@
   "spacer_mm": {
    "rack_side": 6.0,
    "upright_clevis_each_side": 3.0
-  }
+  },
+  "centre_to_centre_mm": 473.38
+ },
+ "kpis": {
+  "front.scrub_L": 18.124523947739135,
+  "front.trail_L": 21.972908366533865,
+  "front.uca_lca_ratio": 0.7455750428574072,
+  "front.tie_rod_len": 473.38473204379943,
+  "steering.arm_L": 80.00000000000001,
+  "steering.tie_rod": 473.38473204379943,
+  "steering.rack_z": 155.63713283209486,
+  "steering.rack_x": -57.093500000000006,
+  "front.bump_steer": -1.8299655145498658e-05,
+  "front.bump_steer_peak": 0.1803882091597251,
+  "front.toe_full_bump": -0.1803882091597251,
+  "steering.rack_per_deg": 1.3656597003473787,
+  "steering.ratio": 4.890408567562843,
+  "steering.rack_per_rev": 100.53096491487338,
+  "steering.max_steer_inner": 31.089920202849463,
+  "steering.max_steer_outer": 27.299466554566244,
+  "steering.turn_radius_outer": 3.3599243319323464,
+  "steering.turn_radius_outermost": 3.4641462006356156,
+  "steering.sw_lock": 136.0774763435705,
+  "steering.ratio_overall": 4.661034612640047,
+  "steering.effort_kp_moment": 19.804081717144935,
+  "steering.effort_rack_force": 506.1970141028111,
+  "steering.effort_sw_torque": 8.099152225644978,
+  "steering.effort_rim_force": 57.851087326035554,
+  "steering.effort_sw_torque_max": 9.266074703266233,
+  "steering.ackermann": 26.50464356243658,
+  "steering.ackermann_inner_error": -1.1991352689872432,
+  "steering.rod_end": 4.9299626037729025,
+  "steering.rod_end_inner": 7.857196089817332,
+  "steering.rod_end_outer": 7.699852738199873
  }
 }

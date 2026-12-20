@@ -37,6 +37,7 @@ FOLDER = os.path.dirname(HERE)
 BRAKES = os.path.join(FOLDER, "BRAKES")
 TO = os.path.join(FOLDER, "TO")
 sys.path.insert(0, HERE)
+import x35geo  # noqa: E402
 
 DISC_FILE = "Disco_de_freio.SLDPRT"
 DISC = {"od": 200.0, "t": 5.0, "bore": 57.5, "pcd": 75.0, "bolts": 4, "bolt_hole": 9.0}
@@ -57,16 +58,22 @@ SPOKES_S_MM = 43.4
 
 
 def pdf_wc():
-    pdf = json.load(open(os.path.join(FOLDER, "pdf_points.json"), encoding="utf-8"))
-    return {ax: np.array([-v[0], v[1], -v[2]], float) for ax, v in
-            (("F", pdf["wheel_centres"]["FL"]), ("R", pdf["wheel_centres"]["RL"]))}
+    """The wheel centres (x35geo: from CAD), chassis frame, left corners."""
+    return {"F": x35geo.P("FL", "WHEEL_CENTER"), "R": x35geo.P("RL", "WHEEL_CENTER")}
+
+
+def OUT(ax):
+    """Outboard spin axis of the left corner, with the static camber."""
+    return x35geo.outboard("FL" if ax == "F" else "RL")
 
 
 def caliper_pose(ax, theta_deg, wc):
-    """Rows (images of the caliper's x, y, z) and origin, chassis frame, left corner."""
-    out = np.array([-1.0, 0.0, 0.0])                          # outboard (left corner)
+    """Rows (images of the caliper's x, y, z) and origin, chassis frame, left corner. theta from
+    forward toward up, in the wheel plane (tilted with the static camber)."""
+    out = OUT(ax)
+    up = x35geo.wheel_up("FL" if ax == "F" else "RL")
     t = math.radians(theta_deg)
-    er = math.cos(t) * np.array([0.0, -1.0, 0.0]) + math.sin(t) * np.array([0.0, 0.0, -1.0])
+    er = math.cos(t) * np.array([0.0, -1.0, 0.0]) + math.sin(t) * up
     y, z = er, out
     x = np.cross(y, z)
     dc = np.array(CALIPER_FIT[ax]["disc_centre"])
@@ -134,7 +141,7 @@ def scan():
         cal, cdoc = bodies_of(os.path.join(BRAKES, CALIPERS[ax]))
         wc = wcs[ax]
         # the wheel at the corner (as build_pdf_suspension.add_wheel: part +Y outboard, +Z up)
-        y = np.array([-1.0, 0.0, 0.0]); z = np.array([0.0, 0.0, -1.0]); x = np.cross(y, z)
+        y = OUT(ax); z = x35geo.wheel_up(cid); x = np.cross(y, z)
         rim = placed(wheel, np.array([x, y, z]), wc + 77.39 * y)
         c = ds["corners"][cid]
         hard = [cyl(k["a"], k["b"], k["r"]) for k in c["keepouts"]]
@@ -162,15 +169,15 @@ def brake_loads(theta):
     two bracket bolts; and the bearing seat's force and moment. ``theta``: {"F": deg, "R": deg}."""
     loads = json.load(open(os.path.join(FOLDER, "LOADS", "upright_loads.json"), encoding="utf-8"))
     wcs = pdf_wc()
-    spin = np.array([1.0, 0.0, 0.0])
     out = {}
     for ax, cid in (("F", "FL"), ("R", "RL")):
+        spin = x35geo.spin_axis(cid)                              # toward +X, as upright_loads
         fit = CALIPER_FIT[ax]
         R, o = caliper_pose(ax, theta[ax], wcs[ax])
         z_disc = fit["disc_centre"][2]
         pad = np.mean([to_world(R, o, (px, py, z_disc)) for px, py in fit["pistons"]], axis=0)
         bolts = [to_world(R, o, (bx, by, fit["bracket_back_z"])) for bx, by in fit["bolts"]]
-        centre = wcs[ax] + DISC_S_MM * np.array([-1.0, 0.0, 0.0])
+        centre = wcs[ax] + DISC_S_MM * OUT(ax)
         r = pad - centre
         r_perp = r - (r @ spin) * spin
         r_eff = float(np.linalg.norm(r_perp))
@@ -179,7 +186,7 @@ def brake_loads(theta):
         d_b = float(np.linalg.norm(bolts[1] - bolts[0]))
         rows = {}
         for name, row in loads["cases"][cid].items():
-            T = row["hub"]["caliper_torque_Nmm"]                 # about +X (spin), on the upright
+            T = row["hub"]["caliper_torque_Nmm"]                 # about the spin axis (~+X), on the upright
             F = T * np.cross(spin, r_perp) / r_eff ** 2           # friction force on the caliper
             M = np.cross(pad - bc, F)                             # moment of F about the bolt centroid
             # two bolts: each takes F/2; the moment's components perpendicular to the bolt line
@@ -209,7 +216,7 @@ def brake_loads(theta):
                           "bearing_spin_moment_check_Nmm": round(float(Mb @ spin), 3),
                           # the same load at the bearing's centre (for the bearing check)
                           "bearing_moment_at_bearing_centre_Nmm": (
-                              Mb + np.cross(wc - (wc + BEARING_CENTRE_S[ax] * np.array([-1.0, 0.0, 0.0])), Fb)
+                              Mb + np.cross(wc - (wc + BEARING_CENTRE_S[ax] * OUT(ax)), Fb)
                           ).round(0).tolist()}
         out[cid] = {"theta_deg": theta[ax], "pad_centre": pad.round(2).tolist(), "r_eff_mm": round(r_eff, 2),
                     "bolts": [b.round(2).tolist() for b in bolts], "bolt_spacing_mm": round(d_b, 2),
@@ -223,10 +230,10 @@ THETA_DEG = {"F": 150.0, "R": 150.0}   # chosen in the README: behind and above 
 def write():
     """BRAKES\\brakes.json (poses for the CAD) and LOADS\\brake_loads.json / .md."""
     wcs = pdf_wc()
-    out = np.array([-1.0, 0.0, 0.0])
     place = {"theta_deg": THETA_DEG, "disc_s_mm": DISC_S_MM, "disc": DISC, "caliper_fit": CALIPER_FIT,
              "frame": "chassis frame, mm; rows = images of the part's X, Y, Z", "corners": {}}
     for ax, cid in (("F", "FL"), ("R", "RL")):
+        out = OUT(ax)
         R, o = caliper_pose(ax, THETA_DEG[ax], wcs[ax])
         centre = wcs[ax] + DISC_S_MM * out
         y = np.array([0.0, 1.0, 0.0])                          # disc part: its axis is part Z

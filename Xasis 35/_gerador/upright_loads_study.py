@@ -17,11 +17,12 @@ same structure. If the rear rod goes on the LCA instead, swap the roles of the b
 The front pullrod force follows from the UCA's balance about its pivot axis.
 
 Load cases are typical FSAE quasi-static values (``design_intent``), applied with the project's
-vehicle data (``projects/FSAE_2027_pdf_report_points.vdproj.json``: mass, CG, wheelbase, LLTD,
+vehicle data (``projects/FSAE_2027_xasis35_cad.vdproj.json``: mass, CG, wheelbase, LLTD,
 all estimates or design intent). Tyre forces: braking at the contact patch (outboard brakes:
 the caliper on the upright reacts the brake torque); traction at the rear wheel centre
-(inboard drive: the shaft couple goes to the chassis). 0 camber, 0 toe, ground at the loaded
-radius below the wheel centre. Inertia of the unsprung mass is left out.
+(inboard drive: the shaft couple goes to the chassis). Geometry from ``x35geo`` (hardpoints
+from CAD; -1.5 deg static camber built into the upright, 0 toe; the contact patch in the wheel
+plane on the ground, 252.6 mm loaded radius). Inertia of the unsprung mass is left out.
 
 Frame: Xasis 35 chassis CAD frame, mm, N: X+ to the car's RIGHT, Y+ REARWARD, Z+ DOWN (the
 frame the CAD and the optimisation use). Left corners are computed; the right mirror X.
@@ -37,20 +38,19 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
 FOLDER = REPO / "Xasis 35"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import x35geo  # noqa: E402
+
 OUT = FOLDER / "LOADS"
 G = 9.81
 
-V = json.load(open(REPO / "projects" / "FSAE_2027_pdf_report_points.vdproj.json", encoding="utf-8"))["vehicle"]
+V = json.load(open(x35geo.PROJECT, encoding="utf-8"))["vehicle"]
 M_KG, H_MM, L_MM = V["total_mass_kg"], V["cg_height_mm"], V["wheelbase_mm"]
 A_MM = V["cg_from_front_axle_mm"]
 LLTD_F = V["lltd_front"]
 MU_X = V["mu_longitudinal"]
-GROUND_Z = 75.0          # chassis z of the ground (75 mm below the PDF's Z = 0; loaded radius 246)
-
-
-def to_ch(p):
-    """PDF frame -> chassis frame."""
-    return np.array([-p[0], p[1], -p[2]], float)
+GROUND_Z = x35geo.GROUND_Z()      # chassis z of the ground (loaded radius 252.6 below the front WC)
 
 
 def iso_force_to_ch(fx, fy, fz):
@@ -59,31 +59,25 @@ def iso_force_to_ch(fx, fy, fz):
 
 
 def corners():
-    pdf = json.load(open(FOLDER / "pdf_points.json", encoding="utf-8"))
     st = json.load(open(FOLDER / "DIRECAO" / "steering.json", encoding="utf-8"))
     tl = json.load(open(FOLDER / "DIRECAO" / "toe_link.json", encoding="utf-8"))["chassis"]
     out = {}
     for cid, ax, link in (("FL", "F", (st["tri"]["FL"], st["tro"]["FL"])),
                           ("RL", "R", (tl["tli"]["RL"], tl["tlo"]["RL"]))):
-        u = pdf["arms"][f"{ax}L_UCA"]
-        l = pdf["arms"][f"{ax}L_LCA"]
-        wc = to_ch(pdf["wheel_centres"][f"{ax}L"])
-        # LCA pivots: label front / rear by chassis y (forward = more negative y)
-        p1, p2 = to_ch(l["pivot_1"]), to_ch(l["pivot_2"])
-        lf, lr = (p1, p2) if p1[1] < p2[1] else (p2, p1)
-        q1, q2 = to_ch(u["pivot_1"]), to_ch(u["pivot_2"])
-        uf, ur = (q1, q2) if q1[1] < q2[1] else (q2, q1)
-        out[cid] = {"UBJ": to_ch(u["tip"]), "LBJ": to_ch(l["tip"]), "LCA_IN_FRONT": lf, "LCA_IN_REAR": lr,
-                    "UCA_IN_FRONT": uf, "UCA_IN_REAR": ur,
+        g = {k: x35geo.P(cid, k) for k in ("UCA_OUT", "LCA_OUT", "UCA_IN_FRONT", "UCA_IN_REAR",
+                                            "LCA_IN_FRONT", "LCA_IN_REAR", "WHEEL_CENTER")}
+        out[cid] = {"UBJ": g["UCA_OUT"], "LBJ": g["LCA_OUT"], "LCA_IN_FRONT": g["LCA_IN_FRONT"],
+                    "LCA_IN_REAR": g["LCA_IN_REAR"], "UCA_IN_FRONT": g["UCA_IN_FRONT"],
+                    "UCA_IN_REAR": g["UCA_IN_REAR"],
                     "LINK_IN": np.array(link[0], float), "LINK_OUT": np.array(link[1], float),
-                    "WC": wc, "PATCH": np.array([wc[0], wc[1], GROUND_Z])}
+                    "WC": g["WHEEL_CENTER"], "PATCH": x35geo.contact_patch(cid)}
     return out
 
 
 def wheel_loads():
     """Per-wheel road forces (ISO components, N) for the LEFT front and rear wheel, per case."""
     W = M_KG * G
-    tf, tr = 1240.0, 1192.0                     # tracks at the PDF's wheel centres
+    tf, tr = (2 * abs(float(x35geo.contact_patch(c)[0])) for c in ("FL", "RL"))   # tracks at the patches
     st_f = W * (L_MM - A_MM) / L_MM / 2         # static per wheel
     st_r = W * A_MM / L_MM / 2
 
@@ -205,7 +199,7 @@ def main():
             # what the hub brings to the upright: tyre force moved to the wheel centre; with
             # outboard brakes the brake torque (moment about the spin axis) goes to the caliper
             m_wc = sum(np.cross(pt - c["WC"], f) for f, pt in parts)
-            spin = np.array([1.0, 0.0, 0.0])
+            spin = x35geo.spin_axis(cid)                 # the spin axis (toward +X), with the camber
             braking = fx < 0
             caliper_T = float(np.dot(m_wc, spin)) if braking else 0.0
             m_bearing = m_wc - caliper_T * spin

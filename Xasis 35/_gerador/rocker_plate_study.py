@@ -17,11 +17,13 @@ is then swept over +-``TRAVEL_MM`` and measured against the earlier stages' eval
 (``rocker_concepts.THRESHOLDS``: transmission angles <= 30 deg, rocker rotation <= 35 deg).
 Every layout is reported; the table does not pick one.
 
-Frames: ISO 8855 (the PDF-points project); chassis frame for the CAD:
-(x, y, z)_iso -> (-y, -x - 120.4, 75 - z).
+Frames: ISO 8855 (``x35geo``: the hardpoints from CAD, 2026-12-20); chassis frame for the CAD,
+converted by ``x35geo.iso_to_ch`` / ``ch_to_iso``. The pivot and the coil-over's chassis end are
+chassis-fixed, so they do not move with the geometry; the UCA (and so the rod mount) does.
 
 The chosen layout (see the README) is written for the CAD by ``--write S ROD_ARM CLOCK``:
-``BALANCIMocker.json``, both front corners in the chassis frame (the right is the mirror,
+``BALANCIM
+ocker.json``, both front corners in the chassis frame (the right is the mirror,
 x -> -x), with the team's plate thickness, spacing and hole sizes.
 
 Usage:  python rocker_plate_study.py [out.json]
@@ -39,6 +41,9 @@ REPO = Path(__file__).resolve().parents[2]
 FOLDER = REPO / "Xasis 35"
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import x35geo  # noqa: E402
 
 import rocker_concepts as RC  # noqa: E402
 from apps.vdstudio.engine import geometry as G  # noqa: E402
@@ -46,7 +51,7 @@ from apps.vdstudio.engine import suspension as S  # noqa: E402
 from apps.vdstudio.engine.project import load_project  # noqa: E402
 from vdcore.analysis.rocker import rocker_sweep  # noqa: E402
 
-PROJECT = REPO / "projects" / "FSAE_2027_pdf_report_points.vdproj.json"
+PROJECT = x35geo.PROJECT
 TARGET_MR = 0.506
 CLEVIS_MM = 25.0
 TRAVEL_MM = 36.0
@@ -56,13 +61,11 @@ HOLE_A, HOLE_B = (0.0, 0.0), (4.41, -42.33)          # balancim.SLDPRT: damper e
 
 
 def ch_to_iso(p):
-    x, y, z = p
-    return np.array([-y - 120.4, -x, 75.0 - z])
+    return x35geo.ch_to_iso(p)
 
 
 def iso_to_ch(p):
-    x, y, z = (float(v) for v in p)
-    return [round(-y, 4), round(-x - 120.4, 4), round(75.0 - z, 4)]
+    return [round(float(v), 4) for v in x35geo.iso_to_ch(p)]
 
 
 def team_points():

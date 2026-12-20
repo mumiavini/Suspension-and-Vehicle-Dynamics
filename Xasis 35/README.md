@@ -29,6 +29,72 @@ as they are, for reference.
 The VD Studio project with these points stays with the other projects (VD Studio
 looks for projects there): `projects/FSAE_2027_pdf_report_points.vdproj.json`.
 
+## Geometry from CAD (2026-12-20): the master for everything below
+
+Designer's rule: **the CAD is the master**. `_gerador/x35geo.py` builds the
+geometry every study and builder now reads (`cad_points.json`, chassis frame,
+and the VD Studio project `projects/FSAE_2027_xasis35_cad.vdproj.json`):
+
+| What | Source | Change from the PDF-as-is baseline |
+|---|---|---|
+| Inboard wishbone pivots | the chassis pickup nodes (sketches `PSD` / `PST`), the node nearest each PDF pivot | ~18-19 mm outboard (16.8-19.0 mm), see the table below |
+| Ball joints, wheel centres | the PDF's points **as the team placed them** in `Mont_SuspDia.SLDASM` (`sketch susp`): (x, y, z)_ch = (-x, y + 9.1935, -z + 1.1976)_PDF | 9.19 mm rearward, 1.20 mm lower |
+| Tyre | loaded radius **252.6 mm** (the tyre CAD's radius), so the ground is at chassis z = +82.80 | was 246 (ground at z = 75) |
+| Static camber | **-1.5° built into the upright**: the spindle, bearing bore, hub, disc and caliper tilt with the wheel | was 0° in the CAD |
+| ISO frame | x = -y_ch - 111.81 (front wheel centres at x = 0), z = 82.80 - z_ch | was x = -Y_pdf - 120.4, z = Z_pdf + 75 |
+
+What moved downstream (re-solved in this order: `x35geo` → `rack_study --write`
+→ `toe_link_study` → `rocker_plate_study --write 50 75 5` →
+`upright_loads_study` → `brake_study --write` → `design_space_study` →
+`build_pdf_suspension --force` → `build_design_space` → `to_setup`):
+
+- Static KPIs (front / rear): KPI 10.16°, caster 5.01° (unchanged); scrub
+  19.1 → 18.1 mm, trail 21.4 → 22.0 mm; RC 31.8 → 33.5 mm front, 47.9 → 53.3 mm
+  rear; tracks at the patches 1253.2 / 1205.2 mm.
+- Steering (station "ahead", 2027 arm angle): rack 155.6 mm above the ground
+  (chassis z -88.8, 1.1 mm lower than before in the chassis), 57.1 mm ahead of
+  the axle, tie rod 473.4 mm, **Ackermann 26.5 %** (was 29 %), bump steer
+  0.18° peak.
+- Rear toe link: inboard on the chassis LCA rear node, z for zero bump steer;
+  link 360.5 mm, linear bump steer 0.0007°/mm.
+- Front rocker (same layout, 50 / 75 / +5°): MR 0.535 / 0.506 / 0.459
+  (−15.0 %, was −13.8 %), damper end moved 17.4 mm, margins 10.1 / 10.7 mm.
+- Joint load peaks changed by < 3 % except the front tie rod (514 → 605 N).
+  Front pad force 5.1 kN, 4.4 kN per caliper bolt at 1.5 g braking.
+
+Parts (designer: "you choose", 2026-12-20; details in `TO/TO_SETUP.md` §5):
+
+- **Rod ends:** SKF SIKAC 8 M (female M8; C 7.2 kN, C0 9.15 kN) at every joint
+  but the front UBJ. Peak radial 3.07 kN (rear LBJ), 4.6 kN × 1.5.
+- **Front UBJ: a stud ball joint** (12 mm tapered stud class, housing on the
+  UCA, stud down into a boss on the upright), on the axis of least
+  misalignment (6.5°). Its load is mostly vertical, so it pushes ~2.1 kN along
+  any bolt axis that keeps the misalignment in range (9-11° budgets: 2.08-2.01
+  kN): a rod end cannot take that. A 1/2" spherical bearing (Timken Aurora
+  COM-8T-63, 12°, 58.9 kN radial) in a double-shear clevis was tried and
+  rejected: the joint sits 22.4 mm inside the rim along its bolt, and at every
+  axis within the bearing's misalignment the top ear hits the rim (best
+  -3.3 mm). The stud joint clears the rim by 3.1 mm. Its sizes are estimates
+  until the part is bought. The axis search now also keeps every clevis ear
+  2 mm inside the rim (`EAR_RIM_CLEAR_MM`).
+- **Wheel bearing:** SKF 3208 A-2RS1 (C 48 kN, C0 36.5 kN). **Hub nut:** SKF
+  KM 8 + MB 8. **Rear CV bell:** Ø 90 (estimate). **Material:** welded AISI
+  1020 (Sy 210 MPa, the TO's stress limit). **TO solver:** Altair OptiStruct.
+
+Checks after the switch: `MONT_TO` interferes only where intended
+(design × non-design) and with the placeholder wishbone bars at the joints;
+the caliper touches the rear non-design region by 0.1 mm³. In
+`MONT_XASIS35_SUSP_PDF`, the wishbone bars now enter the frame tubes at the
+nodes (the pivots are on the node centrelines: brackets not drawn), and the
+**rear toe link's inboard point lies on a PST tube** (0.5 mm from its
+centreline), since its rule puts it above the LCA rear pivot, now a node: its
+bracket must hold the rod end off the tube, so re-run `toe_link_study.py` with
+the bracket's point. The front tie rod passes 30.5 mm from the nearest tube.
+
+The sections below describe the method as first built on the PDF's own
+points; their numbers are from before this switch unless they say otherwise.
+`LOADS/`, `TO/` and the JSON files are current.
+
 ## Frames: PDF, chassis CAD, ISO 8855
 
 | PDF | Meaning | Xasis 35 CAD | ISO 8855 (this repo) |
