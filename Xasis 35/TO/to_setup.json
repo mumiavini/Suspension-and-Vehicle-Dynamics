@@ -1,0 +1,1494 @@
+{
+ "safety_factor": 1.5,
+ "camber_max_deg": 0.1,
+ "stiffness_case": "cornering_1.5g_outer",
+ "materials": {
+  "AISI 4130 (normalised)": {
+   "E_GPa": 205.0,
+   "nu": 0.29,
+   "rho": 7850,
+   "Sy_MPa": 460.0,
+   "Su_MPa": 670.0
+  },
+  "AISI 1020 (hot rolled)": {
+   "E_GPa": 205.0,
+   "nu": 0.29,
+   "rho": 7850,
+   "Sy_MPa": 210.0,
+   "Su_MPa": 380.0
+  }
+ },
+ "frame": "Xasis 35 chassis frame (X+ right, Y+ rearward, Z+ down), mm; left corners",
+ "corners": {
+  "FL": {
+   "supports": [
+    {
+     "name": "UBJ",
+     "point": [
+      -539.0,
+      -109.0,
+      -306.0
+     ],
+     "fix": "X, Y, Z translations (ball joint; rotations free)"
+    },
+    {
+     "name": "LBJ, LCA front leg",
+     "point": [
+      -584.0,
+      -131.0,
+      -55.0
+     ],
+     "fix": "translation along the leg",
+     "direction": [
+      0.96057,
+      -0.27629,
+      0.03099
+     ]
+    },
+    {
+     "name": "LBJ, LCA rear leg",
+     "point": [
+      -584.0,
+      -131.0,
+      -55.0
+     ],
+     "fix": "translation along the leg",
+     "direction": [
+      0.94515,
+      0.32521,
+      0.03049
+     ]
+    },
+    {
+     "name": "LINK (tie rod / toe link)",
+     "point": [
+      -592.152,
+      -205.524,
+      -103.782
+     ],
+     "fix": "translation along the link",
+     "direction": [
+      0.99512,
+      0.07601,
+      0.0629
+     ]
+    }
+   ],
+   "bearing_centre": [
+    -606.9,
+    -121.0,
+    -171.0
+   ],
+   "bearing_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "cases": {
+    "static_1g": {
+     "desc": "1 g static",
+     "applied_unfactored": {
+      "bearing_seat": {
+       "point": [
+        -606.9,
+        -121.0,
+        -171.0
+       ],
+       "force_N": [
+        0.0,
+        0.0,
+        -695.3
+       ],
+       "moment_Nmm": [
+        0.0,
+        -9108.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_1": {
+       "point": [
+        -625.0,
+        -73.43,
+        -184.61
+       ],
+       "force_N": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_2": {
+       "point": [
+        -625.0,
+        -101.93,
+        -233.97
+       ],
+       "force_N": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "expected_reactions_unfactored_N": {
+      "UBJ": [
+       -214.9,
+       -32.9,
+       689.7
+      ],
+      "LBJ": [
+       258.9,
+       36.3,
+       8.4
+      ],
+      "LINK": [
+       -43.9,
+       -3.4,
+       -2.8
+      ]
+     }
+    },
+    "bump_3g": {
+     "desc": "3 g vertical at the wheel",
+     "applied_unfactored": {
+      "bearing_seat": {
+       "point": [
+        -606.9,
+        -121.0,
+        -171.0
+       ],
+       "force_N": [
+        0.0,
+        0.0,
+        -2085.9
+       ],
+       "moment_Nmm": [
+        0.0,
+        -27325.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_1": {
+       "point": [
+        -625.0,
+        -73.43,
+        -184.61
+       ],
+       "force_N": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_2": {
+       "point": [
+        -625.0,
+        -101.93,
+        -233.97
+       ],
+       "force_N": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "expected_reactions_unfactored_N": {
+      "UBJ": [
+       -644.8,
+       -98.8,
+       2069.1
+      ],
+      "LBJ": [
+       776.6,
+       108.8,
+       25.1
+      ],
+      "LINK": [
+       -131.8,
+       -10.1,
+       -8.3
+      ]
+     }
+    },
+    "braking_1.5g": {
+     "desc": "1.5 g braking, every wheel Fx = 1.5 Fz (outboard brakes: at the patch)",
+     "applied_unfactored": {
+      "bearing_seat": {
+       "point": [
+        -606.9,
+        -121.0,
+        -171.0
+       ],
+       "force_N": [
+        0.0,
+        4261.1,
+        3145.9
+       ],
+       "moment_Nmm": [
+        0.0,
+        106053.0,
+        -93256.0
+       ]
+      },
+      "caliper_bolt_1": {
+       "point": [
+        -625.0,
+        -73.43,
+        -184.61
+       ],
+       "force_N": [
+        -875.7,
+        1709.8,
+        -3869.0
+       ]
+      },
+      "caliper_bolt_2": {
+       "point": [
+        -625.0,
+        -101.93,
+        -233.97
+       ],
+       "force_N": [
+        875.7,
+        -4205.6,
+        -453.8
+       ]
+      }
+     },
+     "expected_reactions_unfactored_N": {
+      "UBJ": [
+       -416.9,
+       860.6,
+       1156.9
+      ],
+      "LBJ": [
+       205.1,
+       -2642.1,
+       6.6
+      ],
+      "LINK": [
+       211.8,
+       16.2,
+       13.4
+      ]
+     }
+    },
+    "acceleration": {
+     "desc": "1.09 g acceleration, rear traction limit mu 1.4 (at the rear wheel centre)",
+     "applied_unfactored": {
+      "bearing_seat": {
+       "point": [
+        -606.9,
+        -121.0,
+        -171.0
+       ],
+       "force_N": [
+        0.0,
+        0.0,
+        -346.7
+       ],
+       "moment_Nmm": [
+        0.0,
+        -4542.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_1": {
+       "point": [
+        -625.0,
+        -73.43,
+        -184.61
+       ],
+       "force_N": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_2": {
+       "point": [
+        -625.0,
+        -101.93,
+        -233.97
+       ],
+       "force_N": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "expected_reactions_unfactored_N": {
+      "UBJ": [
+       -107.2,
+       -16.4,
+       343.9
+      ],
+      "LBJ": [
+       129.1,
+       18.1,
+       4.2
+      ],
+      "LINK": [
+       -21.9,
+       -1.7,
+       -1.4
+      ]
+     }
+    },
+    "cornering_1.5g_outer": {
+     "desc": "1.5 g cornering, outer wheel, Fy = 1.5 Fz",
+     "applied_unfactored": {
+      "bearing_seat": {
+       "point": [
+        -606.9,
+        -121.0,
+        -171.0
+       ],
+       "force_N": [
+        1850.4,
+        0.0,
+        -1233.6
+       ],
+       "moment_Nmm": [
+        0.0,
+        439027.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_1": {
+       "point": [
+        -625.0,
+        -73.43,
+        -184.61
+       ],
+       "force_N": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_2": {
+       "point": [
+        -625.0,
+        -101.93,
+        -233.97
+       ],
+       "force_N": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "expected_reactions_unfactored_N": {
+      "UBJ": [
+       467.0,
+       -62.7,
+       1295.1
+      ],
+      "LBJ": [
+       -2744.9,
+       30.0,
+       -88.5
+      ],
+      "LINK": [
+       427.6,
+       32.7,
+       27.0
+      ]
+     }
+    },
+    "cornering_1.5g_inner": {
+     "desc": "1.5 g cornering, inner wheel, Fy = 1.5 Fz",
+     "applied_unfactored": {
+      "bearing_seat": {
+       "point": [
+        -606.9,
+        -121.0,
+        -171.0
+       ],
+       "force_N": [
+        -235.5,
+        0.0,
+        -157.0
+       ],
+       "moment_Nmm": [
+        0.0,
+        -59990.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_1": {
+       "point": [
+        -625.0,
+        -73.43,
+        -184.61
+       ],
+       "force_N": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_2": {
+       "point": [
+        -625.0,
+        -101.93,
+        -233.97
+       ],
+       "force_N": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "expected_reactions_unfactored_N": {
+      "UBJ": [
+       -156.5,
+       -6.9,
+       146.7
+      ],
+      "LBJ": [
+       466.3,
+       12.6,
+       15.0
+      ],
+      "LINK": [
+       -74.3,
+       -5.7,
+       -4.7
+      ]
+     }
+    },
+    "brake1g_corner1g_outer": {
+     "desc": "1.0 g braking + 1.0 g cornering, outer wheel",
+     "applied_unfactored": {
+      "bearing_seat": {
+       "point": [
+        -606.9,
+        -121.0,
+        -171.0
+       ],
+       "force_N": [
+        1375.2,
+        3319.4,
+        1992.3
+       ],
+       "moment_Nmm": [
+        0.0,
+        414910.0,
+        -72648.0
+       ]
+      },
+      "caliper_bolt_1": {
+       "point": [
+        -625.0,
+        -73.43,
+        -184.61
+       ],
+       "force_N": [
+        -682.2,
+        1332.0,
+        -3014.0
+       ]
+      },
+      "caliper_bolt_2": {
+       "point": [
+        -625.0,
+        -101.93,
+        -233.97
+       ],
+       "force_N": [
+        682.2,
+        -3276.2,
+        -353.5
+       ]
+      }
+     },
+     "expected_reactions_unfactored_N": {
+      "UBJ": [
+       164.0,
+       645.6,
+       1409.0
+      ],
+      "LBJ": [
+       -2050.9,
+       -2059.8,
+       -66.2
+      ],
+      "LINK": [
+       511.7,
+       39.1,
+       32.3
+      ]
+     }
+    },
+    "accel0.8g_corner1g_outer": {
+     "desc": "0.8 g acceleration + 1.0 g cornering, outer wheel",
+     "applied_unfactored": {
+      "bearing_seat": {
+       "point": [
+        -606.9,
+        -121.0,
+        -171.0
+       ],
+       "force_N": [
+        797.3,
+        0.0,
+        -797.3
+       ],
+       "moment_Nmm": [
+        0.0,
+        185690.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_1": {
+       "point": [
+        -625.0,
+        -73.43,
+        -184.61
+       ],
+       "force_N": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_2": {
+       "point": [
+        -625.0,
+        -101.93,
+        -233.97
+       ],
+       "force_N": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "expected_reactions_unfactored_N": {
+      "UBJ": [
+       119.1,
+       -39.6,
+       821.7
+      ],
+      "LBJ": [
+       -1083.8,
+       26.8,
+       -35.0
+      ],
+      "LINK": [
+       167.4,
+       12.8,
+       10.6
+      ]
+     }
+    }
+   },
+   "non_design": {
+    "clevis_ears": {
+     "UBJ": [
+      {
+       "a": [
+        -537.927,
+        -109.478,
+        -297.077
+       ],
+       "b": [
+        -537.211,
+        -109.796,
+        -291.128
+       ],
+       "r": 12.0
+      },
+      {
+       "a": [
+        -540.073,
+        -108.522,
+        -314.923
+       ],
+       "b": [
+        -540.789,
+        -108.204,
+        -320.872
+       ],
+       "r": 12.0
+      }
+     ],
+     "LBJ": [
+      {
+       "a": [
+        -584.236,
+        -131.0,
+        -46.003
+       ],
+       "b": [
+        -584.393,
+        -131.0,
+        -40.005
+       ],
+       "r": 12.0
+      },
+      {
+       "a": [
+        -583.764,
+        -131.0,
+        -63.997
+       ],
+       "b": [
+        -583.607,
+        -131.0,
+        -69.995
+       ],
+       "r": 12.0
+      }
+     ],
+     "LINK": [
+      {
+       "a": [
+        -592.152,
+        -205.524,
+        -94.782
+       ],
+       "b": [
+        -592.152,
+        -205.524,
+        -88.782
+       ],
+       "r": 12.0
+      },
+      {
+       "a": [
+        -592.152,
+        -205.524,
+        -112.782
+       ],
+       "b": [
+        -592.152,
+        -205.524,
+        -118.782
+       ],
+       "r": 12.0
+      }
+     ]
+    },
+    "bolt_axes": {
+     "UBJ": [
+      -0.1192,
+      0.0531,
+      -0.9914
+     ],
+     "LBJ": [
+      0.0262,
+      0.0,
+      -0.9997
+     ],
+     "LINK": [
+      -0.0,
+      -0.0,
+      -1.0
+     ]
+    },
+    "caliper_lugs": [
+     {
+      "a": [
+       -625.0,
+       -73.431,
+       -184.608
+      ],
+      "b": [
+       -615.0,
+       -73.431,
+       -184.608
+      ],
+      "r": 8.0
+     },
+     {
+      "a": [
+       -625.0,
+       -101.931,
+       -233.971
+      ],
+      "b": [
+       -615.0,
+       -101.931,
+       -233.971
+      ],
+      "r": 8.0
+     }
+    ],
+    "bearing_ring": {
+     "name": "SKF 3208 A (double-row angular contact)",
+     "bore_r": 40.0,
+     "ring_r": 46.0,
+     "shoulder_r": 36.0,
+     "inner_face": [
+      -591.8,
+      -121.0,
+      -171.0
+     ],
+     "outer_face": [
+      -622.0,
+      -121.0,
+      -171.0
+     ],
+     "a": [
+      -588.8,
+      -121.0,
+      -171.0
+     ],
+     "b": [
+      -624.5,
+      -121.0,
+      -171.0
+     ],
+     "bore_end": [
+      -629.5,
+      -121.0,
+      -171.0
+     ]
+    }
+   }
+  },
+  "RL": {
+   "supports": [
+    {
+     "name": "UBJ",
+     "point": [
+      -521.0,
+      1421.0,
+      -305.0
+     ],
+     "fix": "X, Y, Z translations (ball joint; rotations free)"
+    },
+    {
+     "name": "LBJ, LCA front leg",
+     "point": [
+      -561.0,
+      1421.0,
+      -55.0
+     ],
+     "fix": "translation along the leg",
+     "direction": [
+      0.78873,
+      -0.61474,
+      0.00232
+     ]
+    },
+    {
+     "name": "LBJ, LCA rear leg",
+     "point": [
+      -561.0,
+      1421.0,
+      -55.0
+     ],
+     "fix": "translation along the leg",
+     "direction": [
+      0.96737,
+      -0.25336,
+      0.00256
+     ]
+    },
+    {
+     "name": "LINK (tie rod / toe link)",
+     "point": [
+      -523.685,
+      1476.147,
+      -108.302
+     ],
+     "fix": "translation along the link",
+     "direction": [
+      0.91059,
+      -0.41201,
+      0.03288
+     ]
+    }
+   ],
+   "bearing_centre": [
+    -585.9,
+    1420.0,
+    -171.0
+   ],
+   "bearing_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "cases": {
+    "static_1g": {
+     "desc": "1 g static",
+     "applied_unfactored": {
+      "bearing_seat": {
+       "point": [
+        -585.9,
+        1420.0,
+        -171.0
+       ],
+       "force_N": [
+        0.0,
+        0.0,
+        -849.8
+       ],
+       "moment_Nmm": [
+        0.0,
+        -8583.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_1": {
+       "point": [
+        -593.0,
+        1490.88,
+        -173.24
+       ],
+       "force_N": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_2": {
+       "point": [
+        -593.0,
+        1457.38,
+        -231.26
+       ],
+       "force_N": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "expected_reactions_unfactored_N": {
+      "UBJ": [
+       -254.4,
+       -3.6,
+       849.2
+      ],
+      "LBJ": [
+       256.4,
+       2.7,
+       0.6
+      ],
+      "LINK": [
+       -2.0,
+       0.9,
+       -0.1
+      ]
+     }
+    },
+    "bump_3g": {
+     "desc": "3 g vertical at the wheel",
+     "applied_unfactored": {
+      "bearing_seat": {
+       "point": [
+        -585.9,
+        1420.0,
+        -171.0
+       ],
+       "force_N": [
+        0.0,
+        0.0,
+        -2549.4
+       ],
+       "moment_Nmm": [
+        0.0,
+        -25749.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_1": {
+       "point": [
+        -593.0,
+        1490.88,
+        -173.24
+       ],
+       "force_N": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_2": {
+       "point": [
+        -593.0,
+        1457.38,
+        -231.26
+       ],
+       "force_N": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "expected_reactions_unfactored_N": {
+      "UBJ": [
+       -763.2,
+       -10.7,
+       2547.7
+      ],
+      "LBJ": [
+       769.2,
+       8.0,
+       1.9
+      ],
+      "LINK": [
+       -6.0,
+       2.7,
+       -0.2
+      ]
+     }
+    },
+    "braking_1.5g": {
+     "desc": "1.5 g braking, every wheel Fx = 1.5 Fz (outboard brakes: at the patch)",
+     "applied_unfactored": {
+      "bearing_seat": {
+       "point": [
+        -585.9,
+        1420.0,
+        -171.0
+       ],
+       "force_N": [
+        0.0,
+        1351.5,
+        1016.1
+       ],
+       "moment_Nmm": [
+        0.0,
+        31027.0,
+        -25639.0
+       ]
+      },
+      "caliper_bolt_1": {
+       "point": [
+        -593.0,
+        1490.88,
+        -173.24
+       ],
+       "force_N": [
+        -429.4,
+        65.3,
+        -960.6
+       ]
+      },
+      "caliper_bolt_2": {
+       "point": [
+        -593.0,
+        1457.38,
+        -231.26
+       ],
+       "force_N": [
+        429.4,
+        -864.5,
+        -423.8
+       ]
+      }
+     },
+     "expected_reactions_unfactored_N": {
+      "UBJ": [
+       -85.7,
+       275.5,
+       371.4
+      ],
+      "LBJ": [
+       201.1,
+       -880.0,
+       1.0
+      ],
+      "LINK": [
+       -115.4,
+       52.2,
+       -4.2
+      ]
+     }
+    },
+    "acceleration": {
+     "desc": "1.09 g acceleration, rear traction limit mu 1.4 (at the rear wheel centre)",
+     "applied_unfactored": {
+      "bearing_seat": {
+       "point": [
+        -585.9,
+        1420.0,
+        -171.0
+       ],
+       "force_N": [
+        0.0,
+        -1677.8,
+        -1198.4
+       ],
+       "moment_Nmm": [
+        0.0,
+        -12104.0,
+        16946.0
+       ]
+      },
+      "caliper_bolt_1": {
+       "point": [
+        -593.0,
+        1490.88,
+        -173.24
+       ],
+       "force_N": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_2": {
+       "point": [
+        -593.0,
+        1457.38,
+        -231.26
+       ],
+       "force_N": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "expected_reactions_unfactored_N": {
+      "UBJ": [
+       -638.6,
+       889.6,
+       1153.6
+      ],
+      "LBJ": [
+       -670.7,
+       1380.6,
+       -2.5
+      ],
+      "LINK": [
+       1309.2,
+       -592.4,
+       47.3
+      ]
+     }
+    },
+    "cornering_1.5g_outer": {
+     "desc": "1.5 g cornering, outer wheel, Fy = 1.5 Fz",
+     "applied_unfactored": {
+      "bearing_seat": {
+       "point": [
+        -585.9,
+        1420.0,
+        -171.0
+       ],
+       "force_N": [
+        2301.3,
+        0.0,
+        -1534.2
+       ],
+       "moment_Nmm": [
+        0.0,
+        550620.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_1": {
+       "point": [
+        -593.0,
+        1490.88,
+        -173.24
+       ],
+       "force_N": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_2": {
+       "point": [
+        -593.0,
+        1457.38,
+        -231.26
+       ],
+       "force_N": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "expected_reactions_unfactored_N": {
+      "UBJ": [
+       728.8,
+       -3.5,
+       1540.8
+      ],
+      "LBJ": [
+       -3060.1,
+       17.1,
+       -7.6
+      ],
+      "LINK": [
+       30.0,
+       -13.6,
+       1.1
+      ]
+     }
+    },
+    "cornering_1.5g_inner": {
+     "desc": "1.5 g cornering, inner wheel, Fy = 1.5 Fz",
+     "applied_unfactored": {
+      "bearing_seat": {
+       "point": [
+        -585.9,
+        1420.0,
+        -171.0
+       ],
+       "force_N": [
+        -248.1,
+        0.0,
+        -165.4
+       ],
+       "moment_Nmm": [
+        0.0,
+        -62702.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_1": {
+       "point": [
+        -593.0,
+        1490.88,
+        -173.24
+       ],
+       "force_N": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_2": {
+       "point": [
+        -593.0,
+        1457.38,
+        -231.26
+       ],
+       "force_N": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "expected_reactions_unfactored_N": {
+      "UBJ": [
+       -177.6,
+       -1.0,
+       164.5
+      ],
+      "LBJ": [
+       429.7,
+       -0.8,
+       1.1
+      ],
+      "LINK": [
+       -4.0,
+       1.8,
+       -0.1
+      ]
+     }
+    },
+    "brake1g_corner1g_outer": {
+     "desc": "1.0 g braking + 1.0 g cornering, outer wheel",
+     "applied_unfactored": {
+      "bearing_seat": {
+       "point": [
+        -585.9,
+        1420.0,
+        -171.0
+       ],
+       "force_N": [
+        985.0,
+        2410.4,
+        1483.8
+       ],
+       "moment_Nmm": [
+        0.0,
+        294328.0,
+        -45725.0
+       ]
+      },
+      "caliper_bolt_1": {
+       "point": [
+        -593.0,
+        1490.88,
+        -173.24
+       ],
+       "force_N": [
+        -765.9,
+        116.4,
+        -1713.1
+       ]
+      },
+      "caliper_bolt_2": {
+       "point": [
+        -593.0,
+        1457.38,
+        -231.26
+       ],
+       "force_N": [
+        765.9,
+        -1541.7,
+        -755.7
+       ]
+      }
+     },
+     "expected_reactions_unfactored_N": {
+      "UBJ": [
+       257.3,
+       491.3,
+       993.7
+      ],
+      "LBJ": [
+       -1050.2,
+       -1563.2,
+       -1.7
+      ],
+      "LINK": [
+       -192.1,
+       86.9,
+       -6.9
+      ]
+     }
+    },
+    "accel0.8g_corner1g_outer": {
+     "desc": "0.8 g acceleration + 1.0 g cornering, outer wheel",
+     "applied_unfactored": {
+      "bearing_seat": {
+       "point": [
+        -585.9,
+        1420.0,
+        -171.0
+       ],
+       "force_N": [
+        1562.9,
+        -1250.3,
+        -1562.9
+       ],
+       "moment_Nmm": [
+        0.0,
+        368688.0,
+        12628.0
+       ]
+      },
+      "caliper_bolt_1": {
+       "point": [
+        -593.0,
+        1490.88,
+        -173.24
+       ],
+       "force_N": [
+        -0.0,
+        0.0,
+        0.0
+       ]
+      },
+      "caliper_bolt_2": {
+       "point": [
+        -593.0,
+        1457.38,
+        -231.26
+       ],
+       "force_N": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     "expected_reactions_unfactored_N": {
+      "UBJ": [
+       130.5,
+       662.1,
+       1534.2
+      ],
+      "LBJ": [
+       -2690.3,
+       1039.3,
+       -7.3
+      ],
+      "LINK": [
+       996.9,
+       -451.1,
+       36.0
+      ]
+     }
+    }
+   },
+   "non_design": {
+    "clevis_ears": {
+     "UBJ": [
+      {
+       "a": [
+        -523.766,
+        1412.487,
+        -304.059
+       ],
+       "b": [
+        -525.61,
+        1406.812,
+        -303.432
+       ],
+       "r": 12.0
+      },
+      {
+       "a": [
+        -518.234,
+        1429.513,
+        -305.941
+       ],
+       "b": [
+        -516.39,
+        1435.188,
+        -306.568
+       ],
+       "r": 12.0
+      }
+     ],
+     "LBJ": [
+      {
+       "a": [
+        -561.0,
+        1421.0,
+        -46.0
+       ],
+       "b": [
+        -561.0,
+        1421.0,
+        -40.0
+       ],
+       "r": 12.0
+      },
+      {
+       "a": [
+        -561.0,
+        1421.0,
+        -64.0
+       ],
+       "b": [
+        -561.0,
+        1421.0,
+        -70.0
+       ],
+       "r": 12.0
+      }
+     ],
+     "LINK": [
+      {
+       "a": [
+        -523.685,
+        1476.147,
+        -99.302
+       ],
+       "b": [
+        -523.685,
+        1476.147,
+        -93.302
+       ],
+       "r": 12.0
+      },
+      {
+       "a": [
+        -523.685,
+        1476.147,
+        -117.302
+       ],
+       "b": [
+        -523.685,
+        1476.147,
+        -123.302
+       ],
+       "r": 12.0
+      }
+     ]
+    },
+    "bolt_axes": {
+     "UBJ": [
+      0.3073,
+      0.9458,
+      -0.1045
+     ],
+     "LBJ": [
+      -0.0,
+      -0.0,
+      -1.0
+     ],
+     "LINK": [
+      -0.0,
+      -0.0,
+      -1.0
+     ]
+    },
+    "caliper_lugs": [
+     {
+      "a": [
+       -593.0,
+       1490.877,
+       -173.238
+      ],
+      "b": [
+       -583.0,
+       1490.877,
+       -173.238
+      ],
+      "r": 8.0
+     },
+     {
+      "a": [
+       -593.0,
+       1457.377,
+       -231.262
+      ],
+      "b": [
+       -583.0,
+       1457.377,
+       -231.262
+      ],
+      "r": 8.0
+     }
+    ],
+    "bearing_ring": {
+     "name": "SKF 3208 A (double-row angular contact)",
+     "bore_r": 40.0,
+     "ring_r": 46.0,
+     "shoulder_r": 36.0,
+     "inner_face": [
+      -570.8,
+      1420.0,
+      -171.0
+     ],
+     "outer_face": [
+      -601.0,
+      1420.0,
+      -171.0
+     ],
+     "a": [
+      -567.8,
+      1420.0,
+      -171.0
+     ],
+     "b": [
+      -605.5,
+      1420.0,
+      -171.0
+     ],
+     "bore_end": [
+      -605.5,
+      1420.0,
+      -171.0
+     ]
+    }
+   }
+  }
+ }
+}

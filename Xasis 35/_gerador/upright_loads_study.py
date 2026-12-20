@@ -129,7 +129,9 @@ def unit(v):
     return v / np.linalg.norm(v)
 
 
-def solve(c, F, at):
+def solve(c, parts):
+    """``parts``: [(force, point), ...], the tyre's forces on the upright and where each acts."""
+    F = sum(f for f, _ in parts)
     """Forces ON the upright at its joints (chassis frame) balancing tyre force F applied at `at`."""
     o = c["LBJ"]
     cols, names = [], []
@@ -144,7 +146,7 @@ def solve(c, F, at):
         cols.append(np.concatenate([u, np.cross(p - o, u)]))
         names.append(nm)
     A = np.array(cols).T
-    rhs = -np.concatenate([F, np.cross(at - o, F)])
+    rhs = -np.concatenate([F, sum(np.cross(p - o, f) for f, p in parts)])
     cond = float(np.linalg.cond(A @ np.diag([1, 1, 1, 1, 1, 1])))
     x = np.linalg.solve(A, rhs)
     res = float(np.linalg.norm(A @ x - rhs))
@@ -191,16 +193,23 @@ def main():
         for name, cs in cases.items():
             fx, fy, fz = cs[ax]
             F = iso_force_to_ch(fx, fy, fz)
-            at = c["WC"] if (name.startswith("accel") and ax == "R" and fx != 0) else c["PATCH"]
-            r = solve(c, F, at)
+            # traction (rear, inboard drive: the shaft couple goes to the chassis) acts at the
+            # wheel centre; every other component (and braking: outboard brakes) at the patch
+            traction = ax == "R" and fx > 0
+            if traction:
+                f_wc = iso_force_to_ch(fx, 0.0, 0.0)
+                parts = [(f_wc, c["WC"]), (F - f_wc, c["PATCH"])]
+            else:
+                parts = [(F, c["PATCH"])]
+            r = solve(c, parts)
             # what the hub brings to the upright: tyre force moved to the wheel centre; with
             # outboard brakes the brake torque (moment about the spin axis) goes to the caliper
-            m_wc = np.cross(at - c["WC"], F)
+            m_wc = sum(np.cross(pt - c["WC"], f) for f, pt in parts)
             spin = np.array([1.0, 0.0, 0.0])
             braking = fx < 0
             caliper_T = float(np.dot(m_wc, spin)) if braking else 0.0
             m_bearing = m_wc - caliper_T * spin
-            row = {"desc": cs["desc"], "tyre_force_N": F.round(1).tolist(), "applied_at": "wheel centre" if at is c["WC"] else "contact patch",
+            row = {"desc": cs["desc"], "tyre_force_N": F.round(1).tolist(), "applied_at": "traction at the wheel centre, the rest at the patch" if traction else "contact patch",
                    "on_upright_N": {k: r[k].round(1).tolist() for k in ("UBJ", "LBJ", "LINK")},
                    "magnitude_N": {k: round(float(np.linalg.norm(r[k])), 1) for k in ("UBJ", "LBJ", "LINK")},
                    "axial_N": {"LCA_front": round(r["LCA_front_axial"], 1), "LCA_rear": round(r["LCA_rear_axial"], 1),

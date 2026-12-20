@@ -39,3 +39,7 @@ altair_model/.kpi_cache/
 
 # SolidWorks lock files (open documents)
 ~$*
+
+# Duplicate package of the 33.3 chassis assembly (kept locally, not tracked)
+MONT_CHASSI_SUSP_MOTOR/viva engenharia 1/
+MONT_CHASSI_SUSP_MOTOR/viva engenharia 1.zip

@@ -425,7 +425,11 @@ chassis CAD frame, ready to set up the optimisation.
 - **Assumed: the rear rod also goes on the UCA** (as the 2027 rear, concept H).
   The rear has no rocker yet. If its rod goes on the LCA, the two ball joints
   swap roles.
-- **Where the tyre force acts.** Braking at the contact patch: the brakes are
+- **Where the tyre force acts.** (Corrected 2026-12-20: in the rear
+  acceleration + cornering case the whole tyre force had been put at the wheel
+  centre; now only the traction is, the lateral and vertical forces act at the
+  patch. That case's rear LBJ went from 1552 to 2884 N and its bearing moment
+  from 0 to 384 N·m; no peak changed.) Braking at the contact patch: the brakes are
   outboard, so the caliper on the upright reacts the brake torque. The upright
   gets that torque through the caliper mounts, not the bearing. Traction at
   the rear wheel centre: the drive is inboard, so the shaft couple goes to the
@@ -472,7 +476,7 @@ so the parts open in place.
 | Front UBJ | nearly vertical | 11.9° | 2170 N | **1980 N** |
 | Front LBJ | vertical | 8.6° | 2908 N | 17 N |
 | Front tie rod | vertical (as built) | 8.5° | 514 N | 32 N |
-| Rear UBJ | horizontal, fore-aft | 0.7° | 2660 N | 501 N |
+| Rear UBJ | horizontal, fore-aft | 1.2° | 2660 N | 525 N |
 | Rear LBJ | vertical | 4.0° | 3060 N | 8 N |
 | Rear toe link | vertical (as built) | 5.9° | 1438 N | 47 N |
 
@@ -589,6 +593,33 @@ To set up the optimisation:
 - a support that keeps the load set in equilibrium;
 - the team's safety factor;
 - a stiffness target (for example camber and toe change at the contact patch).
+
+## Topology optimisation setup (`TO/TO_SETUP.md`)
+
+`_gerador/to_setup.py` writes the setup sheet from the design space and the
+load files: `TO/TO_SETUP.md` (to read) and `TO/to_setup.json` (to script from).
+The designer's inputs:
+
+- **safety factor 1.5** on the quasi-static loads;
+- **welded steel**, AISI 4130 or 1020 (typical handbook values, with a note on
+  the weaker zone near the welds);
+- **camber change at most 0.10°** under the 1.5 g cornering case, at the
+  unfactored loads. Where only displacements can be constrained, the proxy is
+  a relative Z displacement across the 3208's faces of at most 0.053 mm.
+
+**Supports are the real joints:** the UBJ in X, Y and Z, each LCA leg along
+its line, and the link along its line. That is six constraints, statically
+determinate, so the reactions must equal the joint forces of
+`LOADS/upright_loads.md` (× 1.5). This makes a built-in check of the model.
+
+**Applied loads per case:** the bearing seat's force and moment (at the
+bearing's centre, coupled to the Ø 80 bore) and the two caliper bolts'
+forces. Objective: minimum mass under all eight cases, with the stress and
+camber constraints.
+
+After the load correction above, the rear UBJ's bolt axis was re-optimised
+(about 6°): its axial load is 525 N, with 1.2° of misalignment. The design
+space was rebuilt with the new axis.
 
 ## Where the work goes
 

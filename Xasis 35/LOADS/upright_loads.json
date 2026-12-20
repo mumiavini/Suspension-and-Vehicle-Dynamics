@@ -160,7 +160,7 @@
       -695.3
      ],
      "bearing_moment_Nmm": [
-      -0.0,
+      0.0,
       0.0,
       0.0
      ],
@@ -211,7 +211,7 @@
       -2085.9
      ],
      "bearing_moment_Nmm": [
-      -0.0,
+      0.0,
       0.0,
       0.0
      ],
@@ -313,7 +313,7 @@
       -346.7
      ],
      "bearing_moment_Nmm": [
-      -0.0,
+      0.0,
       0.0,
       0.0
      ],
@@ -364,7 +364,7 @@
       -1233.6
      ],
      "bearing_moment_Nmm": [
-      -0.0,
+      0.0,
       455187.0,
       0.0
      ],
@@ -415,7 +415,7 @@
       -157.0
      ],
      "bearing_moment_Nmm": [
-      -0.0,
+      0.0,
       -57933.0,
       0.0
      ],
@@ -517,7 +517,7 @@
       -797.3
      ],
      "bearing_moment_Nmm": [
-      -0.0,
+      0.0,
       196135.0,
       0.0
      ],
@@ -570,7 +570,7 @@
       -849.8
      ],
      "bearing_moment_Nmm": [
-      -0.0,
+      0.0,
       0.0,
       0.0
      ],
@@ -620,7 +620,7 @@
       -2549.4
      ],
      "bearing_moment_Nmm": [
-      -0.0,
+      0.0,
       0.0,
       0.0
      ],
@@ -685,7 +685,7 @@
      -1677.8,
      -1198.4
     ],
-    "applied_at": "wheel centre",
+    "applied_at": "traction at the wheel centre, the rest at the patch",
     "on_upright_N": {
      "UBJ": [
       -638.6,
@@ -722,7 +722,7 @@
      "bearing_moment_Nmm": [
       0.0,
       0.0,
-      -0.0
+      0.0
      ],
      "caliper_torque_Nmm": 0.0
     },
@@ -770,7 +770,7 @@
       -1534.2
      ],
      "bearing_moment_Nmm": [
-      -0.0,
+      0.0,
       566115.0,
       0.0
      ],
@@ -820,7 +820,7 @@
       -165.4
      ],
      "bearing_moment_Nmm": [
-      -0.0,
+      0.0,
       -61031.0,
       0.0
      ],
@@ -885,17 +885,17 @@
      -1250.3,
      -1562.9
     ],
-    "applied_at": "wheel centre",
+    "applied_at": "traction at the wheel centre, the rest at the patch",
     "on_upright_N": {
      "UBJ": [
-      -1406.8,
+      130.5,
       662.1,
-      1530.4
+      1534.2
      ],
      "LBJ": [
-      -1153.0,
+      -2690.3,
       1039.3,
-      -3.5
+      -7.3
      ],
      "LINK": [
       996.9,
@@ -904,13 +904,13 @@
      ]
     },
     "magnitude_N": {
-     "UBJ": 2181.6,
-     "LBJ": 1552.3,
+     "UBJ": 1676.1,
+     "LBJ": 2884.1,
      "LINK": 1094.8
     },
     "axial_N": {
-     "LCA_front": -1806.3,
-     "LCA_rear": 280.8,
+     "LCA_front": -819.9,
+     "LCA_rear": -2112.6,
      "link": 1094.8
     },
     "hub": {
@@ -921,12 +921,12 @@
      ],
      "bearing_moment_Nmm": [
       0.0,
-      0.0,
-      -0.0
+      384473.0,
+      0.0
      ],
      "caliper_torque_Nmm": 0.0
     },
-    "check_residual": 1.4560794303711523e-11
+    "check_residual": 1.4551915228366852e-11
    }
   }
  },
@@ -968,11 +968,11 @@
     "peak_N": 2659.6,
     "peak_case": "bump_3g",
     "bolt_axis_min_thrust": [
-     -0.406,
-     -0.911,
-     0.07
+     0.307,
+     0.946,
+     -0.105
     ],
-    "max_thrust_N_on_that_axis": 497.1
+    "max_thrust_N_on_that_axis": 524.6
    },
    "LBJ": {
     "peak_N": 3060.2,
