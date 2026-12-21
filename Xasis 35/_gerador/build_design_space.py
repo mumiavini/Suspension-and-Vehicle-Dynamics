@@ -9,11 +9,16 @@ ones mirror X). All parts are drawn in the chassis frame, so they open in place.
 * ``TO\NAO_PROJETO_<FL|RL>.SLDPRT``: the non-design regions: the clevis ears at each joint,
   on the bolt axes the study picked (misalignment <= 12 deg, lowest thrust).
 * ``TO\MONT_TO.SLDASM``: both, with the wheels and the wishbone / link bars, to check them.
-* STEP copies of the two parts for the optimisation software.
+* Exchange copies of the two parts for the optimisation software (``export()``): STEP AP214 and
+  Parasolid ``.x_t`` (solid bodies) and binary STL in mm, untranslated (``to_run.py`` voxelises
+  it). SolidWorks' export preferences are set for the export and restored afterwards: with the
+  STEP output set to "3D curves" or STL "translate to positive space", the files come out as
+  sketch lines only, or moved.
 
 Every size is a placeholder until the parts (rod ends, hub, bearings, disc, caliper) are chosen.
 
-Usage:  python -I build_design_space.py
+Usage:  python -I build_design_space.py            (build everything)
+        python -I build_design_space.py --export   (only re-export the four parts)
 """
 import json
 import os
@@ -87,7 +92,48 @@ def subtract_caliper(b, c):
     print(f"   caliper cut: {(v0 - v1) / MM ** 3 / 1e3:.1f} cm3 removed", flush=True)
 
 
+# SolidWorks swconst values (SolidWorks.Interop.swconst.dll)
+_TOGGLES = {69: True, 71: True, 397: True, 497: False}   # STL binary, STL untranslated, STEP face props, no 3D curves
+_INTS = {75: 214, 142: 0, 78: 2, 211: 0}                    # STEP AP214, solids/surfaces, STL fine, STL in mm
+
+
+def export(b, doc, base):
+    """STEP, Parasolid and STL copies of an open part, with the export preferences forced and
+    then restored."""
+    old_t = {k: C(b.sw, "GetUserPreferenceToggle", k) for k in _TOGGLES}
+    old_i = {k: C(b.sw, "GetUserPreferenceIntegerValue", k) for k in _INTS}
+    try:
+        for k, v in _TOGGLES.items():
+            C(b.sw, "SetUserPreferenceToggle", k, v)
+        for k, v in _INTS.items():
+            C(b.sw, "SetUserPreferenceIntegerValue", k, v)
+        for ext in (".STEP", ".x_t", ".STL"):
+            err = C(doc, "SaveAs3", base + ext, 0, 2)
+            if err:
+                b.fail(f"export {os.path.basename(base)}{ext} (error {err})")
+    finally:
+        for k, v in old_t.items():
+            C(b.sw, "SetUserPreferenceToggle", k, bool(v))
+        for k, v in old_i.items():
+            C(b.sw, "SetUserPreferenceIntegerValue", k, int(v))
+
+
+def export_only():
+    b = B.Build()
+    for cid in ("FL", "RL"):
+        for stem in (f"ESPACO_PROJETO_{cid}", f"NAO_PROJETO_{cid}"):
+            p = os.path.join(TO, stem + ".SLDPRT")
+            doc = C(b.sw, "GetOpenDocumentByName", p) or C(b.sw, "OpenDoc6", p, 1, 1, "", B.byref_long(),
+                                                           B.byref_long())
+            export(b, doc, os.path.splitext(p)[0])
+            C(b.sw, "CloseDoc", C(doc, "GetTitle"))
+            print("exported", stem, flush=True)
+    return 1 if b.fails else 0
+
+
 def main():
+    if "--export" in sys.argv:
+        return export_only()
     d = json.load(open(DATA, encoding="utf-8"))
     b = B.Build()
     paths = {}
@@ -120,7 +166,7 @@ def main():
         vol = C(b.model.Extension, "CreateMassProperty").Volume / MM ** 3
         nb = len(C(b.model, "GetBodies2", 0, False) or [])
         print(f"{cid}: design space {vol / 1e3:.0f} cm3 in {nb} body/bodies, {cuts} keep-out cuts", flush=True)
-        C(b.model, "SaveAs3", os.path.splitext(p_space)[0] + ".STEP", 0, 0)
+        export(b, b.model, os.path.splitext(p_space)[0])
         # non-design: clevis ears
         b.model = b.new_doc(8)
         for jn, j in c["joints"].items():
@@ -138,7 +184,7 @@ def main():
         C(b.model, "ForceRebuild3", False)
         p_fixed = os.path.join(TO, f"NAO_PROJETO_{cid}.SLDPRT")
         b.save_as(p_fixed)
-        C(b.model, "SaveAs3", os.path.splitext(p_fixed)[0] + ".STEP", 0, 0)
+        export(b, b.model, os.path.splitext(p_fixed)[0])
         paths[cid] = (p_space, p_fixed)
     # check assembly: the design spaces with the wheels and the bars
     b.model = b.new_doc(9)

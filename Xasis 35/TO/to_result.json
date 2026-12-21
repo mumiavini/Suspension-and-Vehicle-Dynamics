@@ -1,0 +1,876 @@
+{
+ "FL": {
+  "h_mm": 4.0,
+  "mindim_mm": 12.0,
+  "elements": 116828,
+  "design_elements": 115472,
+  "nondesign_elements": 1356,
+  "design_space_volume_cm3": 7390.208,
+  "solver_minutes": null,
+  "iterations": 59,
+  "converged": true,
+  "volfrac_budget": 0.02,
+  "objective_history": [
+   2143640.0,
+   743042.0,
+   269647.0,
+   118671.0,
+   63396.1,
+   41612.3,
+   37694.7,
+   38535.7,
+   38511.1,
+   23531.0,
+   14699.1,
+   9654.17,
+   7236.35,
+   5850.87,
+   5012.92,
+   4456.85,
+   4068.18,
+   3783.24,
+   3585.51,
+   3449.46,
+   3350.28,
+   3271.68,
+   3205.39,
+   3150.59,
+   3104.44,
+   3065.58,
+   3029.49,
+   2996.46,
+   2971.6,
+   2951.82,
+   2933.91,
+   2916.59,
+   2900.38,
+   2885.77,
+   2871.2,
+   2857.72,
+   2845.21,
+   3836.1,
+   3778.04,
+   3744.05,
+   3712.12,
+   3685.53,
+   3659.84,
+   3636.78,
+   3616.19,
+   3596.56,
+   3577.09,
+   3558.75,
+   3544.88,
+   3533.71,
+   2346.29,
+   1989.53,
+   1833.68,
+   1752.07,
+   1706.05,
+   1682.78,
+   1673.02,
+   1666.86,
+   1663.32
+  ],
+  "threshold": 0.3,
+  "single_ear_joints": [
+   "LINK"
+  ],
+  "mass_design_kg": 0.875,
+  "mass_nondesign_kg": 0.681,
+  "mass_total_kg": 1.556,
+  "volume_fraction_kept": 0.0151,
+  "stl": "TO\\RESULT_FL.stl",
+  "png": "TO\\RESULT_FL.png",
+  "verification": {
+   "cases": {
+    "static_1g": {
+     "vm_max_MPa": 20.1,
+     "vm_max_away_from_ties_MPa": 20.1,
+     "vm_max_design_away_from_ties_MPa": 20.1,
+     "vm_p99_design_MPa": 12.0,
+     "camber_change_deg": -0.0031,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       -348.3,
+       -49.6,
+       1034.0
+      ],
+      "LBJ": [
+       421.6,
+       53.9,
+       13.6
+      ],
+      "LINK": [
+       -73.3,
+       -4.3,
+       -4.6
+      ]
+     }
+    },
+    "bump_3g": {
+     "vm_max_MPa": 60.2,
+     "vm_max_away_from_ties_MPa": 60.2,
+     "vm_max_design_away_from_ties_MPa": 60.2,
+     "vm_p99_design_MPa": 36.1,
+     "camber_change_deg": -0.0092,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       -1045.0,
+       -148.9,
+       3101.9
+      ],
+      "LBJ": [
+       1264.9,
+       161.7,
+       40.8
+      ],
+      "LINK": [
+       -220.0,
+       -12.8,
+       -13.9
+      ]
+     }
+    },
+    "braking_1.5g": {
+     "vm_max_MPa": 230.6,
+     "vm_max_away_from_ties_MPa": 80.5,
+     "vm_max_design_away_from_ties_MPa": 80.5,
+     "vm_p99_design_MPa": 66.2,
+     "camber_change_deg": -0.0072,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       -702.9,
+       1363.5,
+       1727.7
+      ],
+      "LBJ": [
+       217.0,
+       -4039.7,
+       7.0
+      ],
+      "LINK": [
+       485.9,
+       28.3,
+       30.6
+      ]
+     }
+    },
+    "acceleration": {
+     "vm_max_MPa": 10.0,
+     "vm_max_away_from_ties_MPa": 10.0,
+     "vm_max_design_away_from_ties_MPa": 10.0,
+     "vm_p99_design_MPa": 6.0,
+     "camber_change_deg": -0.0015,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       -173.7,
+       -24.8,
+       515.6
+      ],
+      "LBJ": [
+       210.2,
+       26.9,
+       6.8
+      ],
+      "LINK": [
+       -36.6,
+       -2.1,
+       -2.3
+      ]
+     }
+    },
+    "cornering_1.5g_outer": {
+     "vm_max_MPa": 90.3,
+     "vm_max_away_from_ties_MPa": 76.0,
+     "vm_max_design_away_from_ties_MPa": 76.0,
+     "vm_p99_design_MPa": 56.3,
+     "camber_change_deg": 0.0348,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       720.5,
+       -91.4,
+       1934.4
+      ],
+      "LBJ": [
+       -4125.8,
+       54.1,
+       -133.1
+      ],
+      "LINK": [
+       642.6,
+       37.4,
+       40.5
+      ]
+     }
+    },
+    "cornering_1.5g_inner": {
+     "vm_max_MPa": 15.0,
+     "vm_max_away_from_ties_MPa": 11.7,
+     "vm_max_design_away_from_ties_MPa": 11.7,
+     "vm_p99_design_MPa": 9.4,
+     "camber_change_deg": -0.006,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       -258.5,
+       -11.1,
+       227.6
+      ],
+      "LBJ": [
+       743.9,
+       18.1,
+       24.0
+      ],
+      "LINK": [
+       -119.4,
+       -6.9,
+       -7.5
+      ]
+     }
+    },
+    "brake1g_corner1g_outer": {
+     "vm_max_MPa": 178.8,
+     "vm_max_away_from_ties_MPa": 84.0,
+     "vm_max_design_away_from_ties_MPa": 84.0,
+     "vm_p99_design_MPa": 60.7,
+     "camber_change_deg": 0.0223,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       219.4,
+       1023.8,
+       2102.8
+      ],
+      "LBJ": [
+       -3180.7,
+       -3133.5,
+       -102.6
+      ],
+      "LINK": [
+       904.2,
+       52.6,
+       57.0
+      ]
+     }
+    },
+    "accel0.8g_corner1g_outer": {
+     "vm_max_MPa": 36.5,
+     "vm_max_away_from_ties_MPa": 31.7,
+     "vm_max_design_away_from_ties_MPa": 31.7,
+     "vm_p99_design_MPa": 23.2,
+     "camber_change_deg": 0.0138,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       177.9,
+       -58.3,
+       1226.7
+      ],
+      "LBJ": [
+       -1617.1,
+       43.8,
+       -52.2
+      ],
+      "LINK": [
+       248.9,
+       14.5,
+       15.7
+      ]
+     }
+    },
+    "cornering_1.5g_outer (unfactored)": {
+     "vm_max_MPa": 60.2,
+     "vm_max_away_from_ties_MPa": 50.7,
+     "vm_max_design_away_from_ties_MPa": 50.7,
+     "vm_p99_design_MPa": 37.5,
+     "camber_change_deg": 0.0232,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       480.3,
+       -61.0,
+       1289.6
+      ],
+      "LBJ": [
+       -2750.5,
+       36.0,
+       -88.7
+      ],
+      "LINK": [
+       428.4,
+       24.9,
+       27.0
+      ]
+     }
+    }
+   },
+   "expected_joint_forces_factored_N": {
+    "static_1g": {
+     "UBJ": [
+      -348.3,
+      -49.7,
+      1033.9
+     ],
+     "LBJ": [
+      421.7,
+      53.8,
+      13.6
+     ],
+     "LINK": [
+      -73.3,
+      -4.2,
+      -4.7
+     ]
+    },
+    "bump_3g": {
+     "UBJ": [
+      -1045.1,
+      -148.8,
+      3101.9
+     ],
+     "LBJ": [
+      1264.9,
+      161.7,
+      40.8
+     ],
+     "LINK": [
+      -220.0,
+      -12.8,
+      -13.8
+     ]
+    },
+    "braking_1.5g": {
+     "UBJ": [
+      -702.9,
+      1363.7,
+      1727.7
+     ],
+     "LBJ": [
+      216.6,
+      -4039.8,
+      7.1
+     ],
+     "LINK": [
+      486.3,
+      28.3,
+      30.6
+     ]
+    },
+    "acceleration": {
+     "UBJ": [
+      -173.7,
+      -24.8,
+      515.5
+     ],
+     "LBJ": [
+      210.3,
+      26.8,
+      6.8
+     ],
+     "LINK": [
+      -36.6,
+      -2.1,
+      -2.2
+     ]
+    },
+    "cornering_1.5g_outer": {
+     "UBJ": [
+      720.5,
+      -91.3,
+      1934.4
+     ],
+     "LBJ": [
+      -4125.9,
+      54.0,
+      -133.1
+     ],
+     "LINK": [
+      642.8,
+      37.3,
+      40.5
+     ]
+    },
+    "cornering_1.5g_inner": {
+     "UBJ": [
+      -258.5,
+      -11.1,
+      227.5
+     ],
+     "LBJ": [
+      744.0,
+      18.0,
+      24.0
+     ],
+     "LINK": [
+      -119.4,
+      -6.9,
+      -7.5
+     ]
+    },
+    "brake1g_corner1g_outer": {
+     "UBJ": [
+      219.3,
+      1023.9,
+      2102.7
+     ],
+     "LBJ": [
+      -3181.0,
+      -3133.6,
+      -102.6
+     ],
+     "LINK": [
+      904.7,
+      52.7,
+      57.0
+     ]
+    },
+    "accel0.8g_corner1g_outer": {
+     "UBJ": [
+      177.9,
+      -58.2,
+      1226.7
+     ],
+     "LBJ": [
+      -1617.1,
+      43.8,
+      -52.2
+     ],
+     "LINK": [
+      249.0,
+      14.5,
+      15.8
+     ]
+    }
+   }
+  }
+ },
+ "RL": {
+  "h_mm": 4.0,
+  "mindim_mm": 12.0,
+  "elements": 115853,
+  "design_elements": 114508,
+  "nondesign_elements": 1345,
+  "design_space_volume_cm3": 7328.512,
+  "solver_minutes": null,
+  "iterations": 53,
+  "converged": true,
+  "volfrac_budget": 0.02,
+  "objective_history": [
+   2417920.0,
+   859191.0,
+   324802.0,
+   184400.0,
+   222110.0,
+   315489.0,
+   395180.0,
+   184412.0,
+   88677.7,
+   44256.2,
+   24596.4,
+   15811.1,
+   11522.4,
+   9186.34,
+   7703.21,
+   6726.44,
+   6067.62,
+   5633.11,
+   5330.27,
+   5108.27,
+   4936.79,
+   4808.09,
+   4709.03,
+   4628.89,
+   4563.09,
+   4506.75,
+   4457.65,
+   4414.63,
+   4377.64,
+   4342.7,
+   4309.87,
+   4277.4,
+   4245.5,
+   4214.56,
+   4188.16,
+   4168.32,
+   4151.82,
+   5715.78,
+   5630.39,
+   5593.19,
+   5563.88,
+   5538.73,
+   5516.54,
+   3591.97,
+   2986.26,
+   2715.96,
+   2589.26,
+   2518.33,
+   2474.91,
+   2446.07,
+   2430.75,
+   2424.31,
+   2421.68
+  ],
+  "threshold": 0.3,
+  "single_ear_joints": [],
+  "mass_design_kg": 0.876,
+  "mass_nondesign_kg": 0.676,
+  "mass_total_kg": 1.552,
+  "volume_fraction_kept": 0.0152,
+  "stl": "TO\\RESULT_RL.stl",
+  "png": "TO\\RESULT_RL.png",
+  "verification": {
+   "cases": {
+    "static_1g": {
+     "vm_max_MPa": 49.9,
+     "vm_max_away_from_ties_MPa": 49.9,
+     "vm_max_design_away_from_ties_MPa": 49.9,
+     "vm_p99_design_MPa": 19.9,
+     "camber_change_deg": -0.0064,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       -415.4,
+       -5.4,
+       1274.3
+      ],
+      "LBJ": [
+       418.4,
+       3.9,
+       0.5
+      ],
+      "LINK": [
+       -2.9,
+       1.5,
+       -0.1
+      ]
+     }
+    },
+    "bump_3g": {
+     "vm_max_MPa": 149.8,
+     "vm_max_away_from_ties_MPa": 149.8,
+     "vm_max_design_away_from_ties_MPa": 149.8,
+     "vm_p99_design_MPa": 59.7,
+     "camber_change_deg": -0.0193,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       -1246.3,
+       -16.2,
+       3823.1
+      ],
+      "LBJ": [
+       1255.1,
+       11.8,
+       1.4
+      ],
+      "LINK": [
+       -8.8,
+       4.4,
+       -0.3
+      ]
+     }
+    },
+    "braking_1.5g": {
+     "vm_max_MPa": 59.7,
+     "vm_max_away_from_ties_MPa": 45.3,
+     "vm_max_design_away_from_ties_MPa": 45.3,
+     "vm_p99_design_MPa": 34.4,
+     "camber_change_deg": 0.003,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       -130.1,
+       427.5,
+       560.4
+      ],
+      "LBJ": [
+       365.8,
+       -1373.1,
+       0.8
+      ],
+      "LINK": [
+       -235.9,
+       117.2,
+       -8.7
+      ]
+     }
+    },
+    "acceleration": {
+     "vm_max_MPa": 88.6,
+     "vm_max_away_from_ties_MPa": 69.7,
+     "vm_max_design_away_from_ties_MPa": 69.7,
+     "vm_p99_design_MPa": 54.5,
+     "camber_change_deg": -0.0022,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       -997.3,
+       1349.1,
+       1728.1
+      ],
+      "LBJ": [
+       -930.3,
+       2125.4,
+       -1.6
+      ],
+      "LINK": [
+       1927.6,
+       -957.8,
+       71.1
+      ]
+     }
+    },
+    "cornering_1.5g_outer": {
+     "vm_max_MPa": 111.4,
+     "vm_max_away_from_ties_MPa": 88.4,
+     "vm_max_design_away_from_ties_MPa": 88.4,
+     "vm_p99_design_MPa": 70.4,
+     "camber_change_deg": 0.051,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       1119.1,
+       -4.9,
+       2293.4
+      ],
+      "LBJ": [
+       -4598.2,
+       26.8,
+       -5.0
+      ],
+      "LINK": [
+       44.2,
+       -21.9,
+       1.6
+      ]
+     }
+    },
+    "cornering_1.5g_inner": {
+     "vm_max_MPa": 16.9,
+     "vm_max_away_from_ties_MPa": 13.0,
+     "vm_max_design_away_from_ties_MPa": 13.0,
+     "vm_p99_design_MPa": 10.8,
+     "camber_change_deg": -0.0084,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       -295.8,
+       -1.6,
+       258.8
+      ],
+      "LBJ": [
+       691.1,
+       -1.4,
+       0.8
+      ],
+      "LINK": [
+       -6.2,
+       3.1,
+       -0.2
+      ]
+     }
+    },
+    "brake1g_corner1g_outer": {
+     "vm_max_MPa": 85.8,
+     "vm_max_away_from_ties_MPa": 76.3,
+     "vm_max_design_away_from_ties_MPa": 76.3,
+     "vm_p99_design_MPa": 64.6,
+     "camber_change_deg": 0.0296,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       407.9,
+       758.4,
+       1485.8
+      ],
+      "LBJ": [
+       -1479.5,
+       -2426.4,
+       -1.0
+      ],
+      "LINK": [
+       -398.3,
+       197.9,
+       -14.7
+      ]
+     }
+    },
+    "accel0.8g_corner1g_outer": {
+     "vm_max_MPa": 143.8,
+     "vm_max_away_from_ties_MPa": 102.9,
+     "vm_max_design_away_from_ties_MPa": 102.9,
+     "vm_p99_design_MPa": 71.8,
+     "camber_change_deg": 0.0358,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       201.8,
+       1001.2,
+       2287.7
+      ],
+      "LBJ": [
+       -4001.8,
+       1595.3,
+       -4.8
+      ],
+      "LINK": [
+       1463.1,
+       -727.0,
+       54.0
+      ]
+     }
+    },
+    "cornering_1.5g_outer (unfactored)": {
+     "vm_max_MPa": 74.3,
+     "vm_max_away_from_ties_MPa": 58.9,
+     "vm_max_design_away_from_ties_MPa": 58.9,
+     "vm_p99_design_MPa": 46.9,
+     "camber_change_deg": 0.034,
+     "joint_forces_on_upright_N": {
+      "UBJ": [
+       746.1,
+       -3.3,
+       1529.0
+      ],
+      "LBJ": [
+       -3065.5,
+       17.9,
+       -3.4
+      ],
+      "LINK": [
+       29.4,
+       -14.6,
+       1.1
+      ]
+     }
+    }
+   },
+   "expected_joint_forces_factored_N": {
+    "static_1g": {
+     "UBJ": [
+      -415.5,
+      -5.4,
+      1274.4
+     ],
+     "LBJ": [
+      418.3,
+      3.9,
+      0.4
+     ],
+     "LINK": [
+      -2.8,
+      1.5,
+      -0.2
+     ]
+    },
+    "bump_3g": {
+     "UBJ": [
+      -1246.3,
+      -16.2,
+      3823.0
+     ],
+     "LBJ": [
+      1255.1,
+      11.9,
+      1.4
+     ],
+     "LINK": [
+      -8.7,
+      4.3,
+      -0.3
+     ]
+    },
+    "braking_1.5g": {
+     "UBJ": [
+      -130.1,
+      427.3,
+      560.2
+     ],
+     "LBJ": [
+      365.9,
+      -1373.1,
+      0.8
+     ],
+     "LINK": [
+      -235.8,
+      117.1,
+      -8.7
+     ]
+    },
+    "acceleration": {
+     "UBJ": [
+      -997.3,
+      1349.1,
+      1728.1
+     ],
+     "LBJ": [
+      -930.3,
+      2125.5,
+      -1.5
+     ],
+     "LINK": [
+      1927.6,
+      -957.9,
+      71.1
+     ]
+    },
+    "cornering_1.5g_outer": {
+     "UBJ": [
+      1119.2,
+      -4.8,
+      2293.4
+     ],
+     "LBJ": [
+      -4598.1,
+      26.7,
+      -5.1
+     ],
+     "LINK": [
+      44.0,
+      -21.9,
+      1.7
+     ]
+    },
+    "cornering_1.5g_inner": {
+     "UBJ": [
+      -295.8,
+      -1.7,
+      258.9
+     ],
+     "LBJ": [
+      691.0,
+      -1.5,
+      0.8
+     ],
+     "LINK": [
+      -6.1,
+      3.0,
+      -0.3
+     ]
+    },
+    "brake1g_corner1g_outer": {
+     "UBJ": [
+      408.0,
+      758.4,
+      1485.8
+     ],
+     "LBJ": [
+      -1479.4,
+      -2426.4,
+      -1.0
+     ],
+     "LINK": [
+      -398.5,
+      198.0,
+      -14.7
+     ]
+    },
+    "accel0.8g_corner1g_outer": {
+     "UBJ": [
+      201.9,
+      1001.2,
+      2287.6
+     ],
+     "LBJ": [
+      -4001.9,
+      1595.2,
+      -4.8
+     ],
+     "LINK": [
+      1463.1,
+      -727.0,
+      54.0
+     ]
+    }
+   }
+  }
+ }
+}

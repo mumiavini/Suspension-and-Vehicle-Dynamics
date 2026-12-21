@@ -22,7 +22,7 @@ as they are, for reference.
 | `LOADS/upright_loads.md`, `.json` | Forces at the upright's connections, front and rear, per load case (input for the topology optimisation) | `_gerador/upright_loads_study.py` |
 | `BRAKES/` | The team's brake disc and calipers (`FREIO 2027`, from Downloads 2026-12-18), and `brakes.json` with their placement | team CAD; `_gerador/brake_study.py` |
 | `LOADS/brake_loads.md`, `.json` | Caliper bolt forces and bearing loads per case | `_gerador/brake_study.py` |
-| `TO/` | Design space for the uprights' topology optimisation: `ESPACO_PROJETO_<FL,RL>` (where material may go), `NAO_PROJETO_<FL,RL>` (fixed clevis ears), STEP copies, and `MONT_TO.SLDASM` to check them with the wheels | `_gerador/design_space_study.py`, `build_design_space.py` |
+| `TO/` | Design space for the uprights' topology optimisation: `ESPACO_PROJETO_<FL,RL>` (where material may go), `NAO_PROJETO_<FL,RL>` (fixed clevis ears), STEP / Parasolid `.x_t` / STL copies, and `MONT_TO.SLDASM` to check them with the wheels; the TO result: `RESULT_<FL,RL>.stl` / `.png`, `TO_RESULT.md`, `to_result.json` | `_gerador/design_space_study.py`, `build_design_space.py`, `to_run.py` |
 | `MONT_XASIS35_SUSP_PDF.SLDASM` | Xasis 35 with `SUSP_PDF`, four wheels, the team's rocker tabs and damper support, the new rockers, pullrods and coil-overs at ride, the four uprights, the rack and the tie rods, all fixed | built |
 | `_gerador/build_pdf_suspension.py` | Builds the last two through SolidWorks | |
 
@@ -680,12 +680,68 @@ determinate, so the reactions must equal the joint forces of
 
 **Applied loads per case:** the bearing seat's force and moment (at the
 bearing's centre, coupled to the Ø 80 bore) and the two caliper bolts'
-forces. Objective: minimum mass under all eight cases, with the stress and
-camber constraints.
+forces. Objective: the stiffest layout (minimum weighted compliance, all
+cases) within a mass budget, with the stress and camber constraints; see the
+next section for why not minimum mass.
 
 After the load correction above, the rear UBJ's bolt axis was re-optimised
 (about 6°): its axial load is 525 N, with 1.2° of misalignment. The design
 space was rebuilt with the new axis.
+
+## Topology optimisation result (`TO/TO_RESULT.md`, 2026-12-21)
+
+`_gerador/to_run.py` runs the set-up above in OptiStruct 2026.1, headless, on
+this machine, and writes `TO/TO_RESULT.md`, `TO/to_result.json`,
+`TO/RESULT_<FL,RL>.stl` (the smoothed iso-surface, chassis frame, mm) and
+`TO/RESULT_<FL,RL>.png`. The solver files (GBs) go to `TO/run/`, which git
+ignores.
+
+```powershell
+& .venv\Scripts\python.exe "Xasis 35\_gerador\to_run.py" --h 4 --corners FL RL --nt 8
+```
+
+`--skip-opt` re-thresholds and re-verifies the last densities; `--restart`
+continues an interrupted run from them (OptiStruct writes `*_rst<it>.*`).
+Two runs in parallel on this 8 GB machine crashed MUMPS once (ERROR 3423):
+run the corners one after the other.
+
+| | FL | RL |
+|---|---|---|
+| Converged | iteration 57 | iteration 52 |
+| Mass, thresholded (density ≥ 0.3), steel | 1.56 kg (0.88 design + 0.68 fixed) | 1.55 kg (0.88 + 0.68) |
+| von Mises, structure (away from the bolt / bearing ties), worst case × 1.5 | 84 MPa (brake + corner) | 150 MPa (bump 3 g) |
+| Camber change, 1.5 g cornering, unfactored | 0.023° | 0.034° |
+| Joint forces vs `LOADS/upright_loads.json` × 1.5 | within 0.5 N | within 0.2 N |
+
+Limits: 210 MPa (1020) and 0.10°. The 231 MPa front peak is at the caliper
+lug's RBE tie (a point-load singularity), not in the structure.
+
+**Front toe link (the tie-rod clevis) on one ear:** at density 0.3 only one
+of its ears joins the body; the other joins only at about 0.1. The optimiser
+carries the tie rod's load (at most 905 N × 1.5) through one ear with the bolt
+in bending. Designer's call: a second ear (double shear) or a single-shear
+mount sized for it.
+
+How the model got here (each was a wrong answer first):
+
+- **The STEP copies held only curves.** SolidWorks' STEP preference was "3D
+  curves", and its STL export moved each part to positive space.
+  `build_design_space.py` now forces solids / AP214 / untranslated mm for the
+  export, writes STEP + Parasolid `.x_t` + STL, and restores the user's
+  preferences (`--export` re-exports without rebuilding).
+- **The leg and link supports first used local coordinate systems**, and the
+  reactions did not satisfy statics. They are now stiff pinned rods (CROD)
+  along each line to a grounded node; the reactions then match the load study.
+- **A rigid RBE2 across a clevis let the optimiser drop an ear for free.**
+  Each clevis bolt is now an Ø 8 beam (CBAR) from each ear to the joint centre.
+- **Minimum mass did not give a part.** It left a 1.2 % grey truss (no
+  element above density 0.6), thinner than 4 mm voxels resolve, and the rear
+  run lost a load path (ERROR 312). The objective is now minimum weighted
+  compliance with the design volume ≤ 2 % (`--volfrac`, a mass budget: design
+  intent, not a computed value; it needs `MINDENS` below a third of it).
+
+The result is a load-path map, not a part: rebuild it as a weldment over the
+STL, then check that part with its own static run and the welds in fatigue.
 
 ## Where the work goes
 
