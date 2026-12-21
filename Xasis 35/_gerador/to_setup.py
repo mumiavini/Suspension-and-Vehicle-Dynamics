@@ -112,9 +112,14 @@ def write_md(o):
       "bearing bore's axis is tilted: `bearing_axis_outboard`). Every target and factor here is a "
       "designer's input (design_intent).\n")
     a("## 1. Files and import\n")
-    a("- Design space: `ESPACO_PROJETO_FL.STEP`, `ESPACO_PROJETO_RL.STEP` (one body each).")
-    a("- Non-design regions: `NAO_PROJETO_FL.STEP`, `NAO_PROJETO_RL.STEP`: the clevis ears at each joint "
-      "(at the front UBJ: the ball joint's stud boss), the caliper's two M6 lugs and the 3208 bearing's seat ring.")
+    a("- **Already run:** `_gerador/to_run.py` runs this whole set-up in OptiStruct headless (voxel mesh) and "
+      "writes `TO_RESULT.md`, `RESULT_<FL|RL>.stl` / `.png`. The sections below are the same model, to rebuild "
+      "it in HyperMesh with a finer tetra mesh.")
+    a("- Design space: `ESPACO_PROJETO_FL.STEP`, `ESPACO_PROJETO_RL.STEP` (one body each); the same as "
+      "Parasolid `.x_t` and STL (mm, untranslated).")
+    a("- Non-design regions: `NAO_PROJETO_FL.STEP`, `NAO_PROJETO_RL.STEP` (and `.x_t`, `.STL`): the clevis ears "
+      "at each joint (at the front UBJ: the ball joint's stud boss), the caliper's two M6 lugs and the 3208 "
+      "bearing's seat ring.")
     a("- In HyperMesh: import both in the chassis frame without moving them (units mm, N, t, s; "
       "E in MPa). Tetra-mesh both bodies with shared nodes on the common faces (element size 2-3 mm, "
       "1.5 mm in the ears and lugs), two property collectors: `DESIGN` (PSOLID, the design space) and "
@@ -134,7 +139,10 @@ def write_md(o):
     a("## 3. Optimisation (OptiStruct cards)\n")
     a("- **Design variable:** `DTPL` (topology) on `DESIGN`, with `MINDIM` as above (and `MAXDIM` ≈ 3×MINDIM "
       "if you want members rather than lumps).")
-    a(f"- **Objective:** minimise `MASS` (DRESP1 MASS on `DESIGN`), all eight load cases at once (factored by **{sf}**).")
+    a(f"- **Objective:** minimise the weighted compliance (`WCOMP`) of all the load cases (the eight factored by "
+      f"**{sf}**, weight 1 each), with the design volume fraction ≤ a budget (`VOLFRAC`; `to_run.py` uses 2 %, "
+      "about 1.2 kg of steel: a design-intent mass budget, not a computed value). Minimising `MASS` was tried first "
+      "and left a grey truss (1.2 % of the space, no element above density 0.6) thinner than 4 mm voxels resolve.")
     a(f"- **Stress:** `STRESS=` on the DTPL card (von Mises ≤ **{lim:.0f} MPa**, the 1020 Sy, under the loads × {sf}). "
       "OptiStruct's topology stress constraint is global and approximate: verify the rebuilt part with a "
       "normal linear static run.")
