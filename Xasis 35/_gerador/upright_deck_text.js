@@ -1,5 +1,5 @@
 // The slides of build_upright_deck.js.
-module.exports = ({ R, EX, MESH, RL22, EAR, setup }) => ({ build: ({ pres, C, add, pic, txt, stat, list, bar, card, cap, axis }) => {
+module.exports = ({ R, EX, MESH, RL22, EAR, FAT, BOLT, setup }) => ({ build: ({ pres, C, add, pic, txt, stat, list, bar, card, cap, axis }) => {
   const K = ["static_1g", "bump_3g", "braking_1.5g", "acceleration", "cornering_1.5g_outer", "cornering_1.5g_inner", "brake1g_corner1g_outer", "accel0.8g_corner1g_outer"];
   const NAME = { "static_1g": "Standing still", "bump_3g": "3 g bump", "braking_1.5g": "Braking 1.5 g", "acceleration": "Acceleration 1.09 g", "cornering_1.5g_outer": "Cornering 1.5 g, outer",
     "cornering_1.5g_inner": "Cornering 1.5 g, inner", "brake1g_corner1g_outer": "Brake 1 g + corner 1 g", "accel0.8g_corner1g_outer": "Accel 0.8 g + corner 1 g" };
@@ -7,10 +7,9 @@ module.exports = ({ R, EX, MESH, RL22, EAR, setup }) => ({ build: ({ pres, C, ad
     "brake1g_corner1g_outer": "brake1g_corner1g_outer_corner", "accel0.8g_corner1g_outer": "accel0_corner" };
   Object.keys(NAME).forEach(k => { NAME[k] = NAME[k].replace(/ g\b/g, "\u00a0g").replace(/corner (?=1)/, "corner\u00a0"); });
   const vm = (c, k) => { const x = R[c].cases[k].vm_max_away, r = Math.round(x); return x % 1 === 0.5 && r % 2 ? r - 1 : r; }, SF = setup.safety_factor, LIM = setup.stress_limit_MPa;
-  const UN = "cornering_1.5g_outer (unfactored)", cam = c => Math.abs(R[c].cases[UN].camber_deg).toFixed(3) + "°";
+  const cam = c => (Math.abs(R[c].cases["cornering_1.5g_outer"].camber_deg) / SF).toFixed(3) + "°";
   const worst = c => Math.max(...K.map(k => vm(c, k)));
-  // the front's worst value away from the tie-rod ear's sharp corner
-  const rest = Math.max(...K.flatMap(k => R.FL.cases[k].spots.filter(q => Math.hypot(q[1] + 28, q[2] + 36, q[3] + 81) > 6).map(q => q[0])));
+  const kc = v => `${Math.floor(v / 1000)},000`;
   const f1 = x => x.toFixed(1), len = v => Math.hypot(...v);
 
   // ---- cover
@@ -23,17 +22,17 @@ module.exports = ({ R, EX, MESH, RL22, EAR, setup }) => ({ build: ({ pres, C, ad
   pic(s, "RL_corner_iso", 9.7, 0.5, 3.2, 6.5, "Rear upright, stress in 1.5 g cornering");
 
   // ---- summary
-  s = add("Summary", "The rear passes; the front has one corner over the limit",
+  s = add("Summary", "Both uprights pass with the loads multiplied by 1.5",
     "Stress is von Mises at the surface with the loads multiplied by 1.5, leaving out 3 mm round the bolt holes and the bearing seat. Camber is at the real 1.5 g cornering load. The limits are the yield strength of AISI 1020 and the 0.10 degree target.");
   [["FL", "Front", 0.6], ["RL", "Rear", 6.8]].forEach(([c, n, x]) => {
     card(s, x, 1.45, 5.9, 3.85);
     pic(s, c === "FL" ? "FL_brake1g_corner1g_outer_corner" : "RL_corner_iso", x + 0.2, 1.6, 1.9, 3.55, `${n} upright in its worst load case`);
     txt(s, `${n}, ${R[c].mass_kg.toFixed(2)} kg`, x + 2.35, 1.6, 3.4, 0.4, { fontSize: 20, bold: true });
     const v = worst(c);
-    stat(s, `${v} MPa`, c === "FL" ? `at one sharp corner; ${rest} MPa elsewhere, limit ${LIM.toFixed(0)} MPa` : `highest stress, limit ${LIM.toFixed(0)} MPa`, x + 2.35, 2.0, 3.4, v > LIM ? C.accent1 : C.text1);
+    stat(s, `${v} MPa`, `highest stress, limit ${LIM.toFixed(0)} MPa`, x + 2.35, 2.0, 3.4, v > LIM ? C.accent1 : C.text1);
     stat(s, cam(c), `camber change, limit ${setup.camber_max_deg.toFixed(2)}°`, x + 2.35, 3.5, 3.4);
   });
-  txt(s, [{ text: "Not covered: ", options: { bold: true } }, { text: "weld strength and fatigue, the M6 caliper threads, kerb strikes and crash loads. The parts are not ready to cut until the tie-rod arm weld and the caliper mounting are settled." }], 0.6, 5.6, 12.1, 0.9, { fontSize: 18 });
+  txt(s, [{ text: "This holds if ", options: { bold: true } }, { text: "the welds go right through the plate and their roots are inspected. " }, { text: "Not covered: ", options: { bold: true } }, { text: "kerb strikes, crash loads and the sizes of the bought parts, which are still estimates." }], 0.6, 5.6, 12.1, 0.9, { fontSize: 18 });
 
   // ---- model
   pres.addSection({ title: "Model" });
@@ -68,31 +67,32 @@ module.exports = ({ R, EX, MESH, RL22, EAR, setup }) => ({ build: ({ pres, C, ad
   // ---- front
   pres.addSection({ title: "Front" });
   grid("FL", "Front", "Front: braking and cornering are what load it");
-  s = add("Front", "Front braking: the stress peaks at the caliper plate", "Whole part on the left, the caliper plate enlarged on the right. The bolt load enters the model through a few nodes at each hole, so the magenta ring is not a reliable value.");
+  s = add("Front", "Front braking: the caliper plate now has margin", "Whole part on the left, the caliper plate enlarged on the right. The bolt load enters the model through a few nodes at each hole, so the magenta ring is not a reliable value.");
   pic(s, "FL_brake_iso_out", 0.6, 1.4, 2.9, 5.0, "Front upright in braking");
   pic(s, "FL_brake_close_iso_out", 3.7, 1.4, 5.0, 5.0, "Caliper plate in braking, enlarged");
-  stat(s, `${vm("FL", "braking_1.5g")} MPa`, "at the corners where the plate meets the side plate and housing", 9.1, 1.35, 3.6, C.accent1);
-  list(s, ["Each caliper bolt pulls with up to 4.4 kN, 6.6 kN with the 1.5 factor", `${Math.round(R.FL.cases["braking_1.5g"].vm_max)} MPa shows at the bolt holes (magenta). The load enters the model there, so check the M6 threads by hand`, "The rest of the part is lightly loaded"], 9.1, 3.05, 3.6, 3.2);
+  stat(s, `${vm("FL", "braking_1.5g")} MPa`, "where the plate's long edges run into the housing; the first design had 208", 9.1, 1.35, 3.6);
+  list(s, ["Each caliper bolt pulls with up to 4.4 kN, 6.6 kN with the 1.5 factor", `${Math.round(R.FL.cases["braking_1.5g"].vm_max)} MPa shows at the bolt holes (magenta). The load enters the model there, so the M6 threads are checked by hand`, "The rest of the part is lightly loaded"], 9.1, 3.05, 3.6, 3.2);
   bar(s, 9.1, 6.2);
 
-  s = add("Front", "One corner of the tie-rod arm goes over the limit", "Case: 1 g braking plus 1 g cornering, loads times 1.5. Same part and loads, only the element size changes. A peak that keeps rising at a sharp inside corner has no true value in a linear model; the average within 3 mm is what stays the same.");
-  pic(s, "FL_ear_22", 0.6, 1.4, 3.0, 3.0, "Tie-rod ear corner, 2.2 mm mesh"); pic(s, "FL_ear_17", 3.8, 1.4, 3.0, 3.0, "Tie-rod ear corner, 1.7 mm mesh");
-  cap(s, `2.2 mm mesh: ${EAR[1].peak} MPa`, 0.6, 4.45, 3.0, { align: "center" }); cap(s, `1.7 mm mesh: ${EAR[2].peak} MPa`, 3.8, 4.45, 3.0, { align: "center" });
-  bar(s, 2.1, 5.0);
+  s = add("Front", `Two front details redrawn: peak ${EAR.ear_before} MPa down to ${worst("FL")}`, "Both designs on the same 1.7 mm mesh, loads times 1.5. Tie-rod arm: 1 g braking plus 1 g cornering. Caliper plate: 1.5 g braking. The chart is the new design on three meshes; a peak in a perfectly sharp inside corner keeps rising as the mesh gets finer, so the welds there are judged in fatigue.");
+  [["FL_ear", "Tie-rod arm", 0.6, 1.3], ["FL_lug", "Caliper plate", 0.6, 4.05]].forEach(([f, n, x, y]) => ["before", "after"].forEach((t, i) => {
+    pic(s, `${f}_${t}`, x + i * 3.1, y, 2.9, 2.3, `${n}, ${t}`);
+    const v = f === "FL_ear" ? (i ? EAR.mesh[2].ear : EAR.ear_before) : (i ? vm("FL", "braking_1.5g") : 208);
+    cap(s, `${n} ${t}: ${v} MPa`, x + i * 3.1, y + 2.32, 2.9, { align: "center" }); }));
   const cat = MESH.map(p => `${p.size_mm.toFixed(1)} mm`);
   s.addChart(pres.charts.LINE, [
-    { name: "Tie-rod arm corner", labels: cat, values: EAR.map(e => e.peak) },
-    { name: "Average within 3 mm of it", labels: cat, values: EAR.map(e => e.mean_3mm) },
+    { name: "Lower plate at the housing", labels: cat, values: EAR.mesh.map(e => e.housing) },
+    { name: "Tie-rod arm corner", labels: cat, values: EAR.mesh.map(e => e.ear) },
     { name: "Caliper plate, braking", labels: cat, values: MESH.map(p => Math.round(p.cases["braking_1.5g"].vm_max_away)) },
     { name: "Limit", labels: cat, values: MESH.map(() => LIM) }],
-    { ...axis, x: 7.0, y: 1.3, w: 5.8, h: 4.1, chartColors: [C.accent1, C.accent4, C.accent2, C.accent5], lineSize: 2.5, lineDataSymbolSize: 8, valAxisMinVal: 50, valAxisMaxVal: 250, valAxisMajorUnit: 50, showLegend: true, legendPos: "b",
-      showTitle: true, title: "Stress (MPa) against element size", titleFontFace: "+mn-lt", titleFontSize: 14, titleColor: C.text1, altText: "Stress against element size" });
-  list(s, [`The corner is perfectly sharp in the model, so its stress grows with a finer mesh. Within 3 mm the average stays at ${EAR[2].mean_3mm} MPa`, "It is where the weld goes: give it a fillet or run-out and check it in fatigue", `The caliper plate settles just under the limit: ${MESH.map(p => Math.round(p.cases["braking_1.5g"].vm_max_away)).join(", ")} MPa`], 0.6, 5.55, 12.1, 1.3, { fontSize: 15 });
+    { ...axis, x: 7.0, y: 1.3, w: 5.8, h: 3.6, chartColors: [C.accent1, C.accent4, C.accent2, C.accent5], lineSize: 2.5, lineDataSymbolSize: 8, valAxisMinVal: 50, valAxisMaxVal: 250, valAxisMajorUnit: 50, showLegend: true, legendPos: "b",
+      showTitle: true, title: "New design: stress (MPa) against element size", titleFontFace: "+mn-lt", titleFontSize: 14, titleColor: C.text1, altText: "Stress against element size" });
+  list(s, ["The tie-rod ears now flare from 20 to 28 mm into the side plate", "The caliper plate's long edges now run on as near tangents to the housing", `The worst point is now where the lower plate meets the housing: ${EAR.mesh.map(e => e.housing).join(", ")} MPa on 3.0, 2.2 and 1.7 mm meshes. It is a sharp corner, so it keeps rising; read clear of the corner, no weld exceeds ${Math.round(FAT.FL.static_weld_stress.MPa)} MPa`], 7.1, 5.0, 5.6, 1.75, { fontSize: 14 });
 
   s = add("Front", "Front cornering: the upper arm bends, camber moves " + cam("FL"), "Left: stress with loads times 1.5. Right: displacement of the same case, drawn 150 times larger than real. The red lines are the shape at rest.");
   pic(s, "FL_corner_iso", 0.6, 1.4, 3.3, 4.8, "Front upright in cornering, stress"); bar(s, 0.75, 6.3);
   pic(s, "FL_corner_shape", 4.6, 1.4, 3.5, 4.8, "Front upright in cornering, deflection drawn 150 times larger"); bar(s, 5.0, 6.3, "viridis", ["0", "deflection", "0.125 mm"]);
-  stat(s, `${vm("FL", "cornering_1.5g_outer")} MPa`, "where the lower plate meets the housing (side-plate bends: " + Math.round(R.FL.cases["cornering_1.5g_outer"].spots[1][0]) + " MPa)", 9.1, 1.35, 3.6);
+  stat(s, `${vm("FL", "cornering_1.5g_outer")} MPa`, "where the lower plate meets the housing (side-plate bends: " + Math.round(R.FL.cases["cornering_1.5g_outer"].spots[2][0]) + " MPa)", 9.1, 1.35, 3.6);
   stat(s, cam("FL"), "camber change at the real 1.5 g load", 9.1, 2.95, 3.6);
   list(s, ["The tyre's side force tries to roll the wheel, so the arm above the hub bends most", "Shape drawn 150× larger; red lines show it at rest"], 9.1, 4.65, 3.6, 1.8);
 
@@ -136,12 +136,35 @@ module.exports = ({ R, EX, MESH, RL22, EAR, setup }) => ({ build: ({ pres, C, ad
     { x: 9.1, y: 1.5, w: 3.6, colW: [1.0, 1.3, 1.3], fontSize: 14, color: C.text1, rowH: 0.38, border: { type: "none" }, objectName: "Natural frequencies" });
   list(s, [`The wheel turns ${(100 / 3.6 / (2 * Math.PI * 0.2526)).toFixed(0)} times a second at 100 km/h`, "Bare upright, no wheel or brake mass: the real corner will be lower", "Shapes only, drawn much larger than real"], 9.1, 3.8, 3.6, 2.6);
 
+  // ---- welds and fasteners
+  pres.addSection({ title: "Welds and bolts" });
+  s = add("Welds and bolts", "The welds last, but only if their roots are inspected", "Structural hot-spot stress method (IIW). At every weld line the stress is read 0.4 and 1.0 plate thicknesses away and extrapolated to the weld. The colour is the largest swing between any two load cases at the real loads. Fatigue class 71 for a weld from one side with full penetration and inspected root, 36 if the root is not inspected, safety factor 1.25 on stress. The classes come from secondary sources quoting the IIW 2008 recommendations: check the original. The 100,000 cycle target is our own assumption: 20 worst-case swings per km for 5000 km.");
+  [["FL", "Front", 0.6], ["RL", "Rear", 4.6]].forEach(([c, n, x]) => { pic(s, `${c}_weld_iso`, x, 1.4, 3.6, 4.6, `${n}: stress swing at the welds`); cap(s, `${n}: worst swing ${Math.round(FAT[c].range_max_MPa)} MPa`, x, 6.02, 3.6, { align: "center" }); });
+  bar(s, 2.9, 6.4, "stress", ["0", "swing", "154 MPa"]);
+  stat(s, kc(FAT.FL.cycles["one side"]), "front: worst-case swings to failure, target 100,000", 9.1, 1.35, 3.6);
+  stat(s, kc(FAT.RL.cycles["one side"]), "rear: the same", 9.1, 2.85, 3.6);
+  list(s, [`Without root inspection: only ${kc(FAT.FL.cycles["root not inspected"])} front and ${kc(FAT.RL.cycles["root not inspected"])} rear`, `Static strength of the welds, loads times 1.5: ${Math.round(FAT.FL.static_weld_stress.MPa)} MPa front, ${Math.round(FAT.RL.static_weld_stress.MPa)} MPa rear, limit ${LIM.toFixed(0)}`, "The rear side plate was widened at the toe-link ears: its worst swing was 169 MPa", "The target is our assumption: 20 worst swings per km for 5000 km"], 9.1, 4.25, 3.6, 2.4, { fontSize: 14 });
+
+  const b8 = c => BOLT[c].bolt.grades["8.8"];
+  s = add("Welds and bolts", "M6 class 8.8 caliper bolts hold; stronger ones do not help", "Hand calculation with EN 1993-1-8 resistances, loads times 1.5, thread in the shear plane. Fully tightening a 10.9 or 12.9 bolt would pull harder than the thread in the 1020 plate can take. Bolt fatigue is not checked. The bearing is held outboard by a retaining compound at 6.5 MPa, the least shear strength in the data sheet, at room temperature.");
+  pic(s, "FL_brake_close_iso_rear", 0.6, 1.4, 4.4, 4.9, "Front caliper plate, seen from the rear");
+  const th = (t, i) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text1 }, align: i ? "right" : "left" } }), pc = v => `${Math.round(v * 100)}%`;
+  s.addTable([["Check", "Front", "Rear"].map(th), ...[
+    ["Worst bolt shear, real load", ...["FL", "RL"].map(c => `${f1(BOLT[c].bolt.shear_N / 1000)} kN`)],
+    ["Class 8.8 bolt, share of strength used", ...["FL", "RL"].map(c => pc(b8(c).use))],
+    ["Plate thread, fully tightened 8.8", ...["FL", "RL"].map(c => pc(b8(c).thread_use_at_full_preload))],
+    ["Plate thread, fully tightened 10.9", ...["FL", "RL"].map(c => pc(BOLT[c].bolt.grades["10.9"].thread_use_at_full_preload))],
+    ["Outward push on the bearing", ...["FL", "RL"].map(c => `${f1(BOLT[c].bearing.push_outboard_N / 1000)} kN`)],
+    ["Retaining compound can hold", ...["FL", "RL"].map(c => `${Math.round(BOLT[c].bearing.compound_holds_N / 1000)} kN`)]].map((q, k) => q.map((t, i) => ({ text: t, options: { align: i ? "right" : "left", fill: { color: k % 2 ? C.background2 : C.background1 } } })))],
+    { x: 5.4, y: 1.5, w: 7.3, colW: [4.7, 1.3, 1.3], fontSize: 16, color: C.text1, rowH: 0.42, valign: "middle", border: { type: "none" }, objectName: "Bolt and bearing checks" });
+  list(s, ["Use class 8.8: tightening a 10.9 or 12.9 fully would overload the thread in the plate", "In hard braking the joint slips and the bolts carry shear, so keep the holes close-fitting", "A shoulder stops the bearing inboard; a retaining compound such as Loctite 641 holds it outboard"], 5.4, 4.75, 7.3, 1.8);
+
   // ---- next
   pres.addSection({ title: "Next steps" });
-  s = add("Next steps", "Fix two front details and check the welds before cutting");
-  pic(s, "FL_ear_17", 0.6, 1.4, 4.2, 2.45, "Tie-rod arm corner, brake plus corner"); pic(s, "FL_brake_close_iso_rear", 0.6, 4.0, 4.2, 2.6, "Caliper plate in braking, seen from the rear");
-  const st = [["Fix the front tie-rod arm and caliper plate", "Add run-out to the ear, thicken or radius the plate, then run again"], ["Size the welds", "Static strength and fatigue, starting with the tie-rod arm corner"],
-    ["Check the M6 caliper bolts", "Thread strength in 10 mm of 1020 steel, or change to through bolts"], ["Hold the bearing outboard", "Keeper plate or retaining compound: there is no room for a circlip"], ["Confirm the bought parts", "Ball joint taper, CV joint, hub nut and rod ends are still estimates"]];
+  s = add("Next steps", "What is left before cutting metal");
+  pic(s, "FL_weld_iso_out", 0.6, 1.4, 2.2, 5.0, "Front upright welds"); pic(s, "RL_weld_iso_out", 2.9, 1.4, 2.2, 5.0, "Rear upright welds");
+  const st = [["Confirm the bought parts", "Ball joint taper, CV joint, hub nut and rod ends are still estimates, and the shape is cut to them"], ["Agree the welds with the welder", "Full penetration on 3 mm plate, roots inspected; weld a sample joint first and cut it open"],
+    ["Check the wishbone ends", "Small areas stand up to 4 mm outside the space kept for the moving links"], ["Choose bolts and compound", "M6 class 8.8 for the calipers; a retaining compound rated for the hub's temperature"], ["Decide on kerb and crash loads", "Neither is in the load cases yet"]];
   st.forEach(([a, b], i) => { const y = 1.45 + i * 1.0;
     s.addText(String(i + 1), { shape: pres.ShapeType.ellipse, x: 5.4, y: y + 0.04, w: 0.5, h: 0.5, fill: { color: i ? C.text1 : C.accent1 }, color: C.background1, bold: true, fontSize: 16, align: "center", valign: "middle", margin: 0, objectName: `Step ${i + 1}` });
     txt(s, a, 6.15, y, 6.5, 0.36, { fontSize: 18, bold: true }); txt(s, b, 6.15, y + 0.37, 6.5, 0.45); });

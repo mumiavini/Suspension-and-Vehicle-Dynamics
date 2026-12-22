@@ -207,17 +207,37 @@ def main(what):
     if do("close") and "FL" in q:
         for v in ("iso_out", "iso_rear"):
             stress(q["FL"], "braking_1.5g", f"FL_brake_close_{v}.png", v, focus=(0, 20, 20), scale=52, size=(1300, 1100))
-    if do("ear") and "FL" in q:                                                # the tie-rod arm's ear, on two meshes
-        at, rows = np.array([-28.0, -36.0, -81.5]), []
-        for t, f in (("30", Part("FL", os.path.join("fine_3", "PART_FL"))), ("22", Part("FL")), ("17", q["FL"])):
-            vm = f.vm[f.case("brake1g_corner1g_outer")]
-            r = np.linalg.norm(f.X - at, axis=1)
-            rows.append({"peak": round(float(vm[r < 3].max())), "mean_3mm": round(float(vm[(r < 3) & (vm > 0)].mean()))})
-            m = f.poly(vm=vm)
-            shot(f"FL_ear_{t}.png", [(m, STRESS)], (-0.55, -0.75, -0.35), edges=m, focus=(-24, -44, -80), scale=30,
+    if do("ear") and "FL" in q:                                  # the two front details, before and after
+        old = Part("FL", os.path.join("v1", "fine"))             # the first design's 1.7 mm run
+        for t, f in (("before", old), ("after", q["FL"])):
+            m = f.poly(vm=f.vm[f.case("brake1g_corner1g_outer")])
+            shot(f"FL_ear_{t}.png", [(m, STRESS)], (-0.55, -0.75, -0.35), edges=m, focus=(-28, -44, -80), scale=36,
                  size=(1000, 1000))
+            stress(f, "braking_1.5g", f"FL_lug_{t}.png", "iso_out", focus=(0, 20, 20), scale=56, size=(1000, 1000))
+        rows = []
+        for f in (Part("FL", os.path.join("fine_3", "PART_FL")), Part("FL"), q["FL"]):
+            vm = f.vm[f.case("brake1g_corner1g_outer")]
+            peak = lambda at, rad: float(vm[np.linalg.norm(f.X - np.array(at), axis=1) < rad].max())
+            rows.append({"ear": round(peak((-38, -36, -81), 6)), "housing": round(max(peak((-31, 27, -37), 6), peak((-31, -27, -37), 6)))})
+        o = old.vm[old.case("brake1g_corner1g_outer")]
+        was = float(o[np.linalg.norm(old.X - np.array([-28.0, -36.0, -81.0]), axis=1) < 3].max())
+        rows = {"mesh": rows, "ear_before": round(was)}
         json.dump(rows, open(os.path.join(RUN, "ear.json"), "w"))
-        print("tie-rod ear corner, 3.0 / 2.2 / 1.7 mm:", rows)
+        print("tie-rod ear and housing corner, 3.0 / 2.2 / 1.7 mm:", rows)
+    if do("fatigue"):
+        for c in q:
+            z = np.load(os.path.join(RUN, f"fatigue_{c}.npz"))
+            body = q[c].poly()
+            for v in ("iso", "iso_out"):
+                d = np.array(VIEWS[v], float) / np.linalg.norm(VIEWS[v])     # only the welds this camera sees
+                see = np.array([len(body.ray_trace(m + 1.0 * d, m + 600 * d)[0]) == 0 for m in (z["a"] + z["b"]) / 2])
+                n = int(see.sum())
+                P = np.stack([z["a"][see], z["b"][see]], 1).reshape(-1, 3) + 2.0 * d
+                ln = pv.PolyData(P, lines=np.hstack([np.full((n, 1), 2), np.arange(2 * n).reshape(-1, 2)]).ravel())
+                ln.cell_data["ds"] = z["ds"][see]
+                shot(f"{c}_weld_{v}.png", [(body, dict(color="#d3dadf")),
+                     (ln, dict(scalars="ds", cmap=ramp(), clim=(0, 154), n_colors=14, line_width=20, ambient=0.9, diffuse=0.2,
+                               render_lines_as_tubes=True))], v, edges=body)
     if do("modes"):
         for c in q:
             res = json.load(open(os.path.join(RUN, f"EXTRA_{c}", "result.json")))

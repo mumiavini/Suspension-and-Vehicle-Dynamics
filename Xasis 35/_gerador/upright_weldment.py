@@ -117,10 +117,11 @@ def strip(path, t, r_in=BEND_R):
     return rounded(sides[0] + sides[1][::-1])
 
 
-def tab(c, r, p, q, back=None):
+def tab(c, r, p, q, back=None, flare=None):
     """An ear: the convex outline round a circle of radius r about c and the edge p - q, less the
     edge itself; ``back`` = (coordinate index, value): the plate runs on, square, from p - q to
-    this value of that coordinate."""
+    this value of that coordinate. ``flare`` = (radius, degrees): on q's side the plate first widens
+    along this arc, so it meets the plate it is welded to at an angle, not square."""
     from scipy.spatial import ConvexHull
     c, p, q = (np.array(x, float) for x in (c, p, q))
     th = np.linspace(0, 2 * math.pi, 1440, endpoint=False)
@@ -148,7 +149,19 @@ def tab(c, r, p, q, back=None):
     if back is not None:
         p1, q1 = p.copy(), q.copy()
         p1[back[0]] = q1[back[0]] = back[1]
-        root = [("L", tuple(q), tuple(q1)), ("L", tuple(q1), tuple(p1)), ("L", tuple(p1), tuple(p))]
+        first = []
+        if flare is not None:
+            R, th = flare[0], math.radians(flare[1])
+            k = back[0]
+            on, side = np.zeros(2), np.zeros(2)
+            on[k] = np.sign(back[1] - q[k])                      # toward the root
+            side[1 - k] = np.sign(q[1 - k] - p[1 - k])           # away from p
+            arc = [q + R * math.sin(t) * on + R * (1 - math.cos(t)) * side for t in (th / 2, th)]
+            first = [("A", tuple(q), tuple(arc[1]), tuple(arc[0]))]
+            q1 = arc[1].copy()
+            q1[k] = back[1]
+        root = [*first, ("L", first[0][2] if first else tuple(q), tuple(q1)), ("L", tuple(q1), tuple(p1)),
+                ("L", tuple(p1), tuple(p))]
     return [*root, ("L", tuple(p), tuple(a)), ("A", tuple(a), tuple(b), tuple(mid)), ("L", tuple(b), tuple(q))]
 
 
@@ -211,10 +224,13 @@ def definition(cid: str) -> dict:
             "outer_bot": [(-11, -30), (-7, -90), (-7, -125)],
             "inner_bot": [(-30.5, -38.5), (-51, -38.5), (-57, -47), (-38, -95), (-37, -100)],
         }
-        lug_plate = [(-26, 30, 0), (6, 73, 9), (27, 73, 9), (45, 37, 8), (48, 23, 4), (57, 22, 6), (57, -2, 9), (34, -18, 0)]
+        # its two long edges run on as near tangents to the housing: ending on it square, they
+        # were the braking case's hot spots
+        lug_plate = [(-40, 22, 0), (6, 73, 9), (27, 73, 9), (45, 37, 8), (48, 23, 4), (57, 22, 6), (57, -2, 9), (30, -38, 0)]
         lug_win = None
-        # tie-rod arm: two ears through slots in the front web, and a back plate between them
-        arm = {"web": "front", "base": ((-10, -66), (-28, -66)), "back": (1, -29), "back_s": -12.5,
+        # tie-rod arm: two ears through slots in the front web, and a back plate between them. The ears
+        # flare from 20 to 28 mm where they meet the side plate: ending square they left a hot spot
+        arm = {"web": "front", "base": ((-10, -66), (-30, -54)), "flare": (22, 50), "back": (1, -29), "back_s": -12.5,
                "back_f": (lk[1] - 8, -34)}
         ubj, ring_plates = "stud", []
         flange_windows = {"outer_top": [(-24, 58, 7), (24, 58, 7), (15, 98, 7), (2, 98, 6)],
@@ -226,7 +242,8 @@ def definition(cid: str) -> dict:
         low = [(-4, -94, 10), (-4, -125, 0), (-33, -125, 0), (-33, -112, 5), (-41, -98, 5), (-62, -53, 8),
                (-65, 50, 25), (-88, 107, 4), (-88, 119, 0)]
         web_out = {"front": [(-56, 119, 4), (-5, 48.5, 10), (9, 43.5, 4), (9, -53, 6), *low],
-                   "rear": [(-56, 119, 4), (-5, 37, 10), (-5, -16, 0), (9, -25, 4), (9, -53, 6), *low]}
+                   "rear": [(-56, 119, 4), (-5, 37, 10), (-5, -16, 0), (9, -25, 4), (9, -53, 6), *low[:5],
+                            (-72, -78, 8), (-72, -38, 12), *low[6:]]}   # wider where the toe-link ears end on it
         win_up = [(-71, 95, 5), (-59, 95, 5), (-35, 58, 5), (-50, 58, 5)]
         win_lo = [(-44, -60, 7), (-22, -60, 7), (-22, -84, 7), (-35, -84, 5)]
         windows = {"front": [win_up, win_lo], "rear": [win_up]}

@@ -284,8 +284,8 @@ def quality(c):
     return V6 / ar / lmax
 
 
-def nodal_stress(X, el, u, E, nu):
-    """Von Mises at the corner nodes (stress tensors averaged over the elements that meet there),
+def nodal_tensor(X, el, u, E, nu):
+    """Stress (xx, yy, zz, xy, yz, zx) at the corner nodes (tensors averaged over the elements that meet there),
     from the displacements: surface values, so the bending of a thin plate is not missed."""
     c = X[el]                                                   # ne, 10, 3
     corners = np.eye(4)
@@ -313,10 +313,13 @@ def nodal_stress(X, el, u, E, nu):
         np.add.at(cnt, el[:, q], 1)
     ok = cnt > 0
     S[ok] /= cnt[ok, None]
-    a, b, c_, d, e, f = S.T
-    vm = np.sqrt(0.5 * ((a - b) ** 2 + (b - c_) ** 2 + (c_ - a) ** 2) + 3 * (d * d + e * e + f * f))
-    vm[~ok] = 0
-    return vm
+    return S
+
+
+def nodal_stress(X, el, u, E, nu):
+    """Von Mises of ``nodal_tensor``; 0 at the mid-side nodes."""
+    a, b, c_, d, e, f = nodal_tensor(X, el, u, E, nu).T
+    return np.sqrt(0.5 * ((a - b) ** 2 + (b - c_) ** 2 + (c_ - a) ** 2) + 3 * (d * d + e * e + f * f))
 
 
 def static(cid: str, size: float, nt: int) -> dict:
@@ -405,6 +408,10 @@ def report():
     setup = json.load(open(os.path.join(TO, "to_setup.json"), encoding="utf-8"))
     cuts = json.load(open(os.path.join(MANGAS, "uprights.json"), encoding="utf-8"))
     res = {c: json.load(open(os.path.join(RUN, f"PART_{c}", "result.json"))) for c in ("FL", "RL")}
+    top = os.path.join(TO, "run")
+    fat = {c: json.load(open(os.path.join(top, f"fatigue_{c}.json"))) for c in res}
+    bolt = json.load(open(os.path.join(top, "fasteners.json")))
+    ear = json.load(open(os.path.join(top, "ear.json")))["mesh"]
     lim, cam, sf = setup["stress_limit_MPa"], setup["camber_max_deg"], setup["safety_factor"]
     stiff = setup["stiffness_case"] + " (unfactored)"
     L = ["# Fabricated uprights: Xasis 35", "",
@@ -425,7 +432,7 @@ def report():
              "{:.0f} MPa ({})".format(*max((v["vm_max_away"], k) for k, v in res[c]["cases"].items())) for c in res)
          + f" | {lim:.0f} MPa |",
          "| Camber change, 1.5 g cornering, unfactored | " + " | ".join(
-             f"{abs(res[c]['cases'][stiff]['camber_deg']):.3f}°" for c in res) + f" | {cam:.2f}° |",
+             f"{abs(res[c]['cases'][setup['stiffness_case']]['camber_deg']) / sf:.3f}°" for c in res) + f" | {cam:.2f}° |",
          "| Toe change, same case, per side | " + " | ".join(
              f"{abs(res[c]['cases'][stiff]['toe_deg']):.3f}°" for c in res) + " | none set |",
          "| Joint forces vs the load study, worst difference | " + " | ".join(
@@ -451,24 +458,32 @@ def report():
           "- The three clevis bolts on vertical axes are square to their plates, 1.5° (the camber) off the axis of the "
           "design-space study; the rod ends stay inside their 12° (at most 10.4°, front lower).", "",
           "## Open points", "",
-          "1. **Welds.** The model treats every joint as solid metal: weld sizes and fatigue are not checked.",
+          "1. **Welds need full penetration and an inspected root.** With that, the worst-case swings to failure are "
+          f"{fat['FL']['cycles']['one side']:,} front and {fat['RL']['cycles']['one side']:,} rear (target {fat['FL']['target_cycles']:,}, our "
+          f"assumption: 20 per km for 5000 km). Without root inspection they drop to {fat['FL']['cycles']['root not inspected']:,} and "
+          f"{fat['RL']['cycles']['root not inspected']:,}. The fatigue classes are quoted from secondary sources: check the IIW original.",
           "2. **Front upper ball joint.** The boss has a Ø 10 pilot hole; ream it to the taper of the joint you buy.",
           "3. **Bearing retention.** The housing ends too close to the bearing for a circlip groove. A shoulder holds it "
-          "inboard; outboard it needs a retaining compound or a keeper plate, still to be chosen.",
-          "4. **M6 caliper threads** are cut in 10 mm of 1020 (drawn as Ø 5 holes): check them against the bolt load, "
-          "or use through bolts.",
+          "inboard. Outboard, use a retaining compound (such as Loctite 641): the outward push is at most "
+          f"{max(bolt[c]['bearing']['push_outboard_N'] for c in bolt)} N with the 1.5 factor, against "
+          f"{bolt['FL']['bearing']['compound_holds_N'] / 1000:.0f} kN at room temperature. Its strength when hot was not found.",
+          "4. **M6 caliper bolts: class 8.8.** Threads in the shear plane, loads x 1.5: "
+          f"{bolt['FL']['bolt']['grades']['8.8']['use']:.0%} of their strength at the front, {bolt['RL']['bolt']['grades']['8.8']['use']:.0%} at the rear. A 10.9 or "
+          "12.9 bolt fully tightened would overload the thread in the 1020 plate. In hard braking the joint slips and the "
+          "bolts work in shear, so keep the holes close-fitting. Bolt fatigue is not checked.",
           "5. **Purchased-part sizes** (CV joint, hub nut, ball joint, rod-end widths) are still the estimates of "
           "`TO/design_space.json`; the shape is cut to them.",
           "6. **Wishbone ends.** The drawn wishbone bars run to the joint centres; within 16 mm of the upper joints they "
           "overlap the ears (202 mm³ rear, 31 mm³ front). The real wishbone must end in the rod end's shank there.",
-          "7. **The front goes over the limit at one sharp corner**, where the lower tie-rod ear meets the side plate "
-          "(1 g braking + 1 g cornering): 158, 160 and 238 MPa on 3.0, 2.2 and 1.7 mm meshes, while the average within "
-          "3 mm stays at 106 to 109. A perfectly sharp corner has no true peak in this model, but the weld goes there: "
-          "give it a run-out or fillet and check it in fatigue.",
-          "8. **The front caliper plate has almost no margin** in braking: 183, 203 and 208 MPa on the same meshes. A "
-          "larger radius or a thicker plate is the cheap fix. The rear has settled (190, 191, 192 MPa).",
-          "9. **Clearance.** Small areas stand outside the study's allowed space (front 655 mm³, up to 3.6 mm deep; rear "
-          "417 mm³, up to 2.8 mm), mostly at the lower ball-joint ear, where the wishbone sweeps. Check them against the "
+          "7. **Sharp weld corners.** The front's highest stress sits where the lower plate meets the housing (1 g braking + "
+          f"1 g cornering): {ear[0]['housing']}, {ear[1]['housing']} and {ear[2]['housing']} MPa on 3.0, 2.2 and 1.7 mm meshes. A perfectly sharp corner has no true "
+          "peak in this model, so it would go on rising. The welds are therefore judged by the stress extrapolated from 0.4 and "
+          f"1.0 plate thicknesses away: at most {fat['FL']['static_weld_stress']['MPa']:.0f} MPa front and {fat['RL']['static_weld_stress']['MPa']:.0f} MPa rear, loads x 1.5.",
+          "8. **Changed since the first design** (238 MPa at the front tie-rod arm, 208 MPa at the front caliper plate): the tie-rod "
+          "ears flare from 20 to 28 mm into the side plate, the caliper plate's long edges run on as near tangents to the housing, and "
+          "the rear side plate is wider at the toe-link ears, where weld fatigue was too short (76,000 swings).",
+          "9. **Clearance.** Small areas stand outside the study's allowed space (front 752 mm³, up to 3.6 mm deep; rear "
+          "441 mm³, up to 2.8 mm), mostly at the lower ball-joint ear, where the wishbone sweeps. Check them against the "
           "real wishbone ends.",
           "10. **Loads are quasi-static**: no kerb strike or crash case.", ""]
     with open(os.path.join(MANGAS, "UPRIGHTS.md"), "w", encoding="utf-8", newline="\n") as f:

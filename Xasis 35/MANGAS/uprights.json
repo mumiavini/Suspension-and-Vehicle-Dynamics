@@ -3,32 +3,32 @@
   "arm_back": 30.6,
   "bearing_housing": 476.8,
   "boss_UBJ": 108.5,
-  "caliper_plate": 135.5,
+  "caliper_plate": 148.9,
   "ear_LBJ_lower": 76.9,
   "ear_LBJ_upper": 79.3,
-  "ear_LINK_1": 59.8,
-  "ear_LINK_2": 59.8,
+  "ear_LINK_1": 71.6,
+  "ear_LINK_2": 71.6,
   "flange_inner_bot": 135.1,
   "flange_inner_top": 134.7,
   "flange_outer_bot": 88.5,
   "flange_outer_top": 74.6,
-  "web_front": 219.0,
+  "web_front": 216.4,
   "web_rear": 213.8
  },
  "FR": {
   "arm_back": 30.6,
   "bearing_housing": 476.8,
   "boss_UBJ": 108.5,
-  "caliper_plate": 135.5,
+  "caliper_plate": 148.9,
   "ear_LBJ_lower": 76.9,
   "ear_LBJ_upper": 79.3,
-  "ear_LINK_1": 59.8,
-  "ear_LINK_2": 59.8,
+  "ear_LINK_1": 71.6,
+  "ear_LINK_2": 71.6,
   "flange_inner_bot": 135.1,
   "flange_inner_top": 134.7,
   "flange_outer_bot": 88.5,
   "flange_outer_top": 74.5,
-  "web_front": 218.9,
+  "web_front": 216.4,
   "web_rear": 213.8
  },
  "RL": {
@@ -50,7 +50,7 @@
   "ring_plate_2_part1": 24.8,
   "ring_plate_2_part2": 5.7,
   "web_front": 312.6,
-  "web_rear": 270.9
+  "web_rear": 297.4
  },
  "RR": {
   "arm_back": 13.1,
@@ -71,6 +71,6 @@
   "ring_plate_2_part1": 24.8,
   "ring_plate_2_part2": 5.7,
   "web_front": 312.6,
-  "web_rear": 270.9
+  "web_rear": 297.4
  }
 }

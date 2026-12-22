@@ -754,16 +754,20 @@ list of pieces and the open points.
 
 | | Front | Rear | Limit |
 |---|---|---|---|
-| Mass, each | 1.89 kg | 2.26 kg | - |
-| Worst von Mises away from the holes, loads x 1.5 | **238 MPa** at one sharp corner, 208 elsewhere | 192 MPa | 210 MPa |
-| Camber change, 1.5 g cornering, unfactored | 0.046° | 0.038° | 0.10° |
+| Mass, each | 1.93 kg | 2.29 kg | - |
+| Worst von Mises away from the holes, loads x 1.5 | 202 MPa | 191 MPa | 210 MPa |
+| Same, at the welds, read clear of the sharp corners | 147 MPa | 160 MPa | 210 MPa |
+| Weld fatigue, worst-case swings, root inspected | 111,000 | 173,000 | 100,000 (our assumption) |
+| Camber change, 1.5 g cornering, unfactored | 0.045° | 0.037° | 0.10° |
 
-The 238 MPa is where the lower tie-rod ear meets the side plate; it grows with a
-finer mesh (the corner is perfectly sharp in the model) but the weld goes there,
-so it needs a run-out or fillet and a fatigue check. The caliper plate's 208 MPa
-in braking is at the limit. Bolt holes, threads and welds are not verified.
-Buckling is far away (load factor above 100) and the bare upright's first mode is
-at 244 Hz front, 290 Hz rear.
+**The weld roots must be inspected**: without that the fatigue class drops and the
+lives fall to 14,000 and 23,000 swings. The front's 202 MPa is a sharp corner where
+the lower plate meets the housing; it grows with a finer mesh, so the welds are
+judged by the stress extrapolated from outside the corner. Caliper bolts: M6 class
+8.8 (93 % used at the front); a stronger bolt fully tightened would overload the
+thread. The bearing needs a retaining compound outboard. Buckling
+is far away (load factor above 100) and the bare upright's first mode is at 258 Hz
+front, 299 Hz rear.
 
 ```powershell
 & .venv\Scripts\python.exe -I "Xasis 35\_gerador\build_upright.py"              # the four parts (about 2 min)
@@ -771,7 +775,10 @@ at 244 Hz front, 290 Hz rear.
 & .venv\Scripts\python.exe "Xasis 35\_gerador\check_upright.py" --fit --fea --size 2.2
 & .venv\Scripts\python.exe "Xasis 35\_gerador\simulate_upright.py" --extra        # buckling, natural frequencies (15 min)
 & .venv\Scripts\python.exe "Xasis 35\_gerador\simulate_upright.py" --fine 1.7     # the results quoted here (12 min)
-& .venv\Scripts\python.exe "Xasis 35\_gerador\simulate_upright.py" --fine 1.7 --gather --report
+& .venv\Scripts\python.exe "Xasis 35\_gerador\simulate_upright.py" --fine 1.7 --gather
+& .venv\Scripts\python.exe "Xasis 35\_gerador\fatigue_upright.py"                # weld fatigue, from the 1.7 mm run
+& .venv\Scripts\python.exe "Xasis 35\_gerador\fasteners_upright.py"              # caliper bolts, bearing retention
+& .venv\Scripts\python.exe "Xasis 35\_gerador\simulate_upright.py" --fine 1.7 --report
 ```
 
 To change the design, edit the outlines in `upright_weldment.py` (upright frame:
@@ -783,6 +790,11 @@ again. What the checks caught on the way:
   A ring plate at each end of the housing fixed it.
 - **The lower ball-joint foot was too narrow** for braking (476 MPa), so it was
   widened.
+- **The front tie-rod ears ended square on the side plate** (238 MPa at a sharp
+  corner), so they now flare into it. The caliper plate (208 MPa) now runs on into
+  the housing instead of ending on it: 137 MPa.
+- **The rear toe-link ears' weld was too short-lived** (76,000 swings), so the
+  side plate is wider there.
 - **A 0.3 µm rounding error left a film of metal across the bearing bore.** The
   positions are now rounded, and the check stops on flat elements.
 

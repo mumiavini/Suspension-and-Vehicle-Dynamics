@@ -295,7 +295,7 @@ def build(b: Upright, cid: str, mirror: bool, d: dict | None = None):
     w = "web_" + arm["web"]
     for i, v in enumerate(d["link_ears_v"]):
         b.plate(f"ear_LINK_{i + 1}", "v", v, U.T_EAR,
-                [U.tab(lk[:2], 12.0, *arm["base"], arm["back"]), U.circle(lk[:2], 4.0)], RGB["ear"], through=[w, "flange_inner_bot"])
+                [U.tab(lk[:2], 12.0, *arm["base"], arm["back"], arm.get("flare")), U.circle(lk[:2], 4.0)], RGB["ear"], through=[w, "flange_inner_bot"])
     v1, v0 = d["link_ears_v"][0] - U.T_EAR / 2, d["link_ears_v"][1] + U.T_EAR / 2
     face = d["webs"][arm["web"]]
     tip = arm["back_f"][0] if arm["web"] == "front" else arm["back_f"][1]

@@ -11,8 +11,9 @@ const setup = J(path.join(X35, "TO", "to_setup.json"));
 const R = Object.fromEntries(["FL", "RL"].map(c => [c, J(path.join(RUN, "fine_1.7", `PART_${c}`, "result.json"))]));   // the finest mesh
 const EX = { FL: J(path.join(RUN, "EXTRA_FL", "result.json")), RL: J(path.join(RUN, "EXTRA_RL", "result.json")) };
 const MESH = [J(path.join(RUN, "fine_3", "PART_FL", "result.json")), J(path.join(RUN, "PART_FL", "result.json")), R.FL], RL22 = J(path.join(RUN, "PART_RL", "result.json"));
+const FAT = { FL: J(path.join(RUN, "fatigue_FL.json")), RL: J(path.join(RUN, "fatigue_RL.json")) }, BOLT = J(path.join(RUN, "fasteners.json"));
 const EAR = J(path.join(RUN, "ear.json"));                        // 3.0, 2.2, 1.7 mm
-const T = require("./upright_deck_text.js")({ R, EX, MESH, RL22, EAR, setup });
+const T = require("./upright_deck_text.js")({ R, EX, MESH, RL22, EAR, FAT, BOLT, setup });
 
 const THEME = { name: "PUCPR Racing", headFontFace: "Calibri", bodyFontFace: "Calibri", colors: {
   dk1: "14171A", lt1: "FFFFFF", dk2: "4A535C", lt2: "EFF2F4", accent1: "CF4A1E", accent2: "2F62B5",
