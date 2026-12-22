@@ -15,7 +15,7 @@ as they are, for reference.
 | `RODA_ESTRELA.SLDPRT` | The team's wheel ("roda estrela"), copied from `Ultimos conceitos/SUSP_W/`, with its `P_CENTER` / `P_CENTER_B` reference points | team CAD |
 | `SUSP_DIA/` | The team's front dampers (with springs), rockers, rocker tabs and damper support, from `Mont_SuspDia.zip` (2026-12-08), and `placement.json` with their poses on the chassis | team CAD |
 | `MANGAS/MANGA_<FL,FR,RL,RR>.SLDPRT` | First sketch of each upright, from the PDF points | built |
-| `MANGAS/UPRIGHT_<FL,FR,RL,RR>.SLDPRT` | The fabricated uprights (weldments, one body per piece), `MONT_UPRIGHTS.SLDASM` with the four on the car, joined STEP / STL, and `UPRIGHTS.md` with the check | `_gerador/upright_weldment.py`, `build_upright.py`, `check_upright.py` |
+| `MANGAS/UPRIGHT_<FL,FR,RL,RR>.SLDPRT` | The fabricated uprights (weldments, one body per piece), `MONT_UPRIGHTS.SLDASM` with the four on the car, joined STEP / STL, and `UPRIGHTS.md` with the check, `UPRIGHT_SIMULATIONS.pptx` with the simulation pictures | `_gerador/upright_weldment.py`, `build_upright.py`, `check_upright.py`, `simulate_upright.py`, `render_upright.py`, `build_upright_deck.js` |
 | `DIRECAO/Cremalheira.SLDPRT` | The team's rack bar (from Downloads, 2026-10-17) | team CAD |
 | `DIRECAO/steering.json`, `DIRECAO/BARRAS.SLDPRT` | The chosen rack station, tie-rod points, and the tie rods and rear toe links | `_gerador/rack_study.py` |
 | `DIRECAO/toe_link.json` | The rear toe-link points and their checks | `_gerador/toe_link_study.py` |
@@ -755,17 +755,23 @@ list of pieces and the open points.
 | | Front | Rear | Limit |
 |---|---|---|---|
 | Mass, each | 1.89 kg | 2.26 kg | - |
-| Worst von Mises away from the holes, loads x 1.5 | 203 MPa | 191 MPa | 210 MPa |
+| Worst von Mises away from the holes, loads x 1.5 | **238 MPa** at one sharp corner, 208 elsewhere | 192 MPa | 210 MPa |
 | Camber change, 1.5 g cornering, unfactored | 0.046° | 0.038° | 0.10° |
 
-The front's 203 MPa (braking, at the caliper plate) still rose as the mesh got
-finer, so treat it as at the limit. Bolt holes, threads and welds are not
-verified by this run.
+The 238 MPa is where the lower tie-rod ear meets the side plate; it grows with a
+finer mesh (the corner is perfectly sharp in the model) but the weld goes there,
+so it needs a run-out or fillet and a fatigue check. The caliper plate's 208 MPa
+in braking is at the limit. Bolt holes, threads and welds are not verified.
+Buckling is far away (load factor above 100) and the bare upright's first mode is
+at 244 Hz front, 290 Hz rear.
 
 ```powershell
 & .venv\Scripts\python.exe -I "Xasis 35\_gerador\build_upright.py"              # the four parts (about 2 min)
 & .venv\Scripts\python.exe -I "Xasis 35\_gerador\build_upright.py" --assembly   # MONT_UPRIGHTS + interferences
-& .venv\Scripts\python.exe "Xasis 35\_gerador\check_upright.py" --fit --fea --size 2.2 --report
+& .venv\Scripts\python.exe "Xasis 35\_gerador\check_upright.py" --fit --fea --size 2.2
+& .venv\Scripts\python.exe "Xasis 35\_gerador\simulate_upright.py" --extra        # buckling, natural frequencies (15 min)
+& .venv\Scripts\python.exe "Xasis 35\_gerador\simulate_upright.py" --fine 1.7     # the results quoted here (12 min)
+& .venv\Scripts\python.exe "Xasis 35\_gerador\simulate_upright.py" --fine 1.7 --gather --report
 ```
 
 To change the design, edit the outlines in `upright_weldment.py` (upright frame:

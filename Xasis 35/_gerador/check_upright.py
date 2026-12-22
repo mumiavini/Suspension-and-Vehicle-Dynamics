@@ -412,7 +412,7 @@ def report():
          "(`TO/TO_RESULT.md`) redrawn as folded sheet, plates and turned pieces, to be TIG welded in "
          f"{setup['material']}. Every size is a design choice (design_intent). Definition: "
          "`_gerador/upright_weldment.py`; built in SolidWorks by `build_upright.py`.", "",
-         "**Status: a checked design, not a released one.** See the open points at the end before cutting metal.", "",
+         "**Status: a checked design, not a released one.** Pictures of every run: `UPRIGHT_SIMULATIONS.pptx`. See the open points at the end before cutting metal.", "",
          "## Files (`MANGAS/`)", "",
          "- `UPRIGHT_<FL|FR|RL|RR>.SLDPRT`: one body per piece, native features. Part axes: X outboard along the "
          "spindle (the bearing axis), Y rearward (left) / forward (right), Z up; origin at the wheel centre.",
@@ -461,13 +461,16 @@ def report():
           "`TO/design_space.json`; the shape is cut to them.",
           "6. **Wishbone ends.** The drawn wishbone bars run to the joint centres; within 16 mm of the upper joints they "
           "overlap the ears (202 mm³ rear, 31 mm³ front). The real wishbone must end in the rod end's shank there.",
-          "7. **Front braking has almost no margin left.** The peak, at the caliper plate, went from 185 to 203 MPa when "
-          "the mesh went from 3.0 to 2.2 mm, so it has not settled and may pass 210 on a finer one. A larger radius or "
-          "a thicker plate there is the cheap fix. The rear did not move (190 to 191 MPa).",
-          "8. **Clearance.** Small areas stand outside the study's allowed space (front 655 mm³, up to 3.6 mm deep; rear "
+          "7. **The front goes over the limit at one sharp corner**, where the lower tie-rod ear meets the side plate "
+          "(1 g braking + 1 g cornering): 158, 160 and 238 MPa on 3.0, 2.2 and 1.7 mm meshes, while the average within "
+          "3 mm stays at 106 to 109. A perfectly sharp corner has no true peak in this model, but the weld goes there: "
+          "give it a run-out or fillet and check it in fatigue.",
+          "8. **The front caliper plate has almost no margin** in braking: 183, 203 and 208 MPa on the same meshes. A "
+          "larger radius or a thicker plate is the cheap fix. The rear has settled (190, 191, 192 MPa).",
+          "9. **Clearance.** Small areas stand outside the study's allowed space (front 655 mm³, up to 3.6 mm deep; rear "
           "417 mm³, up to 2.8 mm), mostly at the lower ball-joint ear, where the wishbone sweeps. Check them against the "
           "real wishbone ends.",
-          "9. **Loads are quasi-static**: no kerb strike or crash case.", ""]
+          "10. **Loads are quasi-static**: no kerb strike or crash case.", ""]
     with open(os.path.join(MANGAS, "UPRIGHTS.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L))
 
