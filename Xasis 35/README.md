@@ -15,6 +15,7 @@ as they are, for reference.
 | `RODA_ESTRELA.SLDPRT` | The team's wheel ("roda estrela"), copied from `Ultimos conceitos/SUSP_W/`, with its `P_CENTER` / `P_CENTER_B` reference points | team CAD |
 | `SUSP_DIA/` | The team's front dampers (with springs), rockers, rocker tabs and damper support, from `Mont_SuspDia.zip` (2026-12-08), and `placement.json` with their poses on the chassis | team CAD |
 | `MANGAS/MANGA_<FL,FR,RL,RR>.SLDPRT` | First sketch of each upright, from the PDF points | built |
+| `MANGAS/UPRIGHT_<FL,FR,RL,RR>.SLDPRT` | The fabricated uprights (weldments, one body per piece), `MONT_UPRIGHTS.SLDASM` with the four on the car, joined STEP / STL, and `UPRIGHTS.md` with the check, `UPRIGHT_SIMULATIONS.pptx` with the simulation pictures | `_gerador/upright_weldment.py`, `build_upright.py`, `check_upright.py`, `simulate_upright.py`, `render_upright.py`, `build_upright_deck.js` |
 | `DIRECAO/Cremalheira.SLDPRT` | The team's rack bar (from Downloads, 2026-10-17) | team CAD |
 | `DIRECAO/steering.json`, `DIRECAO/BARRAS.SLDPRT` | The chosen rack station, tie-rod points, and the tie rods and rear toe links | `_gerador/rack_study.py` |
 | `DIRECAO/toe_link.json` | The rear toe-link points and their checks | `_gerador/toe_link_study.py` |
@@ -742,6 +743,64 @@ How the model got here (each was a wrong answer first):
 
 The result is a load-path map, not a part: rebuild it as a weldment over the
 STL, then check that part with its own static run and the welds in fatigue.
+That weldment is the next section.
+
+## Fabricated uprights (`MANGAS/UPRIGHTS.md`, 2026-12-21)
+
+The optimised shape redrawn as something to cut, fold and weld: two folded 3 mm
+side plates, 3 mm flanges between them, a turned bearing housing, a 10 mm
+caliper plate and 6 mm ears. `UPRIGHTS.md` has the results per load case, the
+list of pieces and the open points.
+
+| | Front | Rear | Limit |
+|---|---|---|---|
+| Mass, each | 1.93 kg | 2.29 kg | - |
+| Worst von Mises away from the holes, loads x 1.5 | 202 MPa | 191 MPa | 210 MPa |
+| Same, at the welds, read clear of the sharp corners | 147 MPa | 160 MPa | 210 MPa |
+| Weld fatigue, worst-case swings, root inspected | 111,000 | 173,000 | 100,000 (our assumption) |
+| Camber change, 1.5 g cornering, unfactored | 0.045° | 0.037° | 0.10° |
+
+**The weld roots must be inspected**: without that the fatigue class drops and the
+lives fall to 14,000 and 23,000 swings. The front's 202 MPa is a sharp corner where
+the lower plate meets the housing; it grows with a finer mesh, so the welds are
+judged by the stress extrapolated from outside the corner. Caliper bolts: M6 class
+8.8 (93 % used at the front); a stronger bolt fully tightened would overload the
+thread. The bearing needs a retaining compound outboard. Buckling
+is far away (load factor above 100) and the bare upright's first mode is at 258 Hz
+front, 299 Hz rear.
+
+```powershell
+& .venv\Scripts\python.exe -I "Xasis 35\_gerador\build_upright.py"              # the four parts (about 2 min)
+& .venv\Scripts\python.exe -I "Xasis 35\_gerador\build_upright.py" --assembly   # MONT_UPRIGHTS + interferences
+& .venv\Scripts\python.exe "Xasis 35\_gerador\check_upright.py" --fit --fea --size 2.2
+& .venv\Scripts\python.exe "Xasis 35\_gerador\simulate_upright.py" --extra        # buckling, natural frequencies (15 min)
+& .venv\Scripts\python.exe "Xasis 35\_gerador\simulate_upright.py" --fine 1.7     # the results quoted here (12 min)
+& .venv\Scripts\python.exe "Xasis 35\_gerador\simulate_upright.py" --fine 1.7 --gather
+& .venv\Scripts\python.exe "Xasis 35\_gerador\fatigue_upright.py"                # weld fatigue, from the 1.7 mm run
+& .venv\Scripts\python.exe "Xasis 35\_gerador\fasteners_upright.py"              # caliper bolts, bearing retention
+& .venv\Scripts\python.exe "Xasis 35\_gerador\simulate_upright.py" --fine 1.7 --report
+```
+
+To change the design, edit the outlines in `upright_weldment.py` (upright frame:
+s outboard, f rearward, v up, origin at the wheel centre) and run the three
+again. What the checks caught on the way:
+
+- **The rear side plates hardly touched the round housing**, because the CV
+  joint keeps them 45.5 mm off the axis: 0.165° of camber change and 630 MPa.
+  A ring plate at each end of the housing fixed it.
+- **The lower ball-joint foot was too narrow** for braking (476 MPa), so it was
+  widened.
+- **The front tie-rod ears ended square on the side plate** (238 MPa at a sharp
+  corner), so they now flare into it. The caliper plate (208 MPa) now runs on into
+  the housing instead of ending on it: 137 MPa.
+- **The rear toe-link ears' weld was too short-lived** (76,000 swings), so the
+  side plate is wider there.
+- **A 0.3 µm rounding error left a film of metal across the bearing bore.** The
+  positions are now rounded, and the check stops on flat elements.
+
+Differences from the optimisation's inputs: the vertical clevis bolts are square
+to their plates, so 1.5° (the camber) off the studied axes; the rear housing is
+Ø 94 instead of Ø 92.
 
 ## Where the work goes
 
