@@ -261,6 +261,14 @@ def trim():
             im = Image.open(os.path.join(OUT, f)).convert("RGBA")
             im = im.crop(im.getbbox())
             im.save(os.path.join(OUT, "t", f), optimize=True)
+    # the isometric panels of the optimiser's and the drawn part's pictures, for the design-choices slide
+    # (label = the panel's caption, painted over: it reaches the part's top left)
+    for src, box, label, n in ((os.path.join(FOLDER, "TO", "RESULT_FL.png"), (905, 26, 1209, 572), (905, 0, 1048, 41), "TO_FL"),
+                               (os.path.join(FOLDER, "MANGAS", "UPRIGHT_FL.png"), (968, 26, 1307, 651), (968, 0, 1124, 41), "CAD_FL")):
+        if OUT.endswith("img"):
+            im = Image.open(src).convert("RGB")
+            im.paste((255, 255, 255), label)
+            im.crop(box).save(os.path.join(OUT, "t", n + ".png"))
 
 
 if __name__ == "__main__":

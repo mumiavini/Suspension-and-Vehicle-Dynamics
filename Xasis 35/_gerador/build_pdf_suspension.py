@@ -104,10 +104,6 @@ DAMPER_SRC = os.path.join(SUSP_DIA, "Amortecedor.SLDPRT")
 DAMPER_BODY = os.path.join(BALANCIM, "AMORTECEDOR_CORPO.SLDPRT")
 DAMPER_SHAFT = os.path.join(BALANCIM, "AMORTECEDOR_HASTE.SLDPRT")
 DAMPER_EYE_MM = 220.0        # its eyes: shaft side at y = 0, body side at y = 220 (part Y axis)
-# turn about the damper's own axis (its reservoir side), per corner: the reservoirs mirror each
-# other; at 0 deg on the left the body overlaps the chassis by 80808 mm3, at 180 it clears
-DAMPER_CLOCK_DEG = {"FL": 180.0, "FR": 0.0}
-ROCKER_RGB = (0.80, 0.55, 0.15)
 COILOVER_RGB = (0.80, 0.15, 0.15)
 
 BAR_DIA_MM = 16.0  # display placeholder: the PDF gives no tube dimensions
@@ -462,29 +458,9 @@ class Build:
             pass
 
     def rocker_parts(self):
-        """New front rocker plates (one part per corner), and the pullrods and simplified
-        coil-overs at ride (one part), all in the chassis frame."""
-        rk = self.rocker
-        files = {}
-        for cid in ("FL", "FR"):
-            g = rk["corners"][cid]
-            self.model = self.new_doc(8)
-            holes = [(g["rocker_pivot"], rk["holes_mm"]["pivot"]), (g["rocker_rod"], rk["holes_mm"]["rod"]),
-                     (g["rocker_damper"], rk["holes_mm"]["damper"])]
-            for i, y in enumerate(rk["plate_mid_y"]):
-                self.plate(f"placa_{i + 1}", y, holes, rk["outline_r_mm"], rk["plate_t_mm"], ROCKER_RGB)
-            C(self.model, "ForceRebuild3", False)
-            os.makedirs(BALANCIM, exist_ok=True)
-            files[cid] = os.path.join(BALANCIM, f"BALANCIM_X35_{cid}.SLDPRT")
-            self.save_as(files[cid])
-        self.model = self.new_doc(8)
-        for cid in ("FL", "FR"):
-            g = rk["corners"][cid]
-            self.bar(f"pullrod_{cid}", g["rod_mount"], g["rocker_rod"], STEER_RGB, rk["rod_od_mm"])
-        C(self.model, "ForceRebuild3", False)
-        self.save_as(PULLRODS)
+        """The simplified coil-overs at ride. The rockers, their tabs and the rods are drawn by
+        ``build_rockers.py`` (run it first)."""
         self.damper_copies()
-        return files
 
     # ---- the team's coil-over, split so it can be shown at its ride length
     def _open_copy(self, src, dst):
@@ -574,37 +550,6 @@ class Build:
         print(f"saved {os.path.basename(DAMPER_SHAFT)}", flush=True)
         C(self.sw, "CloseDoc", C(self.model, "GetTitle"))
 
-    def add_dampers(self, title):
-        """Each coil-over at ride: part Y along the damper (rocker eye -> chassis eye), part Z
-        (the eye pins) along the rocker axis (fore-aft); body eye on the chassis eye, shaft eye
-        on the rocker eye."""
-        for cid, g in self.rocker["corners"].items():
-            a, d = g["rocker_damper"], g["damper_chassis"]
-            L = math.dist(a, d)
-            y = [(q - p) / L for p, q in zip(a, d)]
-            pin = (0.0, 1.0, 0.0)
-            k = sum(p * q for p, q in zip(pin, y))
-            z = [p - k * q for p, q in zip(pin, y)]
-            zn = math.sqrt(sum(v * v for v in z))
-            z = [v / zn for v in z]
-            x = [y[1] * z[2] - y[2] * z[1], y[2] * z[0] - y[0] * z[2], y[0] * z[1] - y[1] * z[0]]
-            t = math.radians(DAMPER_CLOCK_DEG.get(cid, 0.0))
-            x, z = ([math.cos(t) * p - math.sin(t) * q for p, q in zip(x, z)],
-                    [math.sin(t) * p + math.cos(t) * q for p, q in zip(x, z)])
-            rot = x + y + z
-            body_o = [(p - DAMPER_EYE_MM * q) * MM for p, q in zip(d, y)]
-            shaft_o = [p * MM for p in a]
-            for path, o, eye_y, target in ((DAMPER_BODY, body_o, DAMPER_EYE_MM, d), (DAMPER_SHAFT, shaft_o, 0.0, a)):
-                c = self.add_fixed(path, rot + o, title)
-                if c is None:
-                    continue
-                w = C(C(self.math, "CreatePoint", dbl_array([0, eye_y * MM, 0])), "MultiplyTransform",
-                      c.Transform2).ArrayData
-                err = math.dist([v / MM for v in w], target)
-                if err > 0.01:
-                    self.fail(f"{c.Name2}: eye {err:.3f} mm off")
-            print(f"{cid} coil-over at {L:.2f} mm eye to eye (modelled at {DAMPER_EYE_MM:g})", flush=True)
-
     def add_susp_dia(self, title):
         """The team's dampers, rockers and their mounts, at their recorded chassis-relative poses."""
         pl = json.load(open(PLACEMENT, encoding="utf-8"))
@@ -614,15 +559,12 @@ class Build:
             kids = {k["name"]: k for k in pl["check_children"]}
             keep = [dict(kids["Suporte amortecedor-1"], file="Suporte amortecedor.SLDASM"),
                     dict(kids["lateral suporte amortecedor-1"], file="lateral suporte amortecedor.SLDPRT")]
-            comps = [c for c in pl["components"] if not c["name"].startswith(("balancim", "Amortecedores_Dia"))]
+            comps = [c for c in pl["components"] if not c["name"].startswith(("balancim", "aba_balkancim", "Amortecedores_Dia"))]
             for comp in comps + keep:
                 rt = [v for row in comp["rotation_rows"] for v in row] + [v * MM for v in comp["translation_mm"]]
                 self.add_fixed(os.path.join(SUSP_DIA, comp["file"]), rt, title)
-            ident = [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
-            for f in self.rocker_files.values():
-                self.add_fixed(f, ident, title)
-            self.add_fixed(PULLRODS, ident, title)
-            self.add_dampers(title)
+            import build_rockers                                 # it imports this module
+            build_rockers.place(self, title)
             return
         for comp in pl["components"]:
             rt = [v for row in comp["rotation_rows"] for v in row] + [v * MM for v in comp["translation_mm"]]
@@ -685,8 +627,7 @@ class Build:
 def main():
     force = "--force" in sys.argv[1:]
     uprights = [os.path.join(MANGAS, f"MANGA_{c}.SLDPRT") for c in ("FL", "FR", "RL", "RR")]
-    rockers = [os.path.join(BALANCIM, f"BALANCIM_X35_{c}.SLDPRT") for c in ("FL", "FR")] + [
-        PULLRODS, DAMPER_BODY, DAMPER_SHAFT]
+    rockers = [DAMPER_BODY, DAMPER_SHAFT]
     for p in (PART, ASM, TIE_RODS, *uprights, *rockers):
         if os.path.exists(p) and not force:
             sys.exit(f"{p} exists; pass --force to rebuild it")
@@ -714,7 +655,8 @@ def main():
         b.steering["arm_base"].update(toe["arm_base"])
     b.rocker = json.load(open(ROCKER_JSON, encoding="utf-8")) if os.path.exists(ROCKER_JSON) else None
     b.part(arms, wheels)
-    b.rocker_files = b.rocker_parts() if b.rocker is not None else {}
+    if b.rocker is not None:
+        b.rocker_parts()
     if b.steering is not None:
         b.tie_rods()
     b.upright_files = {}

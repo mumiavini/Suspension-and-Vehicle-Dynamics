@@ -165,29 +165,25 @@ def main(out=None):
     return res
 
 
-# the team's plates (balancim.SLDPRT, placed): 4.76 mm thick, mid-planes at chassis y
-PLATE_T_MM = 4.76
-PLATE_MID_Y = (-94.70, -124.94)
-HOLES_MM = {"pivot": 6.0, "rod": 6.0, "damper": 8.0}     # the team's plate holes
-
-
-def write(s, arm, clock):
+def write(s, arm, clock, out_mm=0.0, fwd_mm=0.0):
+    """``out_mm``: the pivot moved straight away from the square frame tube its tabs sit on; ``fwd_mm``: pivot,
+    rod mount and coil-over all moved forward (the frame's diagonal tube slants away that way)."""
     project = project_with_steering()
     geo = G.resolve(project)
     B, D = team_points()
+    away = np.array([0.0, *(np.array([23.42, 18.21]) / math.hypot(23.42, 18.21))])     # ISO, left side
+    fwd = np.array([fwd_mm, 0.0, 0.0])
+    B, D = B + out_mm * away + fwd, D + fwd
     r = evaluate(geo, project, B, D, s, arm, clock)
     left = r["chassis"]
     right = {k: [-v[0], v[1], v[2]] for k, v in left.items()}
-    out = {"source": f"rocker_plate_study.py --write {s:g} {arm:g} {clock:g} (earlier stages' make_spec; "
-                     "team pivot and coil-over line kept)",
+    out = {"source": f"rocker_plate_study.py --write {s:g} {arm:g} {clock:g} {out_mm:g} {fwd_mm:g} (earlier stages' make_spec; "
+                     "last two: pivot moved off its frame tube, whole linkage moved forward, mm)",
            "frame": "Xasis 35 chassis frame, mm",
            "layout": {k: v for k, v in r.items() if k not in ("iso", "chassis")},
            "corners": {"FL": left, "FR": right},
-           "plate_t_mm": PLATE_T_MM, "plate_mid_y": list(PLATE_MID_Y), "holes_mm": HOLES_MM,
-           "outline_r_mm": 10.0, "rod_od_mm": 16.0,
-           "coilover_mm": {"body_od": 55.0, "body_len": 110.0, "shaft_od": 14.0},
-           "placeholders": "outline radius, rod OD and the coil-over body / shaft are display "
-                           "placeholders; plate thickness, spacing and hole sizes are the team's"}
+           "rod_od_mm": 16.0,
+           "plates": "shape, joints and strength: rocker_weldment.py, ROCKERS.md"}
     path = FOLDER / "BALANCIM" / "rocker.json"
     path.parent.mkdir(exist_ok=True)
     json.dump(out, open(path, "w", encoding="utf-8", newline="\n"), indent=1)
@@ -197,6 +193,6 @@ def write(s, arm, clock):
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--write"]:
-        write(*(float(v) for v in sys.argv[2:5]))
+        write(*(float(v) for v in sys.argv[2:7]))
     else:
         main(sys.argv[1] if len(sys.argv) > 1 else None)

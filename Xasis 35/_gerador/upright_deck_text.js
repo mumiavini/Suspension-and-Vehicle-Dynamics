@@ -1,5 +1,5 @@
 // The slides of build_upright_deck.js.
-module.exports = ({ R, EX, MESH, RL22, EAR, FAT, BOLT, setup }) => ({ build: ({ pres, C, add, pic, txt, stat, list, bar, card, cap, axis }) => {
+module.exports = ({ R, EX, MESH, RL22, EAR, FAT, BOLT, setup, STATS }) => ({ build: ({ pres, C, add, pic, txt, stat, list, bar, card, cap, axis, table, commands }) => {
   const K = ["static_1g", "bump_3g", "braking_1.5g", "acceleration", "cornering_1.5g_outer", "cornering_1.5g_inner", "brake1g_corner1g_outer", "accel0.8g_corner1g_outer"];
   const NAME = { "static_1g": "Standing still", "bump_3g": "3 g bump", "braking_1.5g": "Braking 1.5 g", "acceleration": "Acceleration 1.09 g", "cornering_1.5g_outer": "Cornering 1.5 g, outer",
     "cornering_1.5g_inner": "Cornering 1.5 g, inner", "brake1g_corner1g_outer": "Brake 1 g + corner 1 g", "accel0.8g_corner1g_outer": "Accel 0.8 g + corner 1 g" };
@@ -15,8 +15,8 @@ module.exports = ({ R, EX, MESH, RL22, EAR, FAT, BOLT, setup }) => ({ build: ({ 
   // ---- cover
   pres.addSection({ title: "Summary" });
   let s = pres.addSlide({ masterName: "COVER", sectionTitle: "Summary" });
-  s.addText("Welded uprights: simulation results", { placeholder: "title" });
-  s.addText("Xasis 35, front and rear\nPUCPR Racing, 21 December 2026", { placeholder: "body" });
+  s.addText("Welded uprights: simulation report", { placeholder: "title" });
+  s.addText("Xasis 35, front and rear\nDesign choices, results and every\nparameter needed to repeat them\nPUCPR Racing, 23 December 2026", { placeholder: "body" });
   s.addImage({ path: require("path").join(__dirname, "..", "TO", "run", "img", "logo.png"), x: 0.7, y: 0.7, w: 0.88, h: 1.1, altText: "PUCPR Racing shield" });
   pic(s, "FL_corner_iso", 6.3, 0.5, 3.2, 6.5, "Front upright, stress in 1.5 g cornering");
   pic(s, "RL_corner_iso", 9.7, 0.5, 3.2, 6.5, "Rear upright, stress in 1.5 g cornering");
@@ -33,6 +33,34 @@ module.exports = ({ R, EX, MESH, RL22, EAR, FAT, BOLT, setup }) => ({ build: ({ 
     stat(s, cam(c), `camber change, limit ${setup.camber_max_deg.toFixed(2)}°`, x + 2.35, 3.5, 3.4);
   });
   txt(s, [{ text: "This holds if ", options: { bold: true } }, { text: "the welds go right through the plate and their roots are inspected. " }, { text: "Not covered: ", options: { bold: true } }, { text: "kerb strikes, crash loads and the sizes of the bought parts, which are still estimates." }], 0.6, 5.6, 12.1, 0.9, { fontSize: 18 });
+
+  // ---- design choices
+  pres.addSection({ title: "Design choices" });
+  s = add("Design choices", "The shape follows the optimiser's load paths, drawn as sheet", "The optimiser ran on a 4 mm voxel mesh of the space left free by the rim, brake, links and drive shaft. Its result is a map of load paths, not a part. Minimum mass was tried first and left a grey truss no thicker than the voxels, so the objective became stiffness within a volume budget.");
+  pic(s, "TO_FL", 0.6, 1.4, 3.3, 4.8, "Front upright as the optimiser left it"); pic(s, "CAD_FL", 4.1, 1.4, 3.3, 4.8, "Front upright as drawn");
+  cap(s, "Optimiser's result", 0.6, 6.3, 3.3, { align: "center" }); cap(s, "Drawn for cutting, folding and welding", 4.1, 6.3, 3.3, { align: "center" });
+  table(s, ["Optimisation setting", "Value"], [["Goal", "Least weighted compliance, all 9 load steps"], ["Volume budget", "2 % of the design space"], ["Limits", "210 MPa; camber 0.10° at 1.5 g"], ["Mesh", "4 mm CHEXA voxels, 117k front, 116k rear"], ["Thinnest member", "MINDIM 12 mm"], ["Minimum density", "MINDENS 0.005"], ["Iterations", "59 front, 53 rear, at most 100"], ["Kept", "density 0.3 and above"]],
+    "Optimisation settings", { left: true, x: 7.7, y: 1.5, w: 5.0, colW: [1.9, 3.1], size: 13, rowH: 0.5, headH: 0.4 });
+
+  s = add("Design choices", "What each choice is for", "Every size is a design choice, checked afterwards by the simulation. Definition: _gerador/upright_weldment.py.");
+  table(s, ["Choice", "Why"], [["AISI 1020 sheet, TIG welded", "The team's most common steel. Welding makes 4130's extra strength hard to keep, so yield is taken as 210 MPa"],
+    ["Two folded 3 mm side plates with 3 mm flanges between them", "A closed box resists the twist and bending of cornering with little weight"],
+    ["Turned bearing housing, Ø 80 bore", "Takes the 3208 bearing; a shoulder stops it inboard"],
+    ["6 mm ears in pairs", "The M8 bolts work in double shear"],
+    ["10 mm caliper plate", "Thread length for the two M6 caliper bolts"],
+    ["Front upper joint is a boss for a ball stud, rear is a clevis", "The front upper joint has to steer; a rod end would run out of angle"],
+    ["Ring plates on the rear housing only", "The drive shaft joint keeps the rear side plates 45.5 mm off the axis, where they barely touch the housing"],
+    ["1.5° of camber built into the part", "The wishbones and joints stay where they are"]],
+    "Design choices", { left: true, x: 0.6, y: 1.4, w: 12.1, colW: [4.7, 7.4], size: 14, rowH: 0.55, headH: 0.4 });
+
+  s = add("Design choices", "Problems the simulations found, and what changed", "First-design numbers come from the runs of 21 December. Loads times 1.5.");
+  table(s, ["Found", "Changed", "Before", "After"], [["Rear side plates barely touched the round housing", "A ring plate at each end of the housing", "630 MPa", `${worst("RL")} MPa*`],
+    ["Lower ball-joint foot too narrow in braking", "Foot widened", "476 MPa", `${worst("FL")} MPa*`],
+    ["Front tie-rod ears ended square on the side plate", "Ears flare from 20 to 28 mm", `${EAR.ear_before} MPa`, `${EAR.mesh[2].ear} MPa`],
+    ["Front caliper plate ended on the housing", "Its edges run on into the housing", "208 MPa", `${vm("FL", "braking_1.5g")} MPa`],
+    ["Rear toe-link ear weld too short-lived", "Side plate widened there", "76,000 swings", `${kc(FAT.RL.cycles["one side"])} swings`]],
+    "Changes", { left: true, x: 0.6, y: 1.5, w: 12.1, colW: [4.7, 3.9, 1.75, 1.75], size: 15, rowH: 0.62, headH: 0.45 });
+  txt(s, "* The highest stress anywhere on the final part, because the old spot is no longer the worst one.", 0.6, 5.4, 12.1, 0.4, { fontSize: 14, color: C.text2 });
 
   // ---- model
   pres.addSection({ title: "Model" });
@@ -158,6 +186,55 @@ module.exports = ({ R, EX, MESH, RL22, EAR, FAT, BOLT, setup }) => ({ build: ({ 
     ["Retaining compound can hold", ...["FL", "RL"].map(c => `${Math.round(BOLT[c].bearing.compound_holds_N / 1000)} kN`)]].map((q, k) => q.map((t, i) => ({ text: t, options: { align: i ? "right" : "left", fill: { color: k % 2 ? C.background2 : C.background1 } } })))],
     { x: 5.4, y: 1.5, w: 7.3, colW: [4.7, 1.3, 1.3], fontSize: 16, color: C.text1, rowH: 0.42, valign: "middle", border: { type: "none" }, objectName: "Bolt and bearing checks" });
   list(s, ["Use class 8.8: tightening a 10.9 or 12.9 fully would overload the thread in the plate", "In hard braking the joint slips and the bolts carry shear, so keep the holes close-fitting", "A shoulder stops the bearing inboard; a retaining compound such as Loctite 641 holds it outboard"], 5.4, 4.75, 7.3, 1.8);
+
+  // ---- reproduce
+  const RP = "Reproduce it", S1 = STATS;
+  const row3 = v => v.map(x => (Math.round(x * 10) / 10).toFixed(Math.abs(x) >= 100 ? 0 : 1)).join(", ");
+  pres.addSection({ title: RP });
+  s = add(RP, "The chain: SolidWorks, HyperMesh, OptiStruct, Python", "HyperMesh and OptiStruct 2026.1 both ran without their windows, driven by the scripts.");
+  table(s, ["Step", "Tool", "What it does", "File"], [["1", "Python", "Forces at the joints, bearing and caliper for 8 load cases", "upright_loads_study.py, brake_study.py"], ["2", "SolidWorks 2025", "Draws the pieces and joins them into one solid", "build_upright.py"],
+    ["3", "HyperMesh 2026.1", "Meshes the STEP file with tetrahedra", "check_upright.py: mesh()"], ["4", "Python", "Adds mid-side nodes, joints, loads and load steps to the deck", "check_upright.py: deck()"], ["5", "OptiStruct 2026.1", "Linear static, SOL 101", "part_FL.fem, part_RL.fem"],
+    ["6", "OptiStruct 2026.1", "Buckling and natural frequencies", "simulate_upright.py --extra"], ["7", "Python", "Stress at the surface, weld fatigue, bolts", "fatigue_upright.py, fasteners_upright.py"]],
+    "Tool chain", { left: true, x: 0.6, y: 1.5, w: 12.1, colW: [0.7, 2.3, 5.3, 3.8], size: 14, rowH: 0.5, headH: 0.4 });
+  txt(s, "The scripts are in Xasis 35\\_gerador. The solver decks are in Xasis 35\\TO\\run, on this computer only: they are too large for GitHub.", 0.6, 5.75, 12.1, 0.7, { fontSize: 14, color: C.text2 });
+
+  s = add(RP, "Mesh, material and solver settings", "HyperMesh makes 4-node tetrahedra; the script adds a node at the middle of each edge, so curved holes keep straight-sided elements.");
+  const two = (f, g = x => x) => [g(f("FL")), g(f("RL"))], k3 = n => n.toLocaleString("en-US");
+  table(s, ["Setting", "Front", "Rear"], [["Geometry (joined solid)", "UPRIGHT_FL.STEP", "UPRIGHT_RL.STEP"], ["Element", "10-node CTETRA, PSOLID", "the same"], ["Target size, main run", "1.7 mm, minimum 0.34 mm", "the same"],
+    ["Elements", ...two(c => k3(S1[c].tetras))], ["Nodes", ...two(c => k3(S1[c].nodes))], ["Measured edge length: median (5 % to 95 %)", ...two(c => `${S1[c].edge_median} mm (${S1[c].edge_p5} to ${S1[c].edge_p95})`)],
+    ["Other sizes run", "3.0 and 2.2 mm", "2.2 mm"], ["Material, MAT1", "E 205,000 MPa, Poisson 0.29, 7.85e-9 t/mm³", "the same"], ["Yield, limit used", "210 MPa (AISI 1020, hot rolled)", "the same"], ["Load factor", "1.5 on 8 cases, plus cornering at 1.0 for camber", "the same"], ["Analysis", "SOL 101, linear static, 9 load steps, 8 threads", "the same"], ["Element check", "PARAM,CHECKEL,NO; slivers counted by the script", "the same"]],
+    "Mesh and solver", { left: true, x: 0.6, y: 1.35, w: 12.1, colW: [3.9, 4.5, 3.7], size: 13, rowH: 0.395 });
+
+  s = add(RP, "Supports and connections", "Six supports, statically determinate, so the reactions must equal the joint forces of the load study. That is the model's own check. Directions are unit vectors in the chassis frame.");
+  const sup = c => setup.corners[c].supports.map(q => [c === "FL" ? "Front" : "Rear", q.name.replace(" (tie rod / toe link)", c === "FL" ? " (tie rod)" : " (toe link)"), q.point.map(v => v.toFixed(1)).join(", "), q.direction ? q.direction.map(v => v.toFixed(4)).join(", ") : "X, Y and Z held"]);
+  table(s, ["", "Support", "Point, mm (chassis frame)", "Held along"], [...sup("FL"), ...sup("RL")], "Supports", { left: true, x: 0.6, y: 1.35, w: 12.1, colW: [1.1, 3.4, 4.0, 3.6], size: 13, rowH: 0.31 });
+  table(s, ["Connection", "How it is modelled"], [["Wishbone legs and link", "Pinned rod (CROD, 20,000 mm², 50 mm) to a fixed node"], ["M8 clevis bolts", "Ø 8 mm steel beam (CBAR) from each ear to the joint centre; RBE2 to the hole wall"], ["Front ball stud", "RBE2 from the joint centre to the boss bore, translations only"], ["Bearing and caliper bolts", "Load on a centre node, spread by RBE3 to the bearing seat or M6 hole wall"], ["Welds", "Not modelled: the pieces are one solid"]],
+    "Connections", { left: true, x: 0.6, y: 4.3, w: 12.1, colW: [3.4, 8.7], size: 13, rowH: 0.39, headH: 0.34 });
+
+  s = add(RP, "Where the loads come from");
+  table(s, ["Car data (project estimates)", ""], [["Total mass", "315 kg"], ["Centre of gravity height", "320 mm"], ["Wheelbase", "1540 mm"], ["Centre of gravity behind front axle", "847 mm"], ["Roll load carried by the front", "45 %"], ["Tyre friction, along / across", "1.4 / 1.5"]], "Car data", { left: true, x: 0.6, y: 1.5, w: 5.4, colW: [3.9, 1.5], size: 14, rowH: 0.42 });
+  list(s, ["No tyre data yet, so the load cases are typical FSAE values that we chose", "Quasi-static: steady forces, no impact or kerb strike", "Brake force acts at the tyre's contact patch; drive force acts at the wheel centre because the drive is inboard", "The caliper torque goes into the upright as two bolt forces", "The front upper joint also carries the pullrod's force, and the rear the pushrod's, because both rods sit on the upper wishbone"], 6.5, 1.5, 6.2, 4.0);
+  txt(s, "Axes in the next two tables: the chassis frame, X right, Y rearward, Z down. Left side of the car; for the right side change the sign of every X.", 0.6, 5.6, 12.1, 0.7, { fontSize: 14, color: C.text2 });
+
+  ["FL", "RL"].forEach(c => { const n = c === "FL" ? "Front" : "Rear", sc = setup.corners[c], a0 = sc.cases[K[0]].applied_unfactored;
+    s = add(RP, `${n} loads to apply, before the 1.5 factor`);
+    table(s, ["Load case", "Bearing force, N", "Bearing moment, N·m", "Caliper bolt 1, N", "Caliper bolt 2, N"], K.map(k => { const a = sc.cases[k].applied_unfactored; return [NAME[k], row3(a.bearing_seat.force_N), row3(a.bearing_seat.moment_Nmm.map(v => v / 1000)), ...[a.caliper_bolt_1, a.caliper_bolt_2].map(b => b.force_N.some(v => Math.abs(v) > 0.05) ? row3(b.force_N) : "0")]; }),
+      `${n} loads`, { left: true, x: 0.6, y: 1.4, w: 12.1, colW: [2.9, 2.3, 2.3, 2.3, 2.3], size: 13, rowH: 0.42 });
+    const p = v => v.map(x => x.toFixed(1)).join(", ");
+    txt(s, [{ text: "Applied at (mm): ", options: { bold: true } }, { text: `bearing centre ${p(sc.bearing_centre)}; bolt 1 ${p(a0.caliper_bolt_1.point)}; bolt 2 ${p(a0.caliper_bolt_2.point)}. ` }, { text: "Each triple is X, Y, Z in the chassis frame. The solver used these times 1.5, plus one extra load step with 1.5 g cornering at 1.0." }], 0.6, 5.4, 12.1, 0.95, { fontSize: 14, color: C.text2 }); });
+
+  s = add(RP, "How the stresses were read and judged", "The FAT classes are the IIW 2008 recommendations as quoted in secondary sources: check the original before relying on the lives.");
+  table(s, ["Item", "Rule"], [["Stress", "Von Mises at the surface nodes, from the displacements; the stress tensor is averaged over the elements that meet at each node"], ["Left out", "3 mm round the bolt holes and the bearing seat, where the load enters the model; elements with quality under 0.02"],
+    ["Camber and toe", "Rotation of the bearing's centre node about the chassis Y and Z axes, from the ×1.5 load steps, divided by 1.5 to give the real load"], ["Weld stress", "Read 0.4 t and 1.0 t from the weld, t = 3 mm, then 1.67 × the first minus 0.67 × the second"], ["Weld life", "N = 2,000,000 × (FAT / (1.25 × swing))³, with the largest swing between any two cases at real load"],
+    ["Weld class", "FAT 71: welded from one side, full penetration, root inspected. FAT 36: root not inspected. IIW classes, from secondary sources: check the original"], ["Life target", "100,000 swings: our assumption, 20 per km for 5000 km"], ["Buckling", "EIGRL, first mode of the 4 most stressed cases, loads × 1.5, 3 mm mesh"], ["Vibration", "EIGRL, first 6 modes, bare upright held at its joints, 3 mm mesh"], ["Caliper bolts", "EN 1993-1-8, M6, thread in the shear plane, safety factor 1.25 on strength"]],
+    "Rules", { left: true, x: 0.6, y: 1.35, w: 12.1, colW: [2.0, 10.1], size: 13, rowH: 0.465, headH: 0.36 });
+
+  s = add(RP, "Repeat it with the scripts", "Run from the repository folder, in this order. OptiStruct runs must go one at a time: two do not fit in this computer's 8 GB of memory.");
+  commands(s, ['& .venv\\Scripts\\python.exe -I "Xasis 35\\_gerador\\build_upright.py"', '& .venv\\Scripts\\python.exe "Xasis 35\\_gerador\\check_upright.py" --fit --fea --size 2.2', '& .venv\\Scripts\\python.exe "Xasis 35\\_gerador\\simulate_upright.py" --fine 1.7', '& .venv\\Scripts\\python.exe "Xasis 35\\_gerador\\simulate_upright.py" --fine 1.7 --gather', '& .venv\\Scripts\\python.exe "Xasis 35\\_gerador\\simulate_upright.py" --extra', '& .venv\\Scripts\\python.exe "Xasis 35\\_gerador\\fatigue_upright.py"', '& .venv\\Scripts\\python.exe "Xasis 35\\_gerador\\fasteners_upright.py"'], "part_FL.fem", 8);
+
+  s = add(RP, "Repeat it in the HyperMesh and HyperView windows", "The deck asks only for text displacement files, so the two H3D lines are needed to see stress in HyperView. The same stress calculation was compared with OptiStruct's own on the rear rocker: within 0.1 % at 98 % of the nodes.");
+  list(s, ["In HyperMesh, choose the OptiStruct profile and import the solver deck fine_1.7\\PART_FL\\part_FL.fem (rear: PART_RL\\part_RL.fem). Mesh, joints, loads and the 9 load steps are already in it", "Add these two lines above the first SUBCASE: DISPLACEMENT(H3D)=ALL and STRESS(H3D,ALL,CORNER)=ALL", "Run it in OptiStruct with -nt 8. Close other programs first: it used 8.0 GB (front) and 9.4 GB (rear), part of it on disk", "In HyperView, open the .h3d and plot element stress, von Mises, with averaging set to Advanced", "Compare with the table. Leave out the 3 mm round the holes, where the stress has no meaning"], 0.6, 1.45, 6.3, 4.9);
+  table(s, ["You should get", "Front", "Rear"], [["Mass", ...two(c => `${R[c].mass_kg.toFixed(2)} kg`)], ...K.map(k => [NAME[k], ...two(c => `${vm(c, k)} MPa`)]), ["Camber, cornering at 1.0", ...two(c => cam(c))], ["Joint force error", ...two(c => `${Math.max(...K.map(k => R[c].cases[k].reaction_error_N)).toFixed(1)} N`)]], "Expected results", { x: 7.3, y: 1.45, w: 5.4, colW: [3.0, 1.2, 1.2], size: 13, rowH: 0.385 });
 
   // ---- next
   pres.addSection({ title: "Next steps" });

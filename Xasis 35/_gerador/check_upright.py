@@ -94,10 +94,10 @@ def picture(cid: str):
 
 
 # ----------------------------------------------------------------------------- static run
-def mesh(cid: str, size: float, rd: str):
+def mesh(cid: str, size: float, rd: str, step: str | None = None):
     """Second-order tetra mesh of the joined solid's STEP; nodes (upright frame, mm), elements."""
     import shutil
-    shutil.copyfile(os.path.join(MANGAS, f"UPRIGHT_{cid}.STEP"), os.path.join(rd, "part.step"))
+    shutil.copyfile(step or os.path.join(MANGAS, f"UPRIGHT_{cid}.STEP"), os.path.join(rd, "part.step"))
     tcl = f"""*geomimport "auto_detect" "part.step" "CleanupTol=-0.01" "TargetUnits=Scale: 1.0"
 *createmark solids 1 all
 puts "SOLIDS [hm_marklength solids 1]"

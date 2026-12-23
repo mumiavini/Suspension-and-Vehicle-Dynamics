@@ -1,106 +1,90 @@
 {
- "source": "rocker_plate_study.py --write 50 75 5 (earlier stages' make_spec; team pivot and coil-over line kept)",
+ "source": "rocker_plate_study.py --write 50 56 0 5 6 (earlier stages' make_spec; last two: pivot moved off its frame tube, whole linkage moved forward, mm)",
  "frame": "Xasis 35 chassis frame, mm",
  "layout": {
   "mount_s_mm": 50.0,
-  "rod_arm_mm": 75.0,
-  "damper_clock_deg": 5.0,
-  "damper_arm_mm": 63.21,
-  "arms_apart_deg": 142.9,
-  "eye_to_eye_on_plate_mm": 131.08,
-  "rod_mm": 310.45,
+  "rod_arm_mm": 56.0,
+  "damper_clock_deg": 0.0,
+  "damper_arm_mm": 49.42,
+  "arms_apart_deg": 138.2,
+  "eye_to_eye_on_plate_mm": 98.5,
+  "rod_mm": 309.54,
   "mr_droop_ride_bump": [
-   0.5345,
+   0.5196,
    0.506,
-   0.4588
+   0.4663
   ],
-  "mr_change_pct": -15.0,
-  "damper_ride_mm": 191.18,
-  "droop_margin_mm": 10.05,
-  "bump_margin_mm": 10.74,
-  "rod_angle_max_deg": 13.4,
-  "damper_angle_max_deg": 22.7,
-  "psi_abs_max_deg": 17.1,
-  "rod_per_damper_ride": 0.84,
-  "damper_end_moved_mm": 17.39,
+  "mr_change_pct": -10.5,
+  "damper_ride_mm": 191.28,
+  "droop_margin_mm": 10.19,
+  "bump_margin_mm": 10.68,
+  "rod_angle_max_deg": 17.9,
+  "damper_angle_max_deg": 22.0,
+  "psi_abs_max_deg": 22.0,
+  "rod_per_damper_ride": 0.883,
+  "damper_end_moved_mm": 30.18,
   "rocker_axis": [
    1.0,
    0.0028,
-   -0.0084
+   -0.0085
   ]
  },
  "corners": {
   "FL": {
    "rod_mount": [
     -493.871,
-    -110.9224,
-    -270.8125
+    -116.9224,
+    -271.0813
    ],
    "rocker_pivot": [
-    -253.4232,
-    -109.825,
-    -60.6071
+    -257.3704,
+    -115.825,
+    -63.6762
    ],
    "rocker_rod": [
-    -314.6655,
-    -109.2921,
-    -17.3162
+    -301.1992,
+    -115.404,
+    -28.8214
    ],
    "rocker_damper": [
-    -234.2799,
-    -110.3836,
-    -120.8468
+    -249.08,
+    -116.2635,
+    -112.3964
    ],
    "damper_chassis": [
-    -47.7245,
-    -110.5498,
-    -79.045
+    -60.5117,
+    -116.5239,
+    -80.3067
    ]
   },
   "FR": {
    "rod_mount": [
     493.871,
-    -110.9224,
-    -270.8125
+    -116.9224,
+    -271.0813
    ],
    "rocker_pivot": [
-    253.4232,
-    -109.825,
-    -60.6071
+    257.3704,
+    -115.825,
+    -63.6762
    ],
    "rocker_rod": [
-    314.6655,
-    -109.2921,
-    -17.3162
+    301.1992,
+    -115.404,
+    -28.8214
    ],
    "rocker_damper": [
-    234.2799,
-    -110.3836,
-    -120.8468
+    249.08,
+    -116.2635,
+    -112.3964
    ],
    "damper_chassis": [
-    47.7245,
-    -110.5498,
-    -79.045
+    60.5117,
+    -116.5239,
+    -80.3067
    ]
   }
  },
- "plate_t_mm": 4.76,
- "plate_mid_y": [
-  -94.7,
-  -124.94
- ],
- "holes_mm": {
-  "pivot": 6.0,
-  "rod": 6.0,
-  "damper": 8.0
- },
- "outline_r_mm": 10.0,
  "rod_od_mm": 16.0,
- "coilover_mm": {
-  "body_od": 55.0,
-  "body_len": 110.0,
-  "shaft_od": 14.0
- },
- "placeholders": "outline radius, rod OD and the coil-over body / shaft are display placeholders; plate thickness, spacing and hole sizes are the team's"
+ "plates": "shape, joints and strength: rocker_weldment.py, ROCKERS.md"
 }

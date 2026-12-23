@@ -351,12 +351,12 @@ def build(b: Upright, cid: str, mirror: bool, d: dict | None = None):
     return d
 
 
-def join(b: Upright, path: str):
+def join(b: Upright, path: str, start: str = "bearing_housing"):
     """Unite copies of every piece into one solid, in a scratch part, and export it as STEP + STL
     for the check (the part file keeps its separate pieces). A piece that does not touch the rest
     is reported by name: it would not be welded to anything."""
     todo = {n: C(x, "Copy") for n, x in b.bodies().items()}
-    solid = todo.pop("bearing_housing")
+    solid = todo.pop(start)
     while todo:
         done = []
         for n, x in todo.items():

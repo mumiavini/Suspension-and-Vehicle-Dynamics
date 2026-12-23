@@ -167,7 +167,7 @@
      "caliper_torque_Nmm": 0.0
     },
     "check_residual": 2.0091207480445083e-13,
-    "pullrod_tension_N": 1158.4
+    "pullrod_tension_N": 1217.7
    },
    "bump_3g": {
     "desc": "3 g vertical at the wheel",
@@ -218,7 +218,7 @@
      "caliper_torque_Nmm": 0.0
     },
     "check_residual": 1.7341616288005016e-12,
-    "pullrod_tension_N": 3475.3
+    "pullrod_tension_N": 3653.1
    },
    "braking_1.5g": {
     "desc": "1.5 g braking, every wheel Fx = 1.5 Fz (outboard brakes: at the patch)",
@@ -269,7 +269,7 @@
      "caliper_torque_Nmm": -446067.0
     },
     "check_residual": 1.6282241440392825e-11,
-    "pullrod_tension_N": 1893.0
+    "pullrod_tension_N": 1989.8
    },
    "acceleration": {
     "desc": "1.09 g acceleration, rear traction limit mu 1.4 (at the rear wheel centre)",
@@ -320,7 +320,7 @@
      "caliper_torque_Nmm": 0.0
     },
     "check_residual": 7.502067360914274e-14,
-    "pullrod_tension_N": 577.6
+    "pullrod_tension_N": 607.1
    },
    "cornering_1.5g_outer": {
     "desc": "1.5 g cornering, outer wheel, Fy = 1.5 Fz",
@@ -371,7 +371,7 @@
      "caliper_torque_Nmm": 0.0
     },
     "check_residual": 1.1368683772161603e-13,
-    "pullrod_tension_N": 1881.3
+    "pullrod_tension_N": 1977.5
    },
    "cornering_1.5g_inner": {
     "desc": "1.5 g cornering, inner wheel, Fy = 1.5 Fz",
@@ -422,7 +422,7 @@
      "caliper_torque_Nmm": 0.0
     },
     "check_residual": 4.582862941503293e-13,
-    "pullrod_tension_N": 292.9
+    "pullrod_tension_N": 307.8
    },
    "brake1g_corner1g_outer": {
     "desc": "1.0 g braking + 1.0 g cornering, outer wheel",
@@ -473,7 +473,7 @@
      "caliper_torque_Nmm": -346536.0
     },
     "check_residual": 1.455546750847063e-11,
-    "pullrod_tension_N": 2109.7
+    "pullrod_tension_N": 2217.6
    },
    "accel0.8g_corner1g_outer": {
     "desc": "0.8 g acceleration + 1.0 g cornering, outer wheel",
@@ -524,7 +524,7 @@
      "caliper_torque_Nmm": 0.0
     },
     "check_residual": 9.099386826154683e-13,
-    "pullrod_tension_N": 1251.2
+    "pullrod_tension_N": 1315.2
    }
   },
   "RL": {
